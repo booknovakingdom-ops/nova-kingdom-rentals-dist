@@ -73,6 +73,7 @@ function init() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) throw new Error(data.message || "Submission failed");
       try { if (window.fbq) window.fbq("track", "Lead"); } catch (x) {}
+      try { if (window.gtag) window.gtag("event", "generate_lead", { form: "future_attractions" }); } catch (x) {}
       form.hidden = true; ok.hidden = false;
       ok.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (x) {

@@ -241,6 +241,7 @@ function wire(root) {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) throw new Error(data.message || "Submission failed");
       if (typeof window !== "undefined" && window.fbq) window.fbq("track", "Lead");
+      try { if (window.gtag) window.gtag("event", "generate_lead", { form: "contact" }); } catch (x) {}
       root.innerHTML = '<div class="cf-card cf-done" role="status"><h2>Thanks, ' + esc(v("firstName") || "we got it") + '! 🎉</h2>' +
         "<p>Your request was sent. We'll check availability and get back to you shortly with a full quote.</p>" +
         '<p>Need us sooner? Call or text <a href="tel:+19029900005">902-990-0005</a>.</p></div>';
