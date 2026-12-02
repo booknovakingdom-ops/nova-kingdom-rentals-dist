@@ -10,8 +10,8 @@
 // Purely additive: never moves or edits page content.
 
 const GA4_ID = "";   // e.g. "G-XXXXXXXXXX"  (Google Analytics 4 Measurement ID)
-const ADS_ID = "";   // e.g. "AW-XXXXXXXXXX" (Google Ads conversion ID)
-const ADS_LEAD_LABEL = ""; // e.g. "AbC-D_efGhIjKlMn" (conversion label for leads)
+const ADS_ID = "AW-18260259969";   // Google Ads tag ID
+const ADS_LEAD_LABEL = "r1T9CLPHxsMdEIHplYNE"; // "Website lead" conversion
 
 function fb(event, params) {
   try { if (typeof window.fbq === "function") window.fbq("track", event, params || {}); } catch (e) {}
@@ -29,10 +29,22 @@ function loadGoogle() {
   s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(first);
   document.head.appendChild(s);
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  window.gtag("js", new Date());
+  if (typeof window.gtag !== "function") {
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+  }
   if (GA4_ID) window.gtag("config", GA4_ID);
   if (ADS_ID) window.gtag("config", ADS_ID);
+  // Every successful form lead (generate_lead) also counts as a Google Ads "Website lead" conversion.
+  if (ADS_ID && ADS_LEAD_LABEL) {
+    const base = window.gtag;
+    window.gtag = function () {
+      base.apply(this, arguments);
+      if (arguments[0] === "event" && arguments[1] === "generate_lead") {
+        base("event", "conversion", { send_to: ADS_ID + "/" + ADS_LEAD_LABEL, value: 1.0, currency: "CAD" });
+      }
+    };
+  }
 }
 
 // ── ViewContent on rental / package pages ─────────────────────────
