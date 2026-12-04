@@ -23,13 +23,13 @@ Credit card/bank: +5%
 E-transfer: No fee (booknovakingdom@gmail.com)
 Cheque: Schools/orgs only
 HST: NOT charged unless registered
-Setup & takedown: charged per unit (updated Dec 4, 2026)
-  - 72 ft Obstacle Course $150 · Meltdown Challenge $150 · Crown Play Palace $125
-  - Crown Rush 42 $100 · Nova Surf Slide $100 · Nova Reef Runner $100
-  - $75: Pirate Adventure, Safari, Island Combo with Pool, Cascade, Quest, Island Combo, Climber, Dino Combo, Ice Palace Combo, Dash, Inflatable Foam Pit
+Setup & takedown: charged per unit (updated Dec 4, 2026: Safari $100, Rush 42 $125)
+  - 72 ft Obstacle Course $150 · Meltdown Challenge $150 · Crown Play Palace $125 · Crown Rush 42 $125
+  - Crown Safari $100 · Nova Surf Slide $100 · Nova Reef Runner $100
+  - $75: Pirate Adventure, Island Combo with Pool, Cascade, Quest, Island Combo, Climber, Dino Combo, Ice Palace Combo, Dash, Inflatable Foam Pit
   - $35: Axe Challenge, Kick Darts, Hoops Challenge
   - Multi-unit: highest fee charged in full; each additional unit $25 less (never below $0)
-  - Packages: Family Kingdom $135 · Adventure Kingdom $135 · Rush Party $160 · Royal Fun $195 · Royal Kingdom $320 · Full Kingdom Takeover $570
+  - Packages: Family Kingdom $135 · Adventure Kingdom $160 · Rush Party $185 · Royal Fun $220 · Royal Kingdom $345 · Full Kingdom Takeover $620
   - Tents: optional +$50 (10x10) / +$75 (10x20). Photo/360 booths & hosted foam parties: still included
 NSF fee: $35
 Overstay: $50 per 30 minutes

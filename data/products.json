@@ -206,9 +206,9 @@
     "status": "Available Now",
     "image": "/images/crown-rush-42.jpeg",
     "metaTitle": "Crown Rush 42 Rental | 42-Foot Water Slide & Obstacle Course | Nova Kingdom Rentals",
-    "metaDescription": "Crown Rush 42 — our full 42 ft obstacle course (Crown Quest + Crown Cascade combined). $549. Setup and takedown: $100. Delivery is quoted based on your address — request a quote. Nova Scotia.",
+    "metaDescription": "Crown Rush 42 — our full 42 ft obstacle course (Crown Quest + Crown Cascade combined). $549. Setup and takedown: $125. Delivery is quoted based on your address — request a quote. Nova Scotia.",
     "shortDescription": "Full 42 ft obstacle course — Crown Quest and Crown Cascade combined.",
-    "fullDescription": "Crown Rush 42 is our full 42 ft obstacle course. Crown Quest and Crown Cascade can be rented separately, or combined together as Crown Rush 42.\n\nValue: Crown Quest ($369) + Crown Cascade ($379) separately = $748. Crown Rush 42 as the full combined obstacle course = $549.\n\nSetup and takedown: $100; delivery extra; HST extra.",
+    "fullDescription": "Crown Rush 42 is our full 42 ft obstacle course. Crown Quest and Crown Cascade can be rented separately, or combined together as Crown Rush 42.\n\nValue: Crown Quest ($369) + Crown Cascade ($379) separately = $748. Crown Rush 42 as the full combined obstacle course = $549.\n\nSetup and takedown: $125; delivery extra; HST extra.",
     "bestFor": [
       "Big birthdays",
       "Schools",
@@ -231,7 +231,7 @@
     "wetUse": true,
     "dimensions": "12.8m x 2.5m x 3.66m / 42ft x 8.2ft x 12ft",
     "specs": [
-      "Setup and takedown: $100",
+      "Setup and takedown: $125",
       "Delivery extra",
       "HST extra"
     ],
@@ -259,7 +259,7 @@
       "about": "Two attractions, one epic course. Crown Rush 42 joins Crown Quest and Crown Cascade into one 42-ft run — climb, crawl and dodge through the obstacles, then finish on the big slide. Run it dry, or add water on hot days for a splash finish. A crowd-pleaser for big birthdays, school fun days and community events.",
       "save": "Save $199 vs renting both separately"
     },
-    "setupFee": 100
+    "setupFee": 125
   },
   {
     "id": "crown-pirate-adventure",
@@ -336,7 +336,7 @@
     "metaTitle": "Crown Safari Rental Nova Scotia | Large Inflatable | Nova Kingdom Rentals",
     "metaDescription": "Crown Safari inflatable rental in Nova Scotia. $449. Setup included. Bridgewater and across Nova Scotia and Atlantic Canada.",
     "shortDescription": "A large safari-themed inflatable for birthdays, school events, and community events in Nova Scotia.",
-    "fullDescription": "Crown Safari is a large safari-themed inflatable — a big-impact attraction for birthdays, school events, community events, and festivals. Setup and takedown: $75. Final availability, delivery, and setup suitability confirmed manually.",
+    "fullDescription": "Crown Safari is a large safari-themed inflatable — a big-impact attraction for birthdays, school events, community events, and festivals. Setup and takedown: $100. Final availability, delivery, and setup suitability confirmed manually.",
     "bestFor": [
       "Birthday parties",
       "School events",
@@ -353,7 +353,7 @@
     "wetUse": false,
     "dimensions": "33 ft L × 12 ft W × 14 ft H",
     "specs": [
-      "Setup and takedown: $75",
+      "Setup and takedown: $100",
       "Delivery extra",
       "HST extra"
     ],
@@ -379,7 +379,7 @@
       ],
       "about": "Head out on safari! Crown Safari is a large safari-themed inflatable that makes a big impact at any event — great for birthdays, school events, community events and festivals."
     },
-    "setupFee": 75
+    "setupFee": 100
   },
   {
     "id": "nova-surf-slide",

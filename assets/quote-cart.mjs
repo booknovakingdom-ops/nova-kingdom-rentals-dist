@@ -594,9 +594,9 @@ function promoFor(dateStr, amount) {
 // Packages count each attraction inside them. Rush 42 covers Cascade + Quest (one fee).
 const SETUP_FEES = {
   "product-72-ft-obstacle-course": 150, "product-meltdown-challenge": 150,
-  "product-crown-play-palace": 125,
-  "product-crown-rush-42": 100, "product-nova-surf-slide": 100, "product-nova-reef-runner": 100,
-  "product-crown-pirate-adventure": 75, "product-crown-safari": 75, "product-crown-island-combo-with-pool": 75,
+  "product-crown-play-palace": 125, "product-crown-rush-42": 125,
+  "product-crown-safari": 100, "product-nova-surf-slide": 100, "product-nova-reef-runner": 100,
+  "product-crown-pirate-adventure": 75, "product-crown-island-combo-with-pool": 75,
   "product-crown-cascade": 75, "product-crown-quest": 75, "product-crown-island-combo": 75,
   "product-crown-climber": 75, "product-crown-dino-combo": 75, "product-crown-ice-palace-combo": 75,
   "product-crown-dash": 75, "product-inflatable-foam-pit": 75,
