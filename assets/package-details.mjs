@@ -160,7 +160,7 @@ function renderPackagePanel(pkg) {
 
       <div class="package-detail-facts">
         <article><span>Rental length</span><strong>${escapeHtml(pkg.duration || "Private parties: up to 4 hrs · Events: up to 3 hrs")}</strong></article>
-        <article><span>Setup</span><strong>Setup and takedown included</strong></article>
+        <article><span>Setup &amp; takedown</span><strong>${pkg.setupFee ? escapeHtml(pkg.setupFee) + " for this package" : "Setup and takedown by our team"}</strong></article>
         <article><span>Delivery</span><strong>Delivery extra</strong></article>
         <article><span>Event attendants</span><strong>Additional where required ($45/hour per attendant)</strong></article>
         <article><span>Booking</span><strong>Final availability and setup suitability are confirmed manually</strong></article>
@@ -248,6 +248,16 @@ function enhancePackageCards() {
 
   document.querySelectorAll(".package-card").forEach((card) => {
     const pkg = findPackageByName(card.querySelector("h3")?.textContent || "");
+    if (pkg && pkg.setupFee && !card.querySelector(".nk-pkg-fee")) {
+      const priceEl = card.querySelector(":scope > strong");
+      if (priceEl) {
+        const fee = document.createElement("small");
+        fee.className = "nk-pkg-fee";
+        fee.style.cssText = "display:block;margin:2px 0 8px;font-weight:700;opacity:.85";
+        fee.textContent = "+ " + pkg.setupFee + " setup & takedown";
+        priceEl.insertAdjacentElement("afterend", fee);
+      }
+    }
     if (!pkg || card.querySelector("[data-package-detail-button]")) return;
 
     const button = document.createElement("button");

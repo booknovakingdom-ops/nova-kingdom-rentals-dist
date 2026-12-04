@@ -812,7 +812,7 @@ def route_metadata(
             ],
             "fallback": wrap_fallback(
                 FIXED_H1["/rentals"],
-                render_rentals_fallback(products, "Browse our full lineup of inflatable rentals available across the South Shore, Nova Scotia and Atlantic Canada. Setup and takedown included with every rental. Travel quoted separately."),
+                render_rentals_fallback(products, "Browse our full lineup of inflatable rentals available across the South Shore, Nova Scotia and Atlantic Canada. Our team handles setup and takedown (priced per unit). Travel quoted separately."),
             ),
         },
         "/packages": {
@@ -825,7 +825,7 @@ def route_metadata(
             ],
             "fallback": wrap_fallback(
                 FIXED_H1["/packages"],
-                render_packages_fallback(packages, "Bundle and save with a Nova Kingdom Rentals party package. Packages combine inflatables, lawn games, and extras for birthdays, schools, and community events. Packages from $824. Private parties up to 4 hours; events up to 3 hours. Setup and takedown included. Delivery extra. All packages include setup and takedown."),
+                render_packages_fallback(packages, "Bundle and save with a Nova Kingdom Rentals party package. Packages combine inflatables, lawn games, and extras for birthdays, schools, and community events. Packages from $824. Private parties up to 4 hours; events up to 3 hours. Setup and takedown priced per package. Delivery extra."),
             ),
         },
         "/lawn-games": {

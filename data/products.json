@@ -11,7 +11,7 @@
     "metaTitle": "72 ft Obstacle Course Rental Nova Scotia | Water Slide + Obstacle Combo | Nova Kingdom Rentals",
     "metaDescription": "72 ft Obstacle Course — a giant inflatable obstacle course with a water slide and pool, 72 ft end to end. Pre-book now: $699 advance (regular $849). Nova Scotia and Atlantic Canada.",
     "shortDescription": "A giant inflatable obstacle course combined with a water slide and pool — 72 ft end to end. Arriving soon — pre-book now for $699 (regular $849).",
-    "fullDescription": "The 72 ft Obstacle Course is our biggest challenge attraction yet — a giant inflatable obstacle course paired with a water slide and splash pool for end-to-end racing, climbing, and splashing. It is built for schools, festivals, community events, and larger groups that want a real centrepiece. The full setup runs about 72 ft end to end: a 40.5 ft water slide with pool plus a 31.5 ft obstacle course. Setup and takedown included. Arriving soon — pre-book your date now at the advance price of $699 (regular $849). Final availability, delivery, and setup suitability confirmed manually.",
+    "fullDescription": "The 72 ft Obstacle Course is our biggest challenge attraction yet — a giant inflatable obstacle course paired with a water slide and splash pool for end-to-end racing, climbing, and splashing. It is built for schools, festivals, community events, and larger groups that want a real centrepiece. The full setup runs about 72 ft end to end: a 40.5 ft water slide with pool plus a 31.5 ft obstacle course. Setup and takedown: $150. Arriving soon — pre-book your date now at the advance price of $699 (regular $849). Final availability, delivery, and setup suitability confirmed manually.",
     "bestFor": [
       "Schools",
       "Festivals",
@@ -39,7 +39,7 @@
       "Obstacle course — 31.5 ft L × 10 ft W × 9.5 ft H",
       "Total size (end to end) — 72 ft L × 10 ft W × 18 ft H",
       "Water slide with pool + obstacle course combo",
-      "Setup and takedown included",
+      "Setup and takedown: $150",
       "Delivery extra",
       "HST extra"
     ],
@@ -69,7 +69,8 @@
       "priceNote": "pre-book price · regular $849 · HST extra",
       "video": "/videos/72-ft-obstacle-course.mp4",
       "poster": "/videos/72-ft-obstacle-course-poster.jpg"
-    }
+    },
+    "setupFee": 150
   },
   {
     "id": "meltdown-challenge",
@@ -110,7 +111,7 @@
       "Footprint: 19.7 ft × 19.7 ft",
       "Up to 6 players",
       "Pre-book price $999 · regular $1,249",
-      "Setup and takedown included",
+      "Setup and takedown: $150",
       "Delivery extra",
       "HST extra"
     ],
@@ -136,7 +137,8 @@
       "about": "Meltdown Challenge is an interactive inflatable game. Players stand around the arena while two padded sweeper arms spin from the centre, and they have to jump or duck to stay in. Miss and you're out — the last player standing wins. The arms are controlled from an operator console.",
       "video": "/videos/meltdown-challenge.mp4",
       "poster": "/videos/meltdown-challenge-poster.jpg"
-    }
+    },
+    "setupFee": 150
   },
   {
     "id": "crown-play-palace",
@@ -150,7 +152,7 @@
     "metaTitle": "Crown Play Palace Rental Nova Scotia | Nova Kingdom Rentals",
     "metaDescription": "Crown Play Palace inflatable rental in Nova Scotia. $699. Setup included. Bridgewater and across Nova Scotia and Atlantic Canada.",
     "shortDescription": "A new play-palace inflatable for birthdays, school events, and community events in Nova Scotia.",
-    "fullDescription": "Crown Play Palace is a colourful castle-style inflatable with bounce and slide fun — a hit for birthdays, school events, and community events. Setup and takedown included. Final availability, delivery, and setup suitability confirmed manually.",
+    "fullDescription": "Crown Play Palace is a colourful castle-style inflatable with bounce and slide fun — a hit for birthdays, school events, and community events. Setup and takedown: $125. Final availability, delivery, and setup suitability confirmed manually.",
     "bestFor": [
       "Birthday parties",
       "School events",
@@ -166,7 +168,7 @@
     "wetUse": false,
     "dimensions": "24 ft L × 10 ft W × 10 ft H",
     "specs": [
-      "Setup and takedown included",
+      "Setup and takedown: $125",
       "Delivery extra",
       "HST extra"
     ],
@@ -191,7 +193,8 @@
         "2 power outlets (separate circuits) within 100 ft"
       ],
       "about": "A whole playground in one castle. Crown Play Palace mixes obstacles, bouncing and slides into one colourful play park, so there's always something to climb, jump or slide down. A hit for birthdays, school events and community events."
-    }
+    },
+    "setupFee": 125
   },
   {
     "id": "crown-rush-42",
@@ -203,9 +206,9 @@
     "status": "Available Now",
     "image": "/images/crown-rush-42.jpeg",
     "metaTitle": "Crown Rush 42 Rental | 42-Foot Water Slide & Obstacle Course | Nova Kingdom Rentals",
-    "metaDescription": "Crown Rush 42 — our full 42 ft obstacle course (Crown Quest + Crown Cascade combined). $549. Setup and takedown included. Delivery is quoted based on your address — request a quote. Nova Scotia.",
+    "metaDescription": "Crown Rush 42 — our full 42 ft obstacle course (Crown Quest + Crown Cascade combined). $549. Setup and takedown: $100. Delivery is quoted based on your address — request a quote. Nova Scotia.",
     "shortDescription": "Full 42 ft obstacle course — Crown Quest and Crown Cascade combined.",
-    "fullDescription": "Crown Rush 42 is our full 42 ft obstacle course. Crown Quest and Crown Cascade can be rented separately, or combined together as Crown Rush 42.\n\nValue: Crown Quest ($369) + Crown Cascade ($379) separately = $748. Crown Rush 42 as the full combined obstacle course = $549.\n\nSetup and takedown included; delivery extra; HST extra.",
+    "fullDescription": "Crown Rush 42 is our full 42 ft obstacle course. Crown Quest and Crown Cascade can be rented separately, or combined together as Crown Rush 42.\n\nValue: Crown Quest ($369) + Crown Cascade ($379) separately = $748. Crown Rush 42 as the full combined obstacle course = $549.\n\nSetup and takedown: $100; delivery extra; HST extra.",
     "bestFor": [
       "Big birthdays",
       "Schools",
@@ -228,7 +231,7 @@
     "wetUse": true,
     "dimensions": "12.8m x 2.5m x 3.66m / 42ft x 8.2ft x 12ft",
     "specs": [
-      "Setup and takedown included",
+      "Setup and takedown: $100",
       "Delivery extra",
       "HST extra"
     ],
@@ -255,7 +258,8 @@
       ],
       "about": "Two attractions, one epic course. Crown Rush 42 joins Crown Quest and Crown Cascade into one 42-ft run — climb, crawl and dodge through the obstacles, then finish on the big slide. Run it dry, or add water on hot days for a splash finish. A crowd-pleaser for big birthdays, school fun days and community events.",
       "save": "Save $199 vs renting both separately"
-    }
+    },
+    "setupFee": 100
   },
   {
     "id": "crown-pirate-adventure",
@@ -269,7 +273,7 @@
     "metaTitle": "Crown Pirate Adventure Rental Nova Scotia | Bounce & Slide Combo | Nova Kingdom Rentals",
     "metaDescription": "Crown Pirate Adventure — a pirate-ship-themed bounce and slide combo inflatable. $499. Available now from Nova Kingdom Rentals in Bridgewater and across Nova Scotia and Atlantic Canada.",
     "shortDescription": "A pirate-ship-themed bounce and slide combo inflatable for birthdays, school events, and community events in Nova Scotia.",
-    "fullDescription": "Crown Pirate Adventure is a pirate-ship-themed bounce and slide combo inflatable — a big-impact attraction that combines a bounce area with a slide for birthdays, school events, community events, and festivals. Setup and takedown included. Final availability, delivery, and setup suitability confirmed manually.",
+    "fullDescription": "Crown Pirate Adventure is a pirate-ship-themed bounce and slide combo inflatable — a big-impact attraction that combines a bounce area with a slide for birthdays, school events, community events, and festivals. Setup and takedown: $75. Final availability, delivery, and setup suitability confirmed manually.",
     "bestFor": [
       "Birthday parties",
       "School events",
@@ -292,7 +296,7 @@
       "Bounce and slide combination",
       "Pirate ship theme",
       "Maximum capacity: 6–8 kids at one time",
-      "Setup and takedown included",
+      "Setup and takedown: $75",
       "Delivery extra",
       "HST extra"
     ],
@@ -317,7 +321,8 @@
         "1 power outlet within 100 ft"
       ],
       "about": "Ahoy, mateys! Crown Pirate Adventure is a pirate-ship bounce and slide combo with big wow factor — bounce on deck, then slide down the side. A crowd-pleaser for birthdays, school events, community events and festivals."
-    }
+    },
+    "setupFee": 75
   },
   {
     "id": "crown-safari",
@@ -331,7 +336,7 @@
     "metaTitle": "Crown Safari Rental Nova Scotia | Large Inflatable | Nova Kingdom Rentals",
     "metaDescription": "Crown Safari inflatable rental in Nova Scotia. $449. Setup included. Bridgewater and across Nova Scotia and Atlantic Canada.",
     "shortDescription": "A large safari-themed inflatable for birthdays, school events, and community events in Nova Scotia.",
-    "fullDescription": "Crown Safari is a large safari-themed inflatable — a big-impact attraction for birthdays, school events, community events, and festivals. Setup and takedown included. Final availability, delivery, and setup suitability confirmed manually.",
+    "fullDescription": "Crown Safari is a large safari-themed inflatable — a big-impact attraction for birthdays, school events, community events, and festivals. Setup and takedown: $75. Final availability, delivery, and setup suitability confirmed manually.",
     "bestFor": [
       "Birthday parties",
       "School events",
@@ -348,7 +353,7 @@
     "wetUse": false,
     "dimensions": "33 ft L × 12 ft W × 14 ft H",
     "specs": [
-      "Setup and takedown included",
+      "Setup and takedown: $75",
       "Delivery extra",
       "HST extra"
     ],
@@ -373,7 +378,8 @@
         "2 power outlets (separate circuits) within 100 ft"
       ],
       "about": "Head out on safari! Crown Safari is a large safari-themed inflatable that makes a big impact at any event — great for birthdays, school events, community events and festivals."
-    }
+    },
+    "setupFee": 75
   },
   {
     "id": "nova-surf-slide",
@@ -388,7 +394,7 @@
     "metaTitle": "Nova Surf Slide Rental Nova Scotia | Tropical Water Slide with Pool | Nova Kingdom Rentals",
     "metaDescription": "Nova Surf Slide — an 18 ft tall tropical water slide with a splash pool. Dry $449 or wet $499. Coming Soon to Nova Kingdom Rentals in Bridgewater and across Nova Scotia and Atlantic Canada.",
     "shortDescription": "An 18 ft tall tropical water slide with a splash pool for summer birthdays and backyard parties in Nova Scotia. Coming Soon.",
-    "fullDescription": "Nova Surf Slide is an 18 ft tall tropical-themed water slide that ends in a refreshing splash pool — a summer favourite for birthdays, backyard parties, and hot-weather events. Run it wet with the pool, or set it up dry. It also pairs with the Nova Reef Runner to create our full 72 ft Obstacle Course. Setup and takedown included. Coming Soon — contact us to be notified when it launches. Final availability, delivery, and setup suitability confirmed manually.",
+    "fullDescription": "Nova Surf Slide is an 18 ft tall tropical-themed water slide that ends in a refreshing splash pool — a summer favourite for birthdays, backyard parties, and hot-weather events. Run it wet with the pool, or set it up dry. It also pairs with the Nova Reef Runner to create our full 72 ft Obstacle Course. Setup and takedown: $100. Coming Soon — contact us to be notified when it launches. Final availability, delivery, and setup suitability confirmed manually.",
     "bestFor": [
       "Summer birthdays",
       "Backyard parties",
@@ -416,7 +422,7 @@
       "Splash pool",
       "Dry $449 · Wet / with pool $499",
       "Part of the full 72 ft Obstacle Course (with Nova Reef Runner)",
-      "Setup and takedown included",
+      "Setup and takedown: $100",
       "Delivery extra",
       "HST extra"
     ],
@@ -443,7 +449,8 @@
         "A spot where water can drain (for wet use)"
       ],
       "about": "Surf's up! Nova Surf Slide is an 18 ft tall tropical water slide that lands in a refreshing splash pool. Run it wet on hot days or set it up dry — a summer favourite for birthdays, backyard parties and hot-weather events. Pair it with Nova Reef Runner for our full 72 ft Obstacle Course."
-    }
+    },
+    "setupFee": 100
   },
   {
     "id": "nova-reef-runner",
@@ -458,7 +465,7 @@
     "metaTitle": "Nova Reef Runner Rental Nova Scotia | Tropical Obstacle Course | Nova Kingdom Rentals",
     "metaDescription": "Nova Reef Runner — a 31.5 ft tropical inflatable obstacle course for schools, festivals, and community events. $449. Coming Soon to Nova Kingdom Rentals in Nova Scotia.",
     "shortDescription": "A 31.5 ft tropical inflatable obstacle course for schools, festivals, and community events in Nova Scotia. Coming Soon.",
-    "fullDescription": "Nova Reef Runner is a 31.5 ft tropical-themed inflatable obstacle course packed with pop-up obstacles to climb, dodge, and race through — built for schools, festivals, community events, and bigger groups. It also pairs with the Nova Surf Slide to create our full 72 ft Obstacle Course. Setup and takedown included. Coming Soon — contact us to be notified when it launches. Final availability, delivery, and setup suitability confirmed manually.",
+    "fullDescription": "Nova Reef Runner is a 31.5 ft tropical-themed inflatable obstacle course packed with pop-up obstacles to climb, dodge, and race through — built for schools, festivals, community events, and bigger groups. It also pairs with the Nova Surf Slide to create our full 72 ft Obstacle Course. Setup and takedown: $100. Coming Soon — contact us to be notified when it launches. Final availability, delivery, and setup suitability confirmed manually.",
     "bestFor": [
       "Schools",
       "Festivals",
@@ -482,7 +489,7 @@
       "31.5 ft tropical obstacle course",
       "Pop-up obstacles to climb and dodge",
       "Part of the full 72 ft Obstacle Course (with Nova Surf Slide)",
-      "Setup and takedown included",
+      "Setup and takedown: $100",
       "Delivery extra",
       "HST extra"
     ],
@@ -507,7 +514,8 @@
         "1 power outlet within 100 ft"
       ],
       "about": "Race the reef! Nova Reef Runner is a 31.5 ft tropical obstacle course packed with pop-up obstacles to climb, dodge and race through — built for schools, festivals, community events and bigger groups. Pair it with Nova Surf Slide for our full 72 ft Obstacle Course."
-    }
+    },
+    "setupFee": 100
   },
   {
     "id": "crown-island-combo-with-pool",
@@ -519,9 +527,9 @@
     "status": "Available Now",
     "image": "/images/crown-island-combo-pool.jpg",
     "metaTitle": "Crown Island Combo with Pool Rental | Tropical Bounce, Slide & Splash | Nova Kingdom Rentals",
-    "metaDescription": "Tropical combo inflatable with bounce area, slide and splash pool for wet use. $399. Setup and takedown included. Delivery is quoted based on your address — request a quote. Bridgewater and across Nova Scotia and Atlantic Canada.",
+    "metaDescription": "Tropical combo inflatable with bounce area, slide and splash pool for wet use. $399. Setup and takedown: $75. Delivery is quoted based on your address — request a quote. Bridgewater and across Nova Scotia and Atlantic Canada.",
     "shortDescription": "Tropical combo with bounce, slide and splash pool — wet use. $399.",
-    "fullDescription": "The Crown Island Combo with Pool is the splash version of our tropical combo — a bounce area and slide that ends in a pool. A summer favourite for backyard birthdays, hot-weather parties, and family events.\n\nThis is the wet setup, with the pool — $399. Prefer it dry? See the Crown Island Combo ($349). Setup and takedown included. Final availability, delivery, and setup suitability confirmed manually.",
+    "fullDescription": "The Crown Island Combo with Pool is the splash version of our tropical combo — a bounce area and slide that ends in a pool. A summer favourite for backyard birthdays, hot-weather parties, and family events.\n\nThis is the wet setup, with the pool — $399. Prefer it dry? See the Crown Island Combo ($349). Setup and takedown: $75. Final availability, delivery, and setup suitability confirmed manually.",
     "bestFor": [
       "Summer birthdays",
       "Backyard parties",
@@ -556,7 +564,7 @@
       "Capacity: designed for both adults and kids, up to 8 users",
       "Adults max 2 at a time",
       "Adult supervision required",
-      "Setup and takedown included",
+      "Setup and takedown: $75",
       "Delivery extra",
       "HST extra"
     ],
@@ -594,7 +602,8 @@
         "A garden hose to fill the pool"
       ],
       "about": "Bounce, slide, splash! The Crown Island Combo with Pool is the wet version of our tropical combo — the slide ends in a splash pool. A summer favourite for hot-weather birthdays and family parties, made for kids and adults to enjoy together. Prefer it dry? See Crown Island Combo."
-    }
+    },
+    "setupFee": 75
   },
   {
     "id": "crown-cascade",
@@ -631,7 +640,7 @@
     "duration": "Private parties: up to 4 hrs · Events: up to 3 hrs",
     "wetUse": true,
     "specs": [
-      "Setup and takedown included",
+      "Setup and takedown: $75",
       "Delivery extra",
       "HST extra"
     ],
@@ -658,7 +667,8 @@
         "A spot where water can drain (for wet use)"
       ],
       "about": "Climb up, slide down, do it again. Crown Cascade is a colourful slide that works dry or wet, so it's a hit all season — add water on hot days for a splash finish. Great for summer birthdays and backyard parties. Want more? Pair it with Crown Quest as Crown Rush 42, our full 42-ft course."
-    }
+    },
+    "setupFee": 75
   },
   {
     "id": "crown-quest",
@@ -693,7 +703,7 @@
     "duration": "Private parties: up to 4 hrs · Events: up to 3 hrs",
     "wetUse": false,
     "specs": [
-      "Setup and takedown included",
+      "Setup and takedown: $75",
       "Delivery extra",
       "HST extra"
     ],
@@ -718,7 +728,8 @@
         "1 power outlet within 100 ft"
       ],
       "about": "Ready, set, go! Crown Quest is a royal obstacle course built for climbing, crawling and racing through. It keeps kids moving and lines flowing, which makes it a favourite for school fun days, community events and big birthdays. Want the full 42-ft run? Pair it with Crown Cascade as Crown Rush 42."
-    }
+    },
+    "setupFee": 75
   },
   {
     "id": "crown-island-combo",
@@ -730,9 +741,9 @@
     "status": "Available Now",
     "image": "/images/crown-island-combo.jpeg",
     "metaTitle": "Crown Island Combo Rental | Tropical Bounce & Slide | Nova Kingdom Rentals",
-    "metaDescription": "Tropical combo inflatable with bounce area and slide, dry use. $349. Setup and takedown included. Delivery is quoted based on your address — request a quote. Bridgewater and across Nova Scotia and Atlantic Canada.",
+    "metaDescription": "Tropical combo inflatable with bounce area and slide, dry use. $349. Setup and takedown: $75. Delivery is quoted based on your address — request a quote. Bridgewater and across Nova Scotia and Atlantic Canada.",
     "shortDescription": "Tropical combo with bounce and slide — dry use. $349.",
-    "fullDescription": "The Crown Island Combo brings tropical party energy with a bounce area and slide. It is a strong choice for backyard birthdays, summer parties, and family events.\n\nThis is the dry setup, without the pool — $349. Want the splash version? See the Crown Island Combo with Pool ($399). Setup and takedown included. Final availability, delivery, and setup suitability confirmed manually.",
+    "fullDescription": "The Crown Island Combo brings tropical party energy with a bounce area and slide. It is a strong choice for backyard birthdays, summer parties, and family events.\n\nThis is the dry setup, without the pool — $349. Want the splash version? See the Crown Island Combo with Pool ($399). Setup and takedown: $75. Final availability, delivery, and setup suitability confirmed manually.",
     "bestFor": [
       "Backyard birthdays",
       "Summer parties",
@@ -765,7 +776,7 @@
       "Capacity: designed for both adults and kids, up to 8 users",
       "Adults max 2 at a time",
       "Adult supervision required",
-      "Setup and takedown included",
+      "Setup and takedown: $75",
       "Delivery extra",
       "HST extra"
     ],
@@ -797,7 +808,8 @@
         "1 power outlet within 100 ft"
       ],
       "about": "Bring the tropics to your backyard. Crown Island Combo has a bounce area and a slide in a bright island theme — and it's built for kids and adults to enjoy together. A strong pick for backyard birthdays, summer parties and family events. Want a splash? See Crown Island Combo with Pool."
-    }
+    },
+    "setupFee": 75
   },
   {
     "id": "crown-climber",
@@ -835,7 +847,7 @@
     "wetUse": false,
     "dimensions": "5m x 4m x 4m / 16.4ft x 13.1ft x 13.1ft",
     "specs": [
-      "Setup and takedown included",
+      "Setup and takedown: $75",
       "Delivery extra",
       "HST extra"
     ],
@@ -860,7 +872,8 @@
         "1 power outlet within 100 ft"
       ],
       "about": "Up, up and over! Crown Climber is a compact climbing inflatable made for young kids — simple, active climbing fun that's not too big or intimidating. A great fit for backyard birthdays, daycare events and younger school groups."
-    }
+    },
+    "setupFee": 75
   },
   {
     "id": "crown-dino-combo",
@@ -896,7 +909,7 @@
     "wetUse": false,
     "dimensions": "4m x 4m x 3m / 13.1ft x 13.1ft x 9.8ft",
     "specs": [
-      "Setup and takedown included",
+      "Setup and takedown: $75",
       "Delivery extra",
       "HST extra"
     ],
@@ -921,7 +934,8 @@
         "1 power outlet within 100 ft"
       ],
       "about": "Roar into the party! Crown Dino Combo is a colourful dinosaur bounce house with its own slide, sized just right for younger kids. A perfect fit for dinosaur birthdays and backyard parties."
-    }
+    },
+    "setupFee": 75
   },
   {
     "id": "crown-ice-palace-combo",
@@ -935,7 +949,7 @@
     "metaTitle": "Crown Ice Palace Combo Rental Nova Scotia | Nova Kingdom Rentals",
     "metaDescription": "Crown Ice Palace Combo inflatable rental in Nova Scotia. $349. Setup included. Bridgewater and across Nova Scotia and Atlantic Canada.",
     "shortDescription": "An ice-palace-themed combo inflatable for birthdays, school events, and community events in Nova Scotia.",
-    "fullDescription": "Crown Ice Palace Combo is an ice-palace-themed combo inflatable with bounce and slide fun — great for birthdays, school events, and community events. Setup and takedown included. Final availability, delivery, and setup suitability confirmed manually.",
+    "fullDescription": "Crown Ice Palace Combo is an ice-palace-themed combo inflatable with bounce and slide fun — great for birthdays, school events, and community events. Setup and takedown: $75. Final availability, delivery, and setup suitability confirmed manually.",
     "bestFor": [
       "Birthday parties",
       "School events",
@@ -952,7 +966,7 @@
     "wetUse": false,
     "dimensions": "20 ft L × 17 ft W × 18 ft H",
     "specs": [
-      "Setup and takedown included",
+      "Setup and takedown: $75",
       "Delivery extra",
       "HST extra"
     ],
@@ -977,7 +991,8 @@
         "2 power outlets (separate circuits) within 100 ft"
       ],
       "about": "Step inside a frosty castle! Crown Ice Palace Combo is an ice-palace-themed bounce and slide combo made just for kids. A cool pick for birthdays, school events and community events."
-    }
+    },
+    "setupFee": 75
   },
   {
     "id": "crown-dash",
@@ -991,7 +1006,7 @@
     "metaTitle": "Crown Dash Inflatable Rental Nova Scotia | Nova Kingdom Rentals",
     "metaDescription": "Crown Dash inflatable rental in Nova Scotia. $349. Setup included. Bridgewater and across Nova Scotia and Atlantic Canada.",
     "shortDescription": "A new active-play inflatable for birthdays, school events, and community events in Nova Scotia.",
-    "fullDescription": "Crown Dash is an active-play inflatable that keeps kids moving — a fun pick for birthdays, school events, and community events. Setup and takedown included. Final availability, delivery, and setup suitability confirmed manually.",
+    "fullDescription": "Crown Dash is an active-play inflatable that keeps kids moving — a fun pick for birthdays, school events, and community events. Setup and takedown: $75. Final availability, delivery, and setup suitability confirmed manually.",
     "bestFor": [
       "Birthday parties",
       "School events",
@@ -1007,7 +1022,7 @@
     "wetUse": false,
     "dimensions": "13 ft L × 15 ft W × 10 ft H",
     "specs": [
-      "Setup and takedown included",
+      "Setup and takedown: $75",
       "Delivery extra",
       "HST extra"
     ],
@@ -1032,7 +1047,8 @@
         "2 power outlets (separate circuits) within 100 ft"
       ],
       "about": "On your marks! Crown Dash is an active-play obstacle inflatable that keeps kids moving — a compact, high-energy pick for birthdays, school events and community events."
-    }
+    },
+    "setupFee": 75
   },
   {
     "id": "360-video-booth",
@@ -1175,7 +1191,7 @@
       "Height: 10.2 ft",
       "Suitable for: 2-4 people",
       "Recommended age: 12+",
-      "Setup and takedown included",
+      "Setup and takedown: $35",
       "Delivery extra",
       "HST extra"
     ],
@@ -1200,7 +1216,8 @@
         "1 power outlet within 100 ft"
       ],
       "about": "Take your best shot! Crown Axe Challenge is a giant inflatable target for a safe, competitive throwing game. Friends and families love keeping score — it works as a standalone game or as an add-on with an inflatable."
-    }
+    },
+    "setupFee": 35
   },
   {
     "id": "crown-kick-darts",
@@ -1245,7 +1262,7 @@
       "Depth: 5.3 ft / 1600 mm",
       "Product dimensions: 118.1 x 144.1 x 63 in / 3000 x 3660 x 1600 mm",
       "Inflation time: about 2 minutes",
-      "Setup and takedown included",
+      "Setup and takedown: $35",
       "Delivery extra",
       "HST extra"
     ],
@@ -1271,7 +1288,8 @@
         "1 power outlet within 100 ft"
       ],
       "about": "Kick it for the bullseye! Crown Kick Darts is a giant inflatable dartboard where players kick soccer balls to score. Simple, competitive and fun for sports parties, schools, community events, teens and adults."
-    }
+    },
+    "setupFee": 35
   },
   {
     "id": "nova-hoops-challenge",
@@ -1309,7 +1327,7 @@
     "specs": [
       "13 ft L × 10 ft W × 10 ft H",
       "Basketballs included",
-      "Setup and takedown included",
+      "Setup and takedown: $35",
       "Delivery extra",
       "HST extra"
     ],
@@ -1334,7 +1352,8 @@
         "1 power outlet within 100 ft"
       ],
       "about": "Who's the best shooter? Players race to sink basketballs into the 10, 20 and 30-point hoops on this giant inflatable backboard. Great for birthdays, school events, sports parties and corporate events."
-    }
+    },
+    "setupFee": 35
   },
   {
     "id": "kids-foam-party",
@@ -1533,7 +1552,8 @@
       "Outdoor use only",
       "Water and power access required",
       "Foam solution included based on booking"
-    ]
+    ],
+    "setupFee": 75
   },
   {
     "id": "generator",

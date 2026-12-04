@@ -589,6 +589,34 @@ function promoFor(dateStr, amount) {
   return null;
 }
 
+// ── Setup & takedown fees (per unit) ─────────────────────────────
+// Highest fee in the order is charged in full; every additional unit is $25 less (never below $0).
+// Packages count each attraction inside them. Rush 42 covers Cascade + Quest (one fee).
+const SETUP_FEES = {
+  "product-72-ft-obstacle-course": 150, "product-meltdown-challenge": 150,
+  "product-crown-play-palace": 125,
+  "product-crown-rush-42": 100, "product-nova-surf-slide": 100, "product-nova-reef-runner": 100,
+  "product-crown-pirate-adventure": 75, "product-crown-safari": 75, "product-crown-island-combo-with-pool": 75,
+  "product-crown-cascade": 75, "product-crown-quest": 75, "product-crown-island-combo": 75,
+  "product-crown-climber": 75, "product-crown-dino-combo": 75, "product-crown-ice-palace-combo": 75,
+  "product-crown-dash": 75, "product-inflatable-foam-pit": 75,
+  "product-crown-axe-challenge": 35, "product-crown-kick-darts": 35, "product-nova-hoops-challenge": 35,
+};
+const SETUP_EXTRA_OFF = 25;
+function setupFeeFor(items) {
+  const ids = new Set();
+  for (const item of items) {
+    const pkg = item.includedProducts ? new Set(item.includedProducts) : PKG_INCLUDED_PRODUCTS[item.id];
+    if (pkg) pkg.forEach((pid) => { if (SETUP_FEES[pid]) ids.add(pid); });
+    else if (SETUP_FEES[item.id]) ids.add(item.id);
+  }
+  // A unit covered by Rush 42 has no separate fee
+  ids.forEach((pid) => { const c = PRODUCT_COVERS[pid]; if (c) c.forEach((x) => ids.delete(x)); });
+  const fees = [...ids].map((pid) => SETUP_FEES[pid]).sort((a, b) => b - a);
+  const total = fees.reduce((s, f, i) => s + (i === 0 ? f : Math.max(0, f - SETUP_EXTRA_OFF)), 0);
+  return { total: total, units: fees.length, full: fees.reduce((s, f) => s + f, 0) };
+}
+
 // Returns { productId: coveringItemName } for all products blocked by items currently in cart.
 // Handles: package → its included products, and Rush 42 (standalone or via package) → Cascade + Quest.
 function getIncludedProductIds(cart) {
@@ -797,6 +825,8 @@ function renderPanel() {
 
     body.innerHTML = "";
     body.appendChild(frag);
+    // Recalculate now that the estimate table is on the page (fee row, offers, total)
+    triggerRecalcEstimate();
   } catch (err) {
     console.error("Nova Quote Cart panel render failed:", err);
   }
@@ -1079,9 +1109,10 @@ function makeEstimateSection(items, stats) {
   tbl.innerHTML =
     "<tr><td>Subtotal</td><td id='nk-subtotal-val'>" + escHtml(formatMoney(subtotal)) + "</td></tr>" +
     "<tr id='nk-promo-row' hidden><td id='nk-promo-label' style='color:#1f7a3f;font-weight:700'></td><td id='nk-promo-val' style='color:#1f7a3f;font-weight:700'></td></tr>" +
+    "<tr id='nk-setupfee-row' hidden><td>Setup &amp; takedown<br><small class='nk-delivery-sub' id='nk-setupfee-sub'></small></td><td id='nk-setupfee-val'></td></tr>" +
     "<tr id='nk-booth360-row' hidden><td id='nk-booth360-label' style='font-size:0.82em;color:#888;padding-left:0.8em'></td><td id='nk-booth360-price' style='font-size:0.82em;color:#888'></td></tr>" +
-    "<tr><td>Delivery &amp; setup estimate <span class='nk-tooltip-wrap'>" +
-      "<button class='nk-tooltip-icon nk-tip-setup' type='button' aria-label='About delivery and setup estimate'>ⓘ</button>" +
+    "<tr><td>Delivery estimate <span class='nk-tooltip-wrap'>" +
+      "<button class='nk-tooltip-icon nk-tip-setup' type='button' aria-label='About delivery estimate'>ⓘ</button>" +
       "<span class='nk-tooltip-body nk-tip-body-setup'>Delivery extra. Staff travel time is included. Anchoring for non-grass surfaces confirmed after setup review. Final logistics reviewed after booking.</span>" +
     "</span></td><td id='nk-setup-val'>Enter event address below</td></tr>" +
     "<tr><td>Event attendant estimate</td><td id='nk-attendant-val'>—</td></tr>" +
@@ -1242,7 +1273,7 @@ function makeFormSection(items, stats) {
       const staffFee   = Math.round(billableHr * TRAVEL_RATE * 100) / 100;
       deliveryCost     = Math.round((distFee + staffFee) * 100) / 100;
       const fmtHr      = parseFloat(billableHr.toFixed(2)).toString();
-      deliverySubText  = "Includes delivery, setup, and staff travel.";
+      deliverySubText  = "Includes delivery and staff travel.";
     }
 
     // ── Combined display ──────────────────────────────────────────
@@ -1337,6 +1368,15 @@ function makeFormSection(items, stats) {
       }
     }
 
+    var sf = setupFeeFor(items);
+    var sfRow = eid("nk-setupfee-row");
+    if (sfRow) {
+      sfRow.hidden = sf.units === 0;
+      eid("nk-setupfee-val").textContent = formatMoney(sf.total);
+      eid("nk-setupfee-sub").textContent = sf.units > 1 ? sf.units + " units \xb7 $25 off each extra unit (saves " + formatMoney(sf.full - sf.total) + ")" : "";
+    }
+    effectiveSubtotal = effectiveSubtotal + sf.total;
+
     if (deliveryState.isPending) {
       totalEl.textContent = formatMoney(effectiveSubtotal + sandbags + attendantCost) + " + delivery (pending)";
     } else if (deliveryManual && sandbagManual) {
@@ -1392,7 +1432,8 @@ function makeFormSection(items, stats) {
       : 0;
     const promoFinal = promoFor(formState.eventDate, subtotal);
     const winterDiscountFinal = promoFinal && promoFinal.type === "winter" ? promoFinal.discount : 0;
-    const totalFinal = subtotal - winterDiscountFinal + combinedFeePayload + sandbags + attendantCostFinal;
+    const setupFinal = setupFeeFor(items);
+    const totalFinal = subtotal - winterDiscountFinal + setupFinal.total + combinedFeePayload + sandbags + attendantCostFinal;
 
     const payload = {
       access_key:            W3F_KEY,
@@ -1420,6 +1461,7 @@ function makeFormSection(items, stats) {
       notes:                 formState.notes,
       selectedItems:         selectedSummary,
       subtotal:              formatMoney(subtotal),
+      setupTakedownFee:      setupFinal.units ? formatMoney(setupFinal.total) + " (" + setupFinal.units + " unit" + (setupFinal.units !== 1 ? "s" : "") + (setupFinal.units > 1 ? ", $25 off each extra unit" : "") + ")" : "None",
       seasonalOffer:         promoFinal ? (promoFinal.type === "winter" ? "Winter Special 10% off: -" + formatMoney(winterDiscountFinal) : (promoFinal.games > 0 ? "Book summer early: " + promoFinal.games + " free lawn game(s) — confirm which" : "Summer early booking (order under $400 — no free games)")) : "None",
       // Delivery
       deliveryLookupSource:    hasDeliveryData ? "api" : "manual — api unavailable or address not entered",
@@ -1441,7 +1483,7 @@ function makeFormSection(items, stats) {
       attendantEstimate:  extraState.attendantsWanted ? formatMoney(attendantCostFinal) + " est." : "N/A",
       estimatedTotal:     hasDeliveryData
         ? formatMoney(totalFinal)
-        : formatMoney(subtotal + sandbags + attendantCostFinal) + (deliveryState.isPending ? " + delivery (pending)" : " + delivery (manual)"),
+        : formatMoney(subtotal - winterDiscountFinal + setupFinal.total + sandbags + attendantCostFinal) + (deliveryState.isPending ? " + delivery (pending)" : " + delivery (manual)"),
       disclaimer: DISCLAIMER,
     };
 

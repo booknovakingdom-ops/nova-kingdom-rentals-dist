@@ -52,6 +52,7 @@ function html(p) {
   const fact = (ic, h, body) => '<li><span class="pd-ic" aria-hidden="true">' + ic + '</span><div><b class="pd-h">' + h + "</b>" + (body || "") + "</div></li>";
   const specs = [
     ["Price", esc(p.price) + (d.priceNote ? " <small>(" + esc(d.priceNote) + ")</small>" : "")],
+    ["Setup &amp; takedown", p.setupFee ? "$" + esc(p.setupFee) : ""],
     ["Item size", esc(d.itemSize)],
     ["Space needed", esc(d.spaceNeeded)],
     ["Outlets needed", esc(d.outlets)],
@@ -64,7 +65,7 @@ function html(p) {
     fact("👧", d.capacity ? "Capacity" : "Rules", (d.capacity ? esc(d.capacity) + ". Rules:" : "") + "<ul class=\"pd-rules\">" +
       RULES.filter((r) => !(d.skipShoesRule && r === "No shoes")).map((r) => "<li>" + r + "</li>").join("") + "</ul>") +
     fact("🚚", "Delivery", "From Bridgewater, across Atlantic Canada. Delivery quoted based on your address.") +
-    fact("🛠️", "Setup &amp; takedown included", "We set it up, check it, and take it down.") +
+    (p.setupFee ? fact("🛠️", "Setup &amp; takedown: $" + esc(p.setupFee), "Our team sets it up, checks it and takes it down. Booking more than one item? Each extra unit is $25 less.") : fact("🛠️", "Setup &amp; takedown", "We set it up, check it, and take it down.")) +
     fact("🧽", "Cleaned &amp; sanitized", "Before every rental.") +
     fact("🛡️", "Fully insured") +
     fact("🌬️", "Weather", "Not used in wind 38 km/h or higher. Shut down right away for thunder or lightning.") +
@@ -77,8 +78,24 @@ function html(p) {
     "</p><h2>Specs</h2><table><tbody>" + specs.map((r) => "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>").join("") + "</tbody></table>";
 }
 
+// "+ $75 setup & takedown" line under the hero price (inserted as a sibling; React nodes untouched)
+function syncFeeLine(slug) {
+  const meta = document.querySelector("main > .product-detail-hero .detail-meta");
+  const old = document.getElementById("nk-fee-line");
+  const p = slug && products ? products.find((x) => x.slug === slug && x.setupFee) : null;
+  if (!p || !meta) { if (old) old.remove(); return; }
+  if (old && old.dataset.slug === slug && old.previousElementSibling === meta) return;
+  if (old) old.remove();
+  const el = document.createElement("p");
+  el.id = "nk-fee-line"; el.dataset.slug = slug;
+  el.style.cssText = "margin:6px 0 10px;font-size:.95rem;font-weight:700;opacity:.85";
+  el.textContent = "+ $" + p.setupFee + " setup & takedown";
+  meta.insertAdjacentElement("afterend", el);
+}
+
 function sync() {
   const slug = slugNow();
+  syncFeeLine(slug);
   const existing = document.getElementById("nk-pd");
   const p = slug && products ? products.find((x) => x.slug === slug && x.pageDetails) : null;
   const hero = document.querySelector("main > .product-detail-hero");
