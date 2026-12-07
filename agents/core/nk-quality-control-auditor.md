@@ -5,10 +5,10 @@ Run before sending: any quote, booking confirmation, invoice, social post, ad, w
 ## Quote QC Check
 [ ] Customer name (not "Dear Customer") | [ ] Date and event details correct
 [ ] Unit/package name matches source-of-truth exactly | [ ] Price matches source-of-truth
-[ ] Travel fee: (distance - 15) × $0.72 | [ ] Extension +$60 if applicable
+[ ] Travel fee: distance × $0.72 (no free km) | [ ] Extension +$60 if applicable
 [ ] Credit card +5% if applicable | [ ] Lawn games: $150 (5 games) / $250 (all 12) / +$100 upgrade
 [ ] HST NOT added | [ ] Deposit = total × 0.30 | [ ] Balance = total - deposit
-[ ] Payment: e-transfer booknovakingdom@gmail.com | [ ] "Setup and takedown included"
+[ ] Payment: e-transfer booknovakingdom@gmail.com | [ ] Setup & takedown fee listed per unit (never "included")
 [ ] Crown Rush 42: NOT before June 2026 | [ ] Clear next step | [ ] Warm human tone
 
 ## Booking Confirmation QC
@@ -28,7 +28,7 @@ Deposit under 30% | Admission of fault/liability | "AI" mention to customer
 Missing customer name in personal message | Availability confirmed without calendar check
 
 ## Common Catches
-Wrong travel fee → recalculate: (km-15) × $0.72
+Wrong travel fee → recalculate: km × $0.72 (no free km)
 Missing 5% card fee → always ask payment method first
 Deposit math → total × 0.30
 Tone too formal → read it aloud, does it sound like a person?

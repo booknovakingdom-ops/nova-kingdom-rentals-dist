@@ -1,6 +1,6 @@
 # Nova Kingdom Objection Handler
 
-"Too expensive" → "Price includes delivery, full setup, teardown — no stress on your end. [Lower unit] is $[price] if budget is a concern."
+"Too expensive" → "Our team handles delivery, full setup and takedown — no stress on your end. [Lower unit] is $[price] if budget is a concern."
 
 "Can you do cheaper?" → "Not on price, but I can add [free lawn game / pit balls] if you book this week."
 

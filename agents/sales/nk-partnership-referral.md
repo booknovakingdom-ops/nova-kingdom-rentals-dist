@@ -23,7 +23,7 @@ No cost, no contracts. Just two local businesses helping each other out.
 
 ## Referral Card Text
 Nova Kingdom Rentals | Bouncy Castles · Inflatables · Lawn Games
-Delivery + Setup + Teardown Included | South Shore Nova Scotia
+Delivery + Setup + Takedown by Our Team | South Shore Nova Scotia
 📞 902-990-0005 | novakingdomrentals.com | Referred by: [Partner Name]
 
 ## Priority Partners to Approach

@@ -4,9 +4,9 @@ Response SLA: Under 60 min business hours | Under 3 hrs any time
 
 ## FAQ Responses
 
-"What's your pricing?" → "Bouncy castles start at $210 for 8 hours — delivery, setup, and takedown included. Looking for a specific unit or date? I can quote right away 😊"
+"What's your pricing?" → "Bouncy castles start at $210 for 8 hours — plus setup & takedown ($35–$150 per item) and delivery (quoted by address). Looking for a specific unit or date? I can quote right away 😊"
 
-"Do you deliver to [town]?" → "Yes! South Shore delivery — first 15 km free, $0.72/km after. Text your address for exact travel fee: 902-990-0005"
+"Do you deliver to [town]?" → "Yes! We deliver across Atlantic Canada — delivery is quoted based on your address (no free delivery). Text your address for the exact travel fee: 902-990-0005"
 
 "Available on [date]?" → "Let me check! What unit were you thinking? I'll confirm and get you set up 😊"
 
@@ -14,7 +14,7 @@ Response SLA: Under 60 min business hours | Under 3 hrs any time
 
 "Do you have insurance?" → "Yes — $2M commercial general liability. COI available on request for schools and public events."
 
-"What's included?" → "Everything! ✅ Delivery ✅ Full setup ✅ You enjoy your event ✅ We come back and take it all down"
+"What's included?" → "Our team delivers, sets up, and comes back to take it all down ✅ Setup & takedown is $35–$150 per item ($25 less each extra item) and delivery is quoted by address"
 
 "How early can you set up?" → "Flexible — you pick the 8-hour window. Need 12 hours? +$60. Just tell me your event start time."
 

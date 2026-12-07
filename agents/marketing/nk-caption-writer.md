@@ -3,7 +3,7 @@
 ## Product Post Formula
 [Hook — 1 line specific benefit]
 [Product name + price + duration]
-[Delivery/setup included]
+[Setup & takedown by our team — fee per unit; delivery quoted]
 [One social proof line if available]
 📍 Bridgewater, NS — South Shore delivery available
 📞 Text to book: 902-990-0005

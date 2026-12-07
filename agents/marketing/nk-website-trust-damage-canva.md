@@ -2,8 +2,8 @@
 
 ## Website Conversion Checklist
 [ ] "Book Now" CTA visible above fold | [ ] Phone number clickable (tel: link)
-[ ] Service area stated clearly | [ ] "Delivery, setup & teardown included" on homepage
-[ ] Trust badges: insurance, registered, setup included | [ ] Real event photos (not stock)
+[ ] Service area stated clearly | [ ] Setup & takedown fees listed clearly (no "included" claims)
+[ ] Trust badges: insurance, registered, setup & takedown fees listed | [ ] Real event photos (not stock)
 [ ] Package cards with prices | [ ] Mobile-friendly | [ ] Page loads under 3 seconds
 [ ] Contact form working
 
@@ -18,7 +18,7 @@ Package has no games → "Add 5 games for $150 / all 12 for $250"
 
 ## Trust Assets (Create in Canva)
 Badges: ✅ Fully Insured ($2M) | ✅ Registered Business (Baaz Global Inc.)
-✅ Setup & Teardown Always Included | ✅ Locally Owned in Bridgewater NS
+✅ Setup & Takedown by Our Team | ✅ Locally Owned in Bridgewater NS
 ✅ Cleaned & Inspected After Every Rental
 
 Review Graphics: Screenshot 5-star → branded graphic → post weekly

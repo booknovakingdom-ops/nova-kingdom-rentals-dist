@@ -786,7 +786,7 @@ def route_metadata(
     routes: dict[str, dict[str, Any]] = {
         "/": {
             "title": "Bouncy Castle & Inflatable Rentals Bridgewater NS | Nova Kingdom Rentals",
-            "description": "Bouncy castle rentals near you — Bridgewater, the South Shore, and across Nova Scotia and Atlantic Canada. Water slides, foam parties, 360 Video Booth, tents, and packages. Setup included.",
+            "description": "Bouncy castle rentals near you — Bridgewater, the South Shore, and across Nova Scotia and Atlantic Canada. Water slides, foam parties, 360 Video Booth, tents, and packages. Setup & takedown by our team.",
             "image": GENERAL_IMAGE,
             "schema": [
                 website_schema(site_info),
@@ -804,7 +804,7 @@ def route_metadata(
         },
         "/rentals": {
             "title": "Inflatable Rentals & Bouncy Castles | Nova Kingdom Rentals NS",
-            "description": "Browse bouncy castles, water slides, inflatable games, and add-ons from Nova Kingdom Rentals. Setup included. Available from Bridgewater across the South Shore, Nova Scotia and Atlantic Canada.",
+            "description": "Browse bouncy castles, water slides, inflatable games, and add-ons from Nova Kingdom Rentals. Setup & takedown by our team. Available from Bridgewater across the South Shore, Nova Scotia and Atlantic Canada.",
             "image": RENTALS_IMAGE,
             "schema": [
                 item_list_schema("Nova Kingdom Rentals inflatable rentals", "/rentals", product_items),
@@ -812,7 +812,7 @@ def route_metadata(
             ],
             "fallback": wrap_fallback(
                 FIXED_H1["/rentals"],
-                render_rentals_fallback(products, "Browse our full lineup of inflatable rentals available across the South Shore, Nova Scotia and Atlantic Canada. Our team handles setup and takedown (priced per unit). Travel quoted separately."),
+                render_rentals_fallback(products, "Browse our full lineup of inflatable rentals available across the South Shore, Nova Scotia and Atlantic Canada. Our team handles setup and takedown. Setup and takedown fees: 72 ft Obstacle Course $150, Meltdown Challenge $150, Crown Play Palace $125, Crown Rush 42 $125, Crown Safari $100, Nova Surf Slide $100, Nova Reef Runner $100; Crown Pirate Adventure, Crown Island Combo, Crown Island Combo with Pool, Crown Cascade, Crown Quest, Crown Climber, Crown Dino Combo, Crown Ice Palace Combo, Crown Dash and the Inflatable Foam Pit $75 each; Crown Axe Challenge, Crown Kick Darts and Nova Hoops Challenge $35 each. Booking more than one item? The highest fee is charged in full and each extra item is $25 less. Travel quoted separately."),
             ),
         },
         "/packages": {

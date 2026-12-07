@@ -12,11 +12,11 @@ I'll check availability right away 😊"
 
 ## Availability Confirmation
 "Great news [Name]! We're available on [date].
-I'd recommend the [Unit] — perfect for [age/size] at $[price] for 8 hours. Delivery, setup, and takedown all included.
+I'd recommend the [Unit] — perfect for [age/size] at $[price] for 8 hours. Setup & takedown $[setup fee] (see nk-source-of-truth.md); delivery quoted by address.
 To lock in your date: $[deposit] deposit. Want me to send the booking details?"
 
 ## Objection — Price
-"That price includes delivery, full setup, and teardown — no stress on your end. If budget is a concern, [lower unit] is $[price] and still incredible. Want that instead?"
+"Our team handles delivery, full setup, and takedown — no stress on your end (setup & takedown fee per unit, delivery quoted by address). If budget is a concern, [lower unit] is $[price] and still incredible. Want that instead?"
 
 ## Objection — Need to think about it
 "Of course! Just a heads up — [date] books fast. I can hold it with a deposit if you decide. No pressure 😊"

@@ -28,10 +28,10 @@ Text 902-990-0005 to check your date. CTA: Send Message"
 
 "Still thinking about it?
 You checked out Nova Kingdom Rentals. Here's what you should know:
-✅ Setup & teardown always included | ✅ Fully insured | ✅ Starting at $210
+✅ Setup & takedown by our team | ✅ Fully insured | ✅ Starting at $210
 Your date might still be available. Text: 902-990-0005 | CTA: Check Availability"
 
 ## Rules
-Always include price/range in MOF/BOF ads | Always mention delivery + setup included
+Always include price/range in MOF/BOF ads | Never say delivery or setup is included/free
 Geo-reference every ad (South Shore, Bridgewater, county names)
 Deliver 3 variations per funnel stage for Meta to test

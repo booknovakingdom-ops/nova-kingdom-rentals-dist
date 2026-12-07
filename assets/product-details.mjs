@@ -93,8 +93,28 @@ function syncFeeLine(slug) {
   meta.insertAdjacentElement("afterend", el);
 }
 
+// "+ $75 setup & takedown" under the price on every product card (rentals list, homepage, etc.)
+function syncCards() {
+  if (!products) return;
+  document.querySelectorAll(".product-card").forEach((card) => {
+    if (card.querySelector(".nk-card-fee")) return;
+    const a = card.querySelector('a[href^="/rentals/"]');
+    const price = card.querySelector(".product-body > strong");
+    if (!a || !price) return;
+    const slug = (a.getAttribute("href").match(/^\/rentals\/([^/?#]+)/) || [])[1];
+    const p = slug && products.find((x) => x.slug === slug && x.setupFee);
+    if (!p) return;
+    const el = document.createElement("small");
+    el.className = "nk-card-fee";
+    el.style.cssText = "display:block;margin:2px 0 6px;font-weight:700;opacity:.8";
+    el.textContent = "+ $" + p.setupFee + " setup & takedown";
+    price.insertAdjacentElement("afterend", el);
+  });
+}
+
 function sync() {
   const slug = slugNow();
+  syncCards();
   syncFeeLine(slug);
   const existing = document.getElementById("nk-pd");
   const p = slug && products ? products.find((x) => x.slug === slug && x.pageDetails) : null;
@@ -131,7 +151,7 @@ function boot() {
     let busy = false;
     new MutationObserver(() => {
       if (busy) return; busy = true;
-      requestAnimationFrame(() => { try { if (slugNow()) load(); sync(); } catch (e) {} busy = false; });
+      requestAnimationFrame(() => { try { if (slugNow() || document.querySelector(".product-card")) load(); sync(); } catch (e) {} busy = false; });
     }).observe(document.body, { childList: true, subtree: true });
     window.addEventListener("popstate", () => setTimeout(() => { try { sync(); } catch (e) {} }, 80));
   } catch (err) { console.error("NK product details failed:", err); }

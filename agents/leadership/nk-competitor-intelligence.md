@@ -16,7 +16,7 @@ Most competitors are: home-based, part-time, 1-3 units, no branding, inconsisten
 
 Nova Kingdom advantages:
 - Named Crown series product line
-- Full delivery + setup + teardown ALWAYS included
+- Full delivery + setup + takedown by our team (setup fee per unit, delivery quoted)
 - Crown Rush 42 — likely largest in region
 - Active social + SEO
 - $2M liability insurance (most can't prove this)

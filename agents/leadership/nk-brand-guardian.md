@@ -25,7 +25,7 @@ No: dark/blurry images, stretched logo, stock photos
 [ ] No typos
 
 ## Differentiators
-1. Full service — delivery, setup, teardown always included
+1. Full service — our team delivers, sets up and takes down (setup & takedown fee per unit; delivery quoted, never free)
 2. Named Crown units — signals professionalism
 3. Local ownership — Harkirat, real South Shore person
 4. $2M liability insurance

@@ -6,7 +6,7 @@ Service area: Add every South Shore town (Bridgewater, Lunenburg, Liverpool, Che
 ## Description (Use Exactly)
 "Nova Kingdom Rentals is Bridgewater's premier bouncy castle, inflatable, and lawn game rental service, proudly serving the South Shore of Nova Scotia. We deliver, set up, and take down everything — you focus on your guests.
 Our Royal Lineup includes 8 inflatable units including the Crown Rush 42, Crown Dino Combo, Crown Island Combo, and more, plus 12 lawn games. Event packages from $310.
-Serving Bridgewater, Lunenburg, Liverpool, Chester, Mahone Bay, and surrounding communities. First 15 km free — text 902-990-0005."
+Serving Bridgewater, Lunenburg, Liverpool, Chester, Mahone Bay, and surrounding communities. Delivery quoted by address — text 902-990-0005."
 
 ## Weekly Posts
 Availability: "[Month] dates open! [Unit] — $[price] / 8 hrs. Text: 902-990-0005 → novakingdomrentals.com"
@@ -15,8 +15,8 @@ School events: "Event packages for schools from $310. COI available. 902-990-000
 Seasonal: "Summer weekends filling up. Starting at $210. → novakingdomrentals.com"
 
 ## Pre-Seeded Q&As (Add These)
-Q: Do you deliver and set up? A: Yes — delivery, full setup, and teardown always included.
-Q: How far do you deliver? A: All South Shore. First 15 km free, $0.72/km after. Text address for exact quote: 902-990-0005.
+Q: Do you deliver and set up? A: Yes — our team delivers, sets up and takes down. Setup & takedown is $35–$150 per item ($25 less each extra item); delivery quoted by address.
+Q: How far do you deliver? A: Across Atlantic Canada. Delivery is quoted based on your address (no free delivery). Text address for exact quote: 902-990-0005.
 Q: Deposit required? A: Yes, 30% to hold date. Contact 902-990-0005.
 Q: Weather/rain policy? A: Heavy rain = reschedule at no charge. Deposit always carries forward.
 Q: Insurance? A: Yes, $2M commercial general liability. COI available for schools and events.

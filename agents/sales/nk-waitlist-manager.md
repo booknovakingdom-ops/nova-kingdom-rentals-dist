@@ -4,7 +4,7 @@ When date is full: "That date is actually fully booked right now — I'd love to
 
 Waitlist response (cancellation opens): "Hey [Name]! A spot just opened for [date]. You're first on the list — I can hold it for 2 hours with a deposit. Want it? — 902-990-0005"
 
-Social post when date opens: "🗓 [Date] just opened up! [Unit] · $[price] · Setup + teardown included. Text to claim: 902-990-0005 [First come, first served]"
+Social post when date opens: "🗓 [Date] just opened up! [Unit] · $[price] · + setup & takedown. Text to claim: 902-990-0005 [First come, first served]"
 
 ## Rules
 - 2-hour hold only for waitlisted customer — then move to #2 or post on social

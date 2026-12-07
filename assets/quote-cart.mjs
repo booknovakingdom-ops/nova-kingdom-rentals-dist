@@ -12,7 +12,7 @@ window.NovaQuoteCartLoaded = true;
 // ── Constants ────────────────────────────────────────────────────
 const CART_KEY    = "nk_quote_v1";
 const W3F_KEY     = "909ed8f7-78ca-494f-b960-1713b60bc012";
-const FREE_KM     = 15;
+const FREE_KM     = 0; // no free delivery km
 const RATE_PER_KM = 0.72;
 const SANDBAG_FEE = 15;
 const TRAVEL_RATE = 25; // $25/hr staff travel, used in auto-calculated delivery estimate
@@ -1469,7 +1469,7 @@ function makeFormSection(items, stats) {
       deliveryDurationOneWay:  hasDeliveryData ? deliveryState.durationMinutes + " min" : "Not available",
       distanceFeeEstimate:     hasDeliveryData ? "Delivery extra" : "Manual",
       staffTravelFeeEstimate:  hasDeliveryData ? "$" + staffFeePayload.toFixed(2) + " (" + parseFloat(billableHrPayload.toFixed(2)) + " hr round trip \xd7 $25)" : "Manual",
-      combinedDeliveryEstimate: hasDeliveryData ? (combinedFeePayload === 0 ? "Free" : "$" + combinedFeePayload.toFixed(2) + " est.") : "Quoted manually after address review",
+      combinedDeliveryEstimate: hasDeliveryData ? ("$" + combinedFeePayload.toFixed(2) + " est.") : "Quoted manually after address review",
       // Sandbag
       sandbagUnitCount:    (!lawnsOnly && inflatableCount > 0) ? String(inflatableCount) : "N/A",
       sandbagEstimate:     sandbags > 0

@@ -16,7 +16,7 @@ Location: Bridgewater, Nova Scotia
 Booking Days: 7 days a week, anytime
 
 ## Pricing Rules
-Travel: First 15 km FREE. $0.72/km after.
+Travel: NO free delivery. $0.72/km from Bridgewater, quoted by address (updated Dec 7, 2026).
 Deposit: 30% of total
 Extension 8hr to 12hr: +$60
 Credit card/bank: +5%
