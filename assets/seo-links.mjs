@@ -63,18 +63,26 @@ function reviewBox() {
   hero.insertAdjacentElement("afterend", sec);
 }
 
+// LED Dance Floor: our own prom video under the product hero
+function ledVideo() {
+  if (document.getElementById("nk-led-video")) return;
+  const hero = document.querySelector("main > .product-detail-hero");
+  if (!hero) return;
+  const sec = document.createElement("section");
+  sec.id = "nk-led-video";
+  sec.setAttribute("aria-label", "LED Dance Floor video");
+  sec.style.cssText = "max-width:760px;margin:18px auto 0;padding:0 16px";
+  sec.innerHTML = '<h2 style="font-size:1.15rem;margin:0 0 10px;color:#16203a">See it in action</h2>' +
+    '<div style="position:relative;background:#000;border-radius:14px;overflow:hidden">' +
+    '<video src="/images/led-dance-floor.mp4" poster="/images/led-dance-floor.jpg" muted autoplay loop playsinline preload="metadata" ' +
+    'aria-label="LED dance floor set up for a prom" style="display:block;width:100%;max-height:520px;object-fit:contain;background:#000"></video></div>';
+  hero.insertAdjacentElement("afterend", sec);
+}
+
 function run() {
   const path = location.pathname.replace(/\/+$/, "");
-  if (path === "/rentals/led-dance-floor") {
-    const img = document.querySelector("main > .product-detail-hero .detail-image");
-    if (img && !document.getElementById("nk-led-note")) {
-      const n = document.createElement("p");
-      n.id = "nk-led-note";
-      n.style.cssText = "margin:6px 0 0;font-size:.85rem;opacity:.75;text-align:center";
-      n.textContent = "Photo: example of the LED dance floor style.";
-      img.insertAdjacentElement("afterend", n);
-    }
-  } else { const n = document.getElementById("nk-led-note"); if (n) n.remove(); }
+  if (path === "/rentals/led-dance-floor") ledVideo();
+  else { const v = document.getElementById("nk-led-video"); if (v) v.remove(); }
   if (path === "" || path === "/contact") reviewBox();
   else { const r = document.getElementById("nk-reviews"); if (r) r.remove(); }
   if (path === "/faq") faqLinks();
