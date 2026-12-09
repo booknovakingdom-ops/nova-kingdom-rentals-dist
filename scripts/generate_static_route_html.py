@@ -92,6 +92,29 @@ def website_schema(site_info: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+GBP_URL = "https://g.page/r/CZXOs7GUjxR5EBI"
+CATALOG_OFFERS: list[dict[str, Any]] = []
+
+
+def build_catalog_offers(products: list[dict[str, Any]]) -> None:
+    """Price list for AI/search engines: every bookable rental with its price."""
+    CATALOG_OFFERS.clear()
+    for p in products:
+        price = re.sub(r"[^0-9.]", "", str(p.get("price", "")).split("/")[0])
+        if not price:
+            continue
+        offer: dict[str, Any] = {
+            "@type": "Offer",
+            "priceCurrency": "CAD",
+            "price": price,
+            "url": f"{BASE_URL}/rentals/{p['slug']}",
+            "itemOffered": {"@type": "Product", "name": p["name"], "category": p.get("category")},
+        }
+        if p.get("setupFee"):
+            offer["description"] = f"Setup and takedown ${p['setupFee']}; delivery quoted by address."
+        CATALOG_OFFERS.append(offer)
+
+
 def business_schema(site_info: dict[str, Any], *, homepage: bool = False) -> dict[str, Any]:
     schema: dict[str, Any] = {
         "@context": "https://schema.org",
@@ -100,7 +123,7 @@ def business_schema(site_info: dict[str, Any], *, homepage: bool = False) -> dic
         "name": site_info["businessName"],
         "legalName": site_info.get("legalOwner"),
         "url": f"{BASE_URL}/",
-        "telephone": site_info.get("phone"),
+        "telephone": "+1-902-990-0005",
         "email": site_info.get("email"),
         "image": absolute_url(RENTALS_IMAGE),
         "logo": {
@@ -112,11 +135,10 @@ def business_schema(site_info: dict[str, Any], *, homepage: bool = False) -> dic
         },
         "priceRange": "$$",
         "currenciesAccepted": "CAD",
-        "paymentAccepted": "Cash, e-Transfer, Deposit",
-        "description": "Bridgewater-based inflatable and party rental business offering bouncy castle rentals, water slides, interactive games, lawn games, 360 Video Booth, and party packages across the South Shore, Nova Scotia and Atlantic Canada.",
+        "paymentAccepted": "e-Transfer, Credit card, Cheque (schools and organizations)",
+        "description": "Bridgewater, Nova Scotia party rental company: bouncy castles and combos from $349, water slides, the 72 ft Obstacle Course, interactive games, foam parties, 360 Video Booth and Mirror Photo Booth, tents, tables and chairs, and party packages. Our team delivers, sets up and takes down across Nova Scotia, New Brunswick and Prince Edward Island. Setup and takedown from $35 to $150 per item; delivery quoted by address.",
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Bridgewater",
             "addressLocality": "Bridgewater",
             "addressRegion": "Nova Scotia",
             "postalCode": "B4V",
@@ -131,9 +153,19 @@ def business_schema(site_info: dict[str, Any], *, homepage: bool = False) -> dic
             {"@type": "City", "name": "Bridgewater", "containedInPlace": {"@type": "State", "name": "Nova Scotia"}},
             {"@type": "Place", "name": "South Shore Nova Scotia"},
             {"@type": "State", "name": "Nova Scotia"},
+            {"@type": "Place", "name": "Halifax Regional Municipality"},
+            {"@type": "State", "name": "New Brunswick"},
+            {"@type": "State", "name": "Prince Edward Island"},
             {"@type": "Place", "name": "Maritimes"},
             {"@type": "Place", "name": "Atlantic Canada"},
         ],
+        "hasMap": GBP_URL,
+        "openingHoursSpecification": [{
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "08:00",
+            "closes": "21:00",
+        }],
         "knowsAbout": [
             "bouncy castle rentals",
             "inflatable rentals",
@@ -145,6 +177,12 @@ def business_schema(site_info: dict[str, Any], *, homepage: bool = False) -> dic
             "school event rentals",
             "community event rentals",
             "festival inflatable rentals",
+            "obstacle course rentals",
+            "water slide rentals",
+            "foam party rentals",
+            "photo booth rentals",
+            "tent rentals",
+            "table and chair rentals",
         ],
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
@@ -152,8 +190,9 @@ def business_schema(site_info: dict[str, Any], *, homepage: bool = False) -> dic
             "url": f"{BASE_URL}/rentals",
         },
     }
+    schema["sameAs"] = [link["href"] for link in site_info.get("socialLinks", [])] + [GBP_URL]
     if homepage:
-        schema["sameAs"] = [link["href"] for link in site_info.get("socialLinks", [])]
+        schema["hasOfferCatalog"]["itemListElement"] = CATALOG_OFFERS
     return schema
 
 
@@ -173,14 +212,14 @@ def organization_schema(site_info: dict[str, Any]) -> dict[str, Any]:
             "caption": site_info["businessName"],
         },
         "email": site_info.get("email"),
-        "telephone": site_info.get("phone"),
+        "telephone": "+1-902-990-0005",
         "address": {
             "@type": "PostalAddress",
             "addressLocality": "Bridgewater",
             "addressRegion": "Nova Scotia",
             "addressCountry": "CA",
         },
-        "sameAs": [link["href"] for link in site_info.get("socialLinks", [])],
+        "sameAs": [link["href"] for link in site_info.get("socialLinks", [])] + [GBP_URL],
     }
 
 
@@ -1017,6 +1056,7 @@ ROOT_DIV_EMPTY = '<div id="root"></div>'
 def main() -> None:
     site_info = load_json("data/siteInfo.json")
     products = load_json("data/products.json")
+    build_catalog_offers(products)
     packages = load_json("data/packages.json")
     faqs = load_json("data/faqs.json")
     seo_pages = load_json("data/seoPages.json")

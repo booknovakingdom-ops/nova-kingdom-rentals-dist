@@ -44,8 +44,29 @@ function foamLine() {
   hero.insertAdjacentElement("afterend", p);
 }
 
+// Real Google review (from the Google Business Profile notification) + link to all reviews
+const GBP = "https://g.page/r/CZXOs7GUjxR5EBI";
+function reviewBox() {
+  if (document.getElementById("nk-reviews")) return;
+  const hero = document.querySelector("main > section");
+  if (!hero) return;
+  const sec = document.createElement("section");
+  sec.id = "nk-reviews";
+  sec.setAttribute("aria-label", "Customer reviews");
+  sec.style.cssText = "max-width:760px;margin:22px auto;padding:18px 18px 16px;background:#fff;border:1px solid #e7dfc8;border-radius:16px;color:#16203a;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.06)";
+  sec.innerHTML =
+    '<div style="color:#e2a400;font-size:1.3rem;letter-spacing:2px" aria-label="5 out of 5 stars">★★★★★</div>' +
+    '<p style="font-weight:800;margin:4px 0 8px;font-size:1.05rem">5-star rated on Google</p>' +
+    '<blockquote style="margin:0 0 6px;font-style:italic;line-height:1.5">“We booked Nova Kingdom for our school spring fair and they were incredible, so accommodating and…”</blockquote>' +
+    '<p style="margin:0 0 12px;font-size:.9rem;opacity:.8">— Ashley N., school spring fair</p>' +
+    '<a href="' + GBP + '" target="_blank" rel="noopener" style="display:inline-block;background:#16203a;color:#f0d16a;font-weight:800;border-radius:999px;padding:10px 18px;text-decoration:none">Read our Google reviews</a>';
+  hero.insertAdjacentElement("afterend", sec);
+}
+
 function run() {
   const path = location.pathname.replace(/\/+$/, "");
+  if (path === "" || path === "/contact") reviewBox();
+  else { const r = document.getElementById("nk-reviews"); if (r) r.remove(); }
   if (path === "/faq") faqLinks();
   else if (path === "/foam-party") foamLine();
   else { const f = document.getElementById("nk-foam-obst"); if (f) f.remove(); }

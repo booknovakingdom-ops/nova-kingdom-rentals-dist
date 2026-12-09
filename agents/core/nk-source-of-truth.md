@@ -16,13 +16,14 @@ Location: Bridgewater, Nova Scotia
 Booking Days: 7 days a week, anytime
 
 ## Pricing Rules
+Hours: Every day 8:00 am – 9:00 pm
 Travel: NO free delivery. $0.72/km from Bridgewater, quoted by address (updated Dec 7, 2026).
 Deposit: 30% of total
 Extension 8hr to 12hr: +$60
 Credit card/bank: +5%
 E-transfer: No fee (booknovakingdom@gmail.com)
 Cheque: Schools/orgs only
-HST: NOT charged unless registered
+HST: REGISTERED (confirmed by Harkirat, Dec 9, 2026) — HST added on top of prices
 Setup & takedown: charged per unit (updated Dec 4, 2026: Safari $100, Rush 42 $125)
   - 72 ft Obstacle Course $150 · Meltdown Challenge $150 · Crown Play Palace $125 · Crown Rush 42 $125
   - Crown Safari $100 · Nova Surf Slide $100 · Nova Reef Runner $100
