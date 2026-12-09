@@ -256,6 +256,13 @@ function enhancePackageCards() {
         fee.style.cssText = "display:block;margin:2px 0 8px;font-weight:700;opacity:.85";
         fee.textContent = "+ " + pkg.setupFee + " setup & takedown";
         priceEl.insertAdjacentElement("afterend", fee);
+        if (pkg.id === "full-kingdom-takeover" && !card.querySelector(".nk-pkg-obst")) {
+          const up = document.createElement("p");
+          up.className = "nk-pkg-obst";
+          up.style.cssText = "margin:0 0 10px;font-weight:700;font-size:.92em";
+          up.innerHTML = 'Want a headline attraction? Add the <a href="/rentals/72-ft-obstacle-course">72 ft Obstacle Course</a>, our biggest inflatable.';
+          fee.insertAdjacentElement("afterend", up);
+        }
       }
     }
     if (!pkg || card.querySelector("[data-package-detail-button]")) return;

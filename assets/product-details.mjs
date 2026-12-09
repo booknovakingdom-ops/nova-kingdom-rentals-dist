@@ -41,6 +41,8 @@ const RULES = [
   "No sharp objects, jewelry or glasses",
 ];
 
+const ALSO_LIKE = ["crown-rush-42", "meltdown-challenge", "crown-dash"];
+
 let products = null, loading = false;
 
 function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -75,7 +77,8 @@ function html(p) {
     "<div><h2>What you'll need</h2><div class=\"pd-box\"><ul>" + li(d.need) + "</ul></div></div>" +
     "</div><h2>About " + esc(p.name) + '</h2><p class="pd-about">' + esc(d.about) +
     (d.save ? '<br><span class="pd-save">' + esc(d.save) + "</span>" : "") +
-    "</p><h2>Specs</h2><table><tbody>" + specs.map((r) => "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>").join("") + "</tbody></table>";
+    "</p><h2>Specs</h2><table><tbody>" + specs.map((r) => "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>").join("") + "</tbody></table>" +
+    (ALSO_LIKE.includes(p.slug) ? '<h2>You may also like</h2><p class="pd-about">Want the biggest challenge? Check out our <a href="/rentals/72-ft-obstacle-course">72 ft obstacle course rental in Nova Scotia</a>: 72 ft end to end with a water slide and splash pool.</p>' : "");
 }
 
 // "+ $75 setup & takedown" line under the hero price (inserted as a sibling; React nodes untouched)
