@@ -65,6 +65,16 @@ function reviewBox() {
 
 function run() {
   const path = location.pathname.replace(/\/+$/, "");
+  if (path === "/rentals/led-dance-floor") {
+    const img = document.querySelector("main > .product-detail-hero .detail-image");
+    if (img && !document.getElementById("nk-led-note")) {
+      const n = document.createElement("p");
+      n.id = "nk-led-note";
+      n.style.cssText = "margin:6px 0 0;font-size:.85rem;opacity:.75;text-align:center";
+      n.textContent = "Photo: example of the LED dance floor style.";
+      img.insertAdjacentElement("afterend", n);
+    }
+  } else { const n = document.getElementById("nk-led-note"); if (n) n.remove(); }
   if (path === "" || path === "/contact") reviewBox();
   else { const r = document.getElementById("nk-reviews"); if (r) r.remove(); }
   if (path === "/faq") faqLinks();
