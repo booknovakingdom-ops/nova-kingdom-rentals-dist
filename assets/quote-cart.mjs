@@ -307,6 +307,10 @@ const CART_ITEM_META = {
     image:      "/images/kids-foam-party.jpg",
     subtitle:   "Price is for the first hour · extra hours quoted · Inflatable Foam Pit option available — confirm at booking",
   },
+  "product-led-dance-floor": {
+    image:    "/images/led-dance-floor.jpg",
+    subtitle: "12 × 12 ft · from $1,099 per event · delivery, setup & takedown quoted",
+  },
   "product-10x10-pop-up-tent": {
     image:    "/images/10x10-pop-up-tent.jpeg",
     subtitle: "$175 rental · optional setup & takedown +$50 · delivery separate · weight bags included",
@@ -756,7 +760,7 @@ function updateBar() {
     } else {
       const inCart = items.some((i) => i.id === pid);
       btn.disabled = false;
-      btn.textContent = inCart ? "In Quote ✓" : "Add to Quote";
+      btn.textContent = inCart ? "In Quote ✓" : (btn.dataset.nkLabel || (pid === "product-led-dance-floor" ? "Request a Quote" : "Add to Quote"));
       btn.classList.toggle("in-cart", inCart);
     }
   });
@@ -1795,8 +1799,13 @@ function enhanceProductDetail() {
   }
   const price = parsePrice(priceEl.textContent);
   if (!price) return;
-  injectAddBtn(hero, id, name, price, id !== BOOTH_360_ID,
+  const isLed = id === "product-led-dance-floor";
+  injectAddBtn(hero, id, name, price, id !== BOOTH_360_ID && !isLed,
     hero.querySelector(".button-row, .button, a"), {});
+  if (isLed) {
+    const b = hero.querySelector('.nk-add-to-quote[data-nk-id="' + id + '"]');
+    if (b) { b.dataset.nkLabel = "Request a Quote"; if (!b.classList.contains("in-cart")) b.textContent = "Request a Quote"; }
+  }
   hideCheckAvailabilityLinks(hero);
 }
 
@@ -2194,6 +2203,7 @@ function enhanceEssentialsGallery() {
     else if (src.indexOf("6ft-rectangular-tables") !== -1)      cfg = { type: "ee",   id: EE_TABLE_ID,  name: "6 ft rectangular tables",     unit: EE_TABLE_PRICE };
     else if (src.indexOf("10x10-pop-up-tent") !== -1)           cfg = { type: "tent", id: "product-10x10-pop-up-tent" };
     else if (src.indexOf("10x20-pole-tent") !== -1)             cfg = { type: "tent", id: "product-10x20-pole-tent" };
+    else if (src.indexOf("led-dance-floor") !== -1)             cfg = { type: "item", id: "product-led-dance-floor", name: "LED Dance Floor", unit: 1099, label: "Request a Quote" };
     if (!cfg) return;
     if (card.querySelector(".nk-add-to-quote")) return;
 
@@ -2202,7 +2212,9 @@ function enhanceEssentialsGallery() {
     btn.dataset.nkId = cfg.id;
     const inCart = loadCart().some(function (i) { return i.id === cfg.id; });
     btn.className = "nk-add-to-quote nk-gallery-add" + (inCart ? " in-cart" : "");
-    btn.textContent = inCart ? "In Quote ✓" : "Add to Quote";
+    const addLabel = cfg.label || "Add to Quote";
+    if (cfg.label) btn.dataset.nkLabel = cfg.label;
+    btn.textContent = inCart ? "In Quote ✓" : addLabel;
 
     btn.addEventListener("click", function (e) {
       // Button lives inside the gallery link — stop the navigation.
@@ -2217,6 +2229,8 @@ function enhanceEssentialsGallery() {
         if (cfg.type === "tent") {
           const t = TENT_PRICING[cfg.id];
           cart.push({ id: cfg.id, name: t.name + " (rental only)", price: t.base, isInflatable: false });
+        } else if (cfg.type === "item") {
+          cart.push({ id: cfg.id, name: cfg.name, price: cfg.unit, isInflatable: false });
         } else {
           cart.push({ id: cfg.id, name: cfg.name + " × 1", price: cfg.unit, isInflatable: false });
         }
@@ -2225,7 +2239,7 @@ function enhanceEssentialsGallery() {
         openPanel(); // adjust quantities / service level in the panel
       }
       const after = loadCart().some(function (i) { return i.id === cfg.id; });
-      btn.textContent = after ? "In Quote ✓" : "Add to Quote";
+      btn.textContent = after ? "In Quote ✓" : addLabel;
       btn.classList.toggle("in-cart", after);
     });
 

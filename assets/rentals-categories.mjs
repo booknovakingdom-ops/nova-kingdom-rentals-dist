@@ -53,6 +53,8 @@ function buildCss() {
     // always on /rentals: drop the duplicate Water Fun list, Generators, 360 booth, two fact boxes, old headings
     P + " " + WATER_SEC + "," + P + " " + GEN_SEC + "," + P + " #nk-photo-booth-section{display:none!important}" +
     P + " .local-fact-grid>article:nth-child(-n+2){display:none!important}" +
+    // LED Dance Floor lives under Event Essentials, not the inflatables list
+    P + " .product-card:has(" + has("led-dance-floor") + "){display:none!important}" +
     P + " " + MAIN_SEC + " .section-heading," + P + " " + GAMES_SEC + " .section-heading{display:none!important}" +
     P + " " + MAIN_SEC + "{padding-bottom:0!important}" + P + " " + GAMES_SEC + "{padding-top:1.4rem!important}" +
     // the pool version is listed under Water only (and All)

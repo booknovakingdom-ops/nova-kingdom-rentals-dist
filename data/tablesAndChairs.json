@@ -48,6 +48,14 @@
       "availability": "available",
       "image": "/images/white-resin-folding-chairs.jpg",
       "note": "100 chairs available in our inventory. $4.49 per chair. Great for weddings, graduations, parties, indoor events, and tent setups. Delivery is quoted based on your address — request a quote. Final availability confirmed manually."
+    },
+    {
+      "id": "led-dance-floor",
+      "name": "LED Dance Floor",
+      "price": "From $1,099 per event · delivery, setup and takedown quoted",
+      "availability": "available",
+      "image": "/images/led-dance-floor.jpg",
+      "note": "12 × 12 ft (144 sq. ft.) LED dance floor. Bring your celebration to life with our LED dance floor, featuring vibrant colour-changing lighting and stunning 3D visual effects. Create an immersive dancing experience that elevates the atmosphere of any event."
     }
   ],
   "addOnNote": "Tables and chairs are available as add-ons with inflatable rentals, foam parties, 360 Video Booth bookings, lawn games, and party packages.",

@@ -7947,6 +7947,12 @@
     "alt": "White resin folding chair rental for weddings and events in Nova Scotia",
     "caption": "White Resin Folding Chairs — $4.49 each",
     "href": "/chair-rentals"
+   },
+   {
+    "src": "/images/led-dance-floor.jpg",
+    "alt": "12 x 12 ft LED dance floor rental in Nova Scotia",
+    "caption": "LED Dance Floor — 12 × 12 ft · from $1,099",
+    "href": "/rentals/led-dance-floor"
    }
   ],
   "links": [
@@ -7971,11 +7977,15 @@
     "href": "/rentals/10x20-pole-tent"
    },
    {
+    "label": "LED Dance Floor",
+    "href": "/rentals/led-dance-floor"
+   },
+   {
     "label": "Request a Rental Item",
     "href": "/request-a-rental"
    }
   ],
-  "heroText": "Chairs from $3, tables from $8, tents from $175. Add-on with any rental or standalone by quote.",
+  "heroText": "Chairs from $3, tables from $8, tents from $175, LED dance floor from $1,099. Add-on with any rental or standalone by quote.",
   "hideServiceCards": true
  },
  {
