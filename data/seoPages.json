@@ -83031,5 +83031,75 @@
    }
   ],
   "cityLinksTitle": "LED dance floor rentals nearby"
+ },
+ {
+  "slug": "all-rentals",
+  "regionType": "local",
+  "title": "All Rentals & Prices | Nova Kingdom Rentals",
+  "metaTitle": "All Party Rentals & Prices | Nova Kingdom Rentals NS",
+  "metaDescription": "Every Nova Kingdom Rentals item and price in one place: bouncy castles from $349, water slides, obstacle courses, foam parties, photo booths, LED dance floor, tents, tables, chairs and packages.",
+  "eyebrow": "Price list",
+  "h1": "All Rentals & Prices",
+  "heroText": "Everything we rent, with prices, in one place. Tap Add to Quote on as many items as you like and send one request.",
+  "intro": "Nova Kingdom Rentals is based in Bridgewater, Nova Scotia, and delivers across Nova Scotia, New Brunswick and PEI. This page lists every rental we offer with its price: bouncy castles and combos, obstacle courses, water slides, interactive games, foam parties, the 360 Video Booth and Mirror Photo Booth, the LED dance floor, tents, tables and chairs, lawn games and party packages. Setup and takedown is listed with each item, and delivery is quoted based on your address.",
+  "serviceAreaText": "Our team delivers, sets up and takes down every rental across Nova Scotia, New Brunswick and Prince Edward Island. Delivery is quoted based on your address. Availability and final pricing are confirmed before booking.",
+  "bestFor": [
+   "Birthday parties",
+   "School events and proms",
+   "Weddings and corporate events",
+   "Community festivals"
+  ],
+  "featuredProductIds": [],
+  "faq": [
+   {
+    "question": "How much are bouncy castle and inflatable rentals?",
+    "answer": "Bouncy castles and combos: Crown Dino Combo $349, Crown Island Combo $349, Crown Ice Palace Combo $349, Crown Dash $349, Crown Climber $349, Crown Island Combo with Pool $399, Crown Safari $449, Crown Pirate Adventure $499, Crown Play Palace $699. Setup and takedown is $75 to $125 per inflatable, with $25 less for each extra item."
+   },
+   {
+    "question": "How much are obstacle course and water slide rentals?",
+    "answer": "Obstacle courses and big attractions: Crown Quest $369, Crown Rush 42 $549, 72 ft Obstacle Course $699, Nova Reef Runner $449 (coming soon), Meltdown Challenge $999 (coming soon). Water slides: Crown Cascade $379, Nova Surf Slide From $449 (coming soon). Setup and takedown is $75 to $150 per item."
+   },
+   {
+    "question": "How much are games, foam parties and photo booths?",
+    "answer": "Interactive games: Crown Axe Challenge $199, Crown Kick Darts $199, Nova Hoops Challenge $199 (coming soon). Foam parties: Kids Foam Party From $299, Inflatable Foam Pit From $349/hr. Photo and video booths: 360 Video Booth From $450, Mirror Photo Booth From $500."
+   },
+   {
+    "question": "How much are tables, chairs, tents and the LED dance floor?",
+    "answer": "Black Padded Folding Chairs $3 each; White Folding Chairs from $3 each; 6 ft Rectangular Tables from $8 each; 10×10 Pop-Up Canopy Tent $175 rental · optional setup and takedown +$50; 10×20 Pole Tent $275 rental · optional setup and takedown +$75; White Resin Folding Chairs $4.49 each; LED Dance Floor From $1,099 per event · delivery, setup and takedown quoted."
+   },
+   {
+    "question": "What party packages do you offer?",
+    "answer": "Family Kingdom $824 (+ $135 setup and takedown); Adventure Kingdom $950 (+ $160 setup and takedown); Rush Party $1,024 (+ $185 setup and takedown); Royal Fun $1,754 (+ $220 setup and takedown); Royal Kingdom $2,369 (+ $345 setup and takedown); Full Kingdom Takeover $4,344 (+ $620 setup and takedown)."
+   },
+   {
+    "question": "Is delivery included?",
+    "answer": "No. Delivery is extra and quoted based on your event address. Our team delivers, sets up and takes down every item."
+   },
+   {
+    "question": "How do I book several items at once?",
+    "answer": "Tap Add to Quote on every item you want, then open your quote and send it with your event date and address. We confirm availability, delivery and the final price before booking. A 30% deposit confirms your date."
+   }
+  ],
+  "ctaHeading": "Ready to plan your event?",
+  "ctaText": "Add the items you want to your quote, or send your event date and address and we will recommend the best setup for your crowd and budget.",
+  "hideServiceCards": true,
+  "links": [
+   {
+    "label": "Inflatables",
+    "href": "/rentals"
+   },
+   {
+    "label": "Packages",
+    "href": "/packages"
+   },
+   {
+    "label": "Event Essentials",
+    "href": "/tables-and-chairs"
+   },
+   {
+    "label": "FAQ",
+    "href": "/faq"
+   }
+  ]
  }
 ]

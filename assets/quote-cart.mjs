@@ -1568,7 +1568,11 @@ function enhanceProductCards() {
     }
     const price = parsePrice(priceEl.textContent);
     if (!price) return;
-    injectAddBtn(card, id, name, price, id !== BOOTH_360_ID, card.querySelector(".button, a"), {});
+    injectAddBtn(card, id, name, price, id !== BOOTH_360_ID && id !== "product-led-dance-floor", card.querySelector(".button, a"), {});
+    if (id === "product-led-dance-floor") {
+      const lb = card.querySelector('.nk-add-to-quote[data-nk-id="' + id + '"]');
+      if (lb) { lb.dataset.nkLabel = "Request a Quote"; if (!lb.classList.contains("in-cart")) lb.textContent = "Request a Quote"; }
+    }
     hideCheckAvailabilityLinks(card);
   });
 }
