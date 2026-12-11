@@ -23,10 +23,84 @@ def money(p):
     return p["price"].split(" (")[0]
 
 
+# Category pages ("See All" targets). The catalogue grid itself is rendered by
+# assets/all-rentals.mjs from data/products.json, so prices always match.
+CATEGORIES = [
+    {"slug": "bouncy-castle-rentals", "h1": "Bouncy Castle & Combo Rentals",
+     "slugs": ["crown-dino-combo", "crown-island-combo", "crown-ice-palace-combo", "crown-dash", "crown-climber", "crown-island-combo-with-pool", "crown-safari", "crown-pirate-adventure", "crown-play-palace"],
+     "what": "bouncy castles and bounce-and-slide combos", "fee": "Setup and takedown is $75 to $125 per inflatable, and each extra item is $25 less."},
+    {"slug": "obstacle-course-rentals", "h1": "Obstacle Course Rentals",
+     "slugs": ["crown-quest", "crown-rush-42", "72-ft-obstacle-course", "nova-reef-runner", "meltdown-challenge"],
+     "what": "inflatable obstacle courses and big attractions", "fee": "Setup and takedown is $75 to $150 per item, and each extra item is $25 less."},
+    {"slug": "interactive-game-rentals", "h1": "Interactive Game Rentals",
+     "slugs": ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge"],
+     "what": "interactive inflatable games", "fee": "Setup and takedown is $35 per game, and each extra item is $25 less."},
+    {"slug": "water-slide-rentals", "h1": "Water Slide Rentals",
+     "slugs": ["crown-cascade", "nova-surf-slide", "crown-island-combo-with-pool"],
+     "what": "inflatable water slides", "fee": "Setup and takedown is $75 to $100 per slide, and each extra item is $25 less."},
+    {"slug": "foam-party-rentals", "h1": "Foam Party Rentals",
+     "slugs": ["kids-foam-party", "inflatable-foam-pit"],
+     "what": "foam parties and the inflatable foam pit", "fee": "Hosted foam parties include setup by our team; the Inflatable Foam Pit has a $75 setup and takedown fee."},
+    {"slug": "photo-booth-rentals", "h1": "Photo & Video Booth Rentals",
+     "slugs": ["360-video-booth", "mirror-photo-booth"],
+     "what": "360 video booth and mirror photo booth rentals", "fee": "An operator or attendant, setup and takedown are included with both booths."},
+    {"slug": "event-essentials", "h1": "Event Essentials Rentals",
+     "slugs": ["led-dance-floor", "10x10-pop-up-tent", "10x20-pole-tent"], "tables_chairs": True,
+     "what": "LED dance floor, tents, tables and chairs", "fee": "Tents have optional setup (+$50 or +$75); delivery, setup and takedown for the LED dance floor are quoted."},
+    {"slug": "lawn-game-rentals", "h1": "Lawn Game Rentals", "slugs": [], "lawn": True,
+     "what": "giant lawn games", "fee": "Individual games are $30 (Cornhole and Giant Connect 4 $45), or choose 5 games $175, 10 games $250 or all 12 games $280."},
+    {"slug": "party-packages", "h1": "Party Packages", "slugs": [], "packages": True,
+     "what": "party packages", "fee": "Each package lists its own setup and takedown fee."},
+]
+
+
+def category_pages(products):
+    out = []
+    for c in CATEGORIES:
+        items = [products[s] for s in c["slugs"] if s in products]
+        parts = [f"{p['name']} {money(p)}" + (" (coming soon)" if "Coming Soon" in p.get("status", "") else "") for p in items]
+        if c.get("tables_chairs"):
+            parts += [f"{i['name']} {i['price'].split(' ·')[0]}" for i in TC if not re.search(r"tent|dance floor", i["name"], re.I)]
+        if c.get("lawn"):
+            parts += [g["name"] for g in LAWN]
+        if c.get("packages"):
+            parts += [f"{p['name']} {p['price']}" for p in PACKAGES]
+        prices = ", ".join(parts)
+        out.append({
+            "slug": c["slug"],
+            "regionType": "local",
+            "eyebrow": "Explore Nova Kingdom Rentals",
+            "title": f"{c['h1']} | Nova Kingdom Rentals",
+            "metaTitle": f"{c['h1']} Nova Scotia | Prices | Nova Kingdom Rentals",
+            "metaDescription": f"All our {c['what']} with prices, delivered from Bridgewater across Nova Scotia, New Brunswick and PEI. Add to your quote in one tap.",
+            "h1": c["h1"],
+            "heroText": f"Every one of our {c['what']}, with prices. Tap Add to Quote on as many as you like.",
+            "intro": f"Nova Kingdom Rentals delivers {c['what']} from Bridgewater across Nova Scotia, New Brunswick and PEI. Prices: {prices}. {c['fee']} Delivery is quoted based on your address.",
+            "serviceAreaText": "Our team delivers, sets up and takes down every rental. Delivery is quoted based on your address, and availability and final pricing are confirmed before booking.",
+            "bestFor": ["Birthday parties", "School events", "Community festivals", "Corporate events"],
+            "featuredProductIds": [],
+            "faq": [
+                {"question": f"How much are {c['what']} to rent?", "answer": f"{prices}. {c['fee']} Delivery is quoted based on your address."},
+                {"question": "How do I book?", "answer": "Tap Add to Quote on the items you want, then send your quote with your event date and address. We confirm availability and the final price, and a 30% deposit reserves your date."},
+            ],
+            "ctaHeading": "Ready to plan your event?",
+            "ctaText": "Add the items you want to your quote, or send your event date and address and we will recommend the best setup.",
+            "hideServiceCards": True,
+            "links": [{"label": "All Rentals & Prices", "href": "/all-rentals"}, {"label": "Packages", "href": "/packages"}],
+        })
+    return out
+
+
+TC, LAWN, PACKAGES = [], [], []
+
+
 def main():
     products = {p["slug"]: p for p in load("products.json")}
     packages = load("packages.json")
     tc = load("tablesAndChairs.json")["items"]
+    TC[:] = tc
+    LAWN[:] = load("lawnGames.json")
+    PACKAGES[:] = packages
 
     def line(slugs):
         out = []
@@ -85,15 +159,19 @@ def main():
             {"label": "FAQ", "href": "/faq"},
         ],
     }
+    cats = category_pages(products)
+    cat_slugs = {c["slug"] for c in cats}
     raw = SEO.read_text(encoding="utf-8")
-    pages = [p for p in json.loads(raw) if p["slug"] != SLUG]
+    pages = [p for p in json.loads(raw) if p["slug"] != SLUG and p["slug"] not in cat_slugs]
     pages.append(page)
+    pages.extend(cats)
     SEO.write_text(json.dumps(pages, indent=1, ensure_ascii=False) + ("\n" if raw.endswith("\n") else ""), encoding="utf-8")
 
     sm = SITEMAP.read_text(encoding="utf-8")
-    if f"/{SLUG}</loc>" not in sm:
-        sm = sm.replace("\n</urlset>", f"\n  <url>\n    <loc>https://novakingdomrentals.com/{SLUG}</loc>\n    <lastmod>2026-12-10</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>\n</urlset>")
-        SITEMAP.write_text(sm, encoding="utf-8")
+    for slug in [SLUG] + sorted(cat_slugs):
+        if f"/{slug}</loc>" not in sm:
+            sm = sm.replace("\n</urlset>", f"\n  <url>\n    <loc>https://novakingdomrentals.com/{slug}</loc>\n    <lastmod>2026-12-11</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>")
+    SITEMAP.write_text(sm, encoding="utf-8")
     print("all-rentals page refreshed;", len(faq), "FAQ answers")
 
 

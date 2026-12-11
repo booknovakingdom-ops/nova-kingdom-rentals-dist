@@ -7,7 +7,7 @@
 const GROUPS = [
   { id: "inflatables", title: "Bouncy Castles & Combos", slugs: ["crown-dino-combo", "crown-island-combo", "crown-ice-palace-combo", "crown-dash", "crown-climber", "crown-island-combo-with-pool", "crown-safari", "crown-pirate-adventure", "crown-play-palace"] },
   { id: "obstacle", title: "Obstacle Courses & Big Attractions", slugs: ["72-ft-obstacle-course", "crown-rush-42", "crown-quest", "nova-reef-runner", "meltdown-challenge"] },
-  { id: "water", title: "Water Slides", slugs: ["crown-cascade", "nova-surf-slide"] },
+  { id: "water", title: "Water Slides", slugs: ["crown-cascade", "nova-surf-slide"], extra: ["crown-island-combo-with-pool"] },
   { id: "games", title: "Interactive Games", slugs: ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge"] },
   { id: "foam", title: "Foam Parties", slugs: ["kids-foam-party", "inflatable-foam-pit"] },
   { id: "booths", title: "Photo & Video Booths", slugs: ["360-video-booth", "mirror-photo-booth"] },
@@ -29,6 +29,20 @@ const CSS = `
 #nk-all .nk-filter-btn{background:#f0d16a;color:#1a1300;border:0;border-radius:12px;font-weight:800;font-size:1rem;padding:12px 26px;min-height:46px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12)}
 #nk-all .nk-filter-menu{position:absolute;left:50%;transform:translateX(-50%);top:54px;z-index:50;background:#16203a;border-radius:14px;padding:10px;min-width:270px;box-shadow:0 14px 34px rgba(0,0,0,.35);display:grid;gap:2px;text-align:left}
 #nk-all .nk-filter-menu[hidden]{display:none}
+#nk-all .nk-filter-menu a{color:#fff;font-weight:700;font-size:1rem;padding:10px 12px;border-radius:9px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+#nk-all .nk-filter-menu a:hover,#nk-all .nk-filter-menu a.on{background:rgba(240,209,106,.16);color:#f0d16a}
+#nk-all.nk-compact .nk-all-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){#nk-all.nk-compact .nk-all-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+#nk-all.nk-compact .product-card .product-body>p:not(.card-kicker),#nk-all.nk-compact .product-card .best-for{display:none}
+#nk-all.nk-compact .product-card .card-kicker{font-size:.62rem}
+#nk-all.nk-compact .product-card h3,#nk-all.nk-compact .package-card h3,#nk-all.nk-compact .lawn-game-card h3{font-size:.98rem;line-height:1.25;margin:.2rem 0}
+#nk-all.nk-compact .product-card .product-image img{aspect-ratio:4/3;object-fit:cover;width:100%}
+#nk-all.nk-compact .product-card .product-image span{font-size:.62rem;padding:3px 7px}
+#nk-all.nk-compact .product-body{padding:10px!important}
+#nk-all.nk-compact .nk-add-to-quote,#nk-all.nk-compact .button{font-size:.82rem!important;padding:8px 6px!important;min-height:40px}
+#nk-all.nk-compact .nk-card-fee{font-size:.74rem}
+#nk-all.nk-compact .lawn-game-card p:not(.nk-lg-card-price),#nk-all.nk-compact .package-card>p{display:none}
+#nk-all.nk-compact .seo-gallery-caption{font-size:.86rem}
 #nk-all .nk-filter-menu button{background:none;border:0;color:#fff;font:inherit;font-weight:700;font-size:1rem;text-align:left;padding:10px 12px;border-radius:9px;cursor:pointer;min-height:44px}
 #nk-all .nk-filter-menu button:hover,#nk-all .nk-filter-menu button.on{background:rgba(240,209,106,.16);color:#f0d16a}
 #nk-all .nk-filter-now{margin:8px 0 0;font-size:.9rem;opacity:.75}
@@ -38,7 +52,20 @@ const CSS = `
 
 let data = null, loading = false;
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const onPage = () => /^\/all-rentals\/?$/.test(location.pathname);
+// "See All" category pages: slug -> group shown
+const CAT_PAGES = {
+  "bouncy-castle-rentals": "inflatables", "obstacle-course-rentals": "obstacle", "water-slide-rentals": "water",
+  "interactive-game-rentals": "games", "foam-party-rentals": "foam", "photo-booth-rentals": "booths",
+  "event-essentials": "essentials", "lawn-game-rentals": "lawn", "party-packages": "packages",
+};
+// where each category's "Filter By" option goes
+const CAT_URL = {
+  inflatables: "/bouncy-castle-rentals", obstacle: "/obstacle-course-rentals", water: "/water-slide-rentals",
+  games: "/interactive-game-rentals", foam: "/foam-party-rentals", booths: "/photo-booth-rentals", essentials: "/event-essentials",
+  lawn: "/lawn-game-rentals", packages: "/party-packages", power: "/rentals/generator",
+};
+const curCat = () => CAT_PAGES[location.pathname.replace(/^\/+|\/+$/g, "")] || null;
+const onPage = () => /^\/all-rentals\/?$/.test(location.pathname) || !!curCat();
 
 function productCard(p) {
   const soon = /coming soon/i.test(p.status || "");
@@ -66,10 +93,33 @@ function packageCard(p) {
     '<a class="button button-dark" href="/packages">View Package</a></article>';
 }
 
-function build() {
+function groupCards(g, bySlug, tc, forPage) {
+  let cards = "";
+  const slugs = (g.slugs || []).concat(forPage && g.extra ? g.extra : []);
+  cards += slugs.map((x) => bySlug[x]).filter(Boolean).map(productCard).join("");
+  if (g.essentials) cards += tc.map(galleryCard).join("");
+  if (g.lawn) cards = data.lawn.map(lawnCard).join("");
+  if (g.packages) cards = data.packages.map(packageCard).join("");
+  const gridClass = g.lawn ? "lawn-games-grid nk-all-grid" : g.packages ? "package-grid nk-all-grid" : "nk-all-grid";
+  return { cards, gridClass };
+}
+
+function build(cat) {
   const bySlug = {};
   data.products.forEach((p) => { bySlug[p.slug] = p; });
   const tc = data.tc.filter((i) => !/tent|dance floor/i.test(i.name));
+  if (cat) {
+    const g = GROUPS.find((x) => x.id === cat);
+    const gc = groupCards(g, bySlug, tc, true);
+    const cards = gc.cards;
+    return '<div class="nk-filter"><button type="button" class="nk-filter-btn" aria-expanded="false" aria-controls="nk-filter-menu">Filter By <span aria-hidden="true">↓</span></button>' +
+      '<div class="nk-filter-menu" id="nk-filter-menu" hidden><a href="/all-rentals">Show everything</a>' +
+      GROUPS.map((x) => '<a href="' + CAT_URL[x.id] + '"' + (x.id === cat ? ' class="on" aria-current="page"' : "") + ">" + esc(x.title) + "</a>").join("") + "</div>" +
+      '<p class="nk-filter-now">Showing: ' + esc(g.title) + "</p></div>" +
+      '<div class="nk-all-group" data-g="' + g.id + '"><div class="' + gc.gridClass + '">' + cards + "</div></div>" +
+      '<div class="nk-all-note"><b>Good to know:</b> our team delivers, sets up and takes down every rental. Delivery is quoted based on your address. ' +
+      "Setup &amp; takedown is listed on each item (each extra item is $25 less). Tap <b>Add to Quote</b> on everything you want, then send one request.</div>";
+  }
   let html = '<div class="nk-filter"><button type="button" class="nk-filter-btn" aria-expanded="false" aria-controls="nk-filter-menu">Filter By <span aria-hidden="true">↓</span></button>' +
     '<div class="nk-filter-menu" id="nk-filter-menu" hidden><button type="button" data-f="all" class="on">Show everything</button>' +
     GROUPS.map((g) => '<button type="button" data-f="' + g.id + '">' + esc(g.title) + "</button>").join("") + "</div>" +
@@ -94,45 +144,63 @@ function build() {
 }
 
 
-// ── Homepage: quote strip + swipeable category rows ─────────────────
+// ── Homepage (ShipShape-style): quote strip, category rows, Explore grid, category list ──
 const HOME_ROWS = [
-  { title: "Obstacle Courses & Big Attractions", slugs: ["72-ft-obstacle-course", "crown-rush-42", "crown-quest", "meltdown-challenge", "nova-reef-runner"], href: "/all-rentals#nk-all-obstacle" },
-  { title: "Bouncy Castles & Combos", slugs: ["crown-play-palace", "crown-pirate-adventure", "crown-safari", "crown-island-combo-with-pool", "crown-dino-combo", "crown-island-combo", "crown-ice-palace-combo", "crown-dash", "crown-climber"], href: "/rentals" },
-  { title: "Water Slides", slugs: ["crown-cascade", "nova-surf-slide", "crown-island-combo-with-pool"], href: "/water-slide-rentals-nova-scotia" },
-  { title: "Interactive Games", slugs: ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge"], href: "/all-rentals#nk-all-games" },
-  { title: "Foam Parties", slugs: ["kids-foam-party", "inflatable-foam-pit"], href: "/foam-party" },
-  { title: "Photo & Video Booths", slugs: ["360-video-booth", "mirror-photo-booth"], href: "/photo-video-booths" },
-  { title: "Event Essentials", slugs: ["led-dance-floor", "10x10-pop-up-tent", "10x20-pole-tent"], href: "/tables-and-chairs" },
-  { title: "Party Packages", packages: true, href: "/packages" },
+  { g: "obstacle", title: "Obstacle Courses & Big Attractions", slugs: ["72-ft-obstacle-course", "crown-rush-42", "crown-quest", "meltdown-challenge", "nova-reef-runner"] },
+  { g: "inflatables", title: "Bouncy Castles & Combos", slugs: ["crown-play-palace", "crown-pirate-adventure", "crown-safari", "crown-island-combo-with-pool", "crown-dino-combo", "crown-island-combo", "crown-ice-palace-combo", "crown-dash", "crown-climber"] },
+  { g: "water", title: "Water Slides", slugs: ["crown-cascade", "nova-surf-slide", "crown-island-combo-with-pool"] },
+  { g: "games", title: "Interactive Games", slugs: ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge"] },
+  { g: "foam", title: "Foam Parties", slugs: ["kids-foam-party", "inflatable-foam-pit"] },
+  { g: "booths", title: "Photo & Video Booths", slugs: ["360-video-booth", "mirror-photo-booth"] },
+  { g: "essentials", title: "Event Essentials", slugs: ["led-dance-floor", "10x10-pop-up-tent", "10x20-pole-tent"], tc: true },
+  { g: "lawn", title: "Lawn Games", lawn: true },
+  { g: "packages", title: "Party Packages", packages: true },
+];
+const EXTRA_LINKS = [
+  ["All Rentals & Prices", "/all-rentals"], ["Generator Rental", "/rentals/generator"],
+  ["Concession Rentals (ask us)", "/contact"], ["Future Add-Ons", "/future-add-ons"], ["Service Areas", "/service-areas"],
 ];
 const HOME_CSS = `
 #nk-topquote{display:flex;gap:10px;justify-content:center;align-items:center;padding:12px 12px;background:#fff;border-bottom:1px solid #eee3c4}
 #nk-topquote a{flex:1 1 0;max-width:260px;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 10px;border-radius:999px;font-weight:800;text-decoration:none;font-size:.92rem;line-height:1.15;white-space:nowrap}
 #nk-topquote .q{background:#f0d16a;color:#1a1300}
 #nk-topquote .t{background:#16203a;color:#fff}
-#nk-home-rows{max-width:1180px;margin:0 auto;padding:18px 12px 6px}
+#nk-home-rows{max-width:1180px;margin:0 auto;padding:18px 12px 6px;color:#16203a}
 #nk-home-rows .nk-row{background:#fff;border:1px solid #e7dfc8;border-radius:16px;overflow:hidden;margin:0 0 18px;box-shadow:0 4px 14px rgba(10,16,32,.06)}
-#nk-home-rows .nk-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#16203a;padding:12px 14px}
-#nk-home-rows .nk-row-head h2{margin:0;color:#f0d16a;font-size:clamp(1.05rem,4.4vw,1.35rem);line-height:1.2}
-#nk-home-rows .nk-row-head a{flex:0 0 auto;background:#fff;color:#16203a;font-weight:800;border-radius:10px;padding:9px 14px;text-decoration:none;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
-#nk-home-rows .nk-row-body{position:relative}
-#nk-home-rows .nk-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#nk-home-rows .nk-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#16203a;padding:14px 16px}
+#nk-home-rows .nk-row-head h2{margin:0;color:#f0d16a;font-size:clamp(1.05rem,4.6vw,1.4rem);line-height:1.2;font-weight:700}
+#nk-home-rows .nk-row-head a{flex:0 0 auto;background:#fff;color:#16203a;font-weight:800;border-radius:10px;padding:10px 16px;text-decoration:none;font-size:.95rem;min-height:42px;display:inline-flex;align-items:center}
+#nk-home-rows .nk-row-body{position:relative;padding:0 34px}
+#nk-home-rows .nk-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #nk-home-rows .nk-track::-webkit-scrollbar{display:none}
-#nk-home-rows .nk-track>*{flex:0 0 calc(50% - 5px);scroll-snap-align:start;margin:0!important;min-width:0}
-@media(min-width:760px){#nk-home-rows .nk-track>*{flex-basis:calc(25% - 8px)}}
-#nk-home-rows .product-card,#nk-home-rows .package-card{box-shadow:none!important;border:1px solid #efe8d4}
-#nk-home-rows .product-card .product-body>p:not(.card-kicker),#nk-home-rows .product-card .best-for,#nk-home-rows .package-card>p{display:none}
-#nk-home-rows .product-card .card-kicker{font-size:.62rem}
-#nk-home-rows .product-card h3,#nk-home-rows .package-card h3{font-size:.98rem;line-height:1.25;margin:.2rem 0}
-#nk-home-rows .product-card .product-image img{aspect-ratio:4/3;object-fit:cover;width:100%}
-#nk-home-rows .product-card .product-image span{font-size:.62rem;padding:3px 7px}
-#nk-home-rows .product-body{padding:10px!important}
-#nk-home-rows .nk-add-to-quote,#nk-home-rows .button{font-size:.82rem!important;padding:8px 6px!important;min-height:40px}
-#nk-home-rows .nk-card-fee{font-size:.74rem}
-#nk-home-rows .nk-arrow{display:none;position:absolute;top:50%;transform:translateY(-50%);width:36px;height:56px;border:0;background:rgba(22,32,58,.85);color:#fff;font-size:1.4rem;cursor:pointer;z-index:2}
-@media(min-width:760px){#nk-home-rows .nk-arrow{display:block}#nk-home-rows .nk-swipe{display:none}}
-#nk-home-rows .nk-arrow.l{left:0;border-radius:0 10px 10px 0}#nk-home-rows .nk-arrow.r{right:0;border-radius:10px 0 0 10px}
-#nk-home-rows .nk-swipe{margin:-4px 0 10px;text-align:center;font-size:.8rem;opacity:.6}
+#nk-home-rows .nk-track>*{flex:0 0 50%;scroll-snap-align:start;min-width:0}
+@media(min-width:760px){#nk-home-rows .nk-track>*{flex-basis:25%}}
+#nk-home-rows .nk-arrow{position:absolute;top:0;bottom:0;width:34px;border:0;color:#fff;font-size:1.6rem;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center}
+#nk-home-rows .nk-arrow.l{left:0;background:#b9bec9}#nk-home-rows .nk-arrow.r{right:0;background:#16203a}
+.nk-sc{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 8px 16px;text-decoration:none;color:#16203a}
+.nk-sc img{width:100%;height:130px;object-fit:contain;display:block;margin:0 0 10px}
+.nk-sc b{font-size:.95rem;line-height:1.25;font-weight:700;min-height:2.5em;display:flex;align-items:center;justify-content:center}
+.nk-sc strong{margin-top:6px;font-size:1.05rem;font-weight:900}
+.nk-sc small{display:block;margin-top:2px;font-size:.72rem;font-weight:700;color:#8a6d00}
+#nk-explore{margin:30px 0 10px;text-align:center}
+#nk-explore h2{font-size:clamp(1.7rem,7vw,2.6rem);margin:0;color:#16203a;line-height:1.1}
+#nk-explore h3{font-size:clamp(1.3rem,5.5vw,1.8rem);margin:8px 0 14px;font-weight:600}
+#nk-explore .nk-ex-wrap{position:relative;display:inline-block}
+#nk-explore .nk-ex-btn{background:#f0d16a;color:#1a1300;border:0;border-radius:12px;font-weight:800;font-size:1rem;padding:12px 26px;min-height:46px;cursor:pointer}
+#nk-explore .nk-ex-menu{position:absolute;left:50%;transform:translateX(-50%);top:54px;z-index:50;background:#16203a;border-radius:14px;padding:10px;min-width:260px;box-shadow:0 14px 34px rgba(0,0,0,.35);display:grid;gap:2px;text-align:right}
+#nk-explore .nk-ex-menu[hidden]{display:none}
+#nk-explore .nk-ex-menu button{background:none;border:0;color:#fff;font:inherit;font-weight:800;font-size:1rem;text-align:right;padding:10px 12px;border-radius:9px;cursor:pointer;min-height:44px}
+#nk-explore .nk-ex-menu button.on{color:#f0d16a}
+#nk-explore .nk-ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 10px;text-align:center}
+@media(min-width:760px){#nk-explore .nk-ex-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#nk-explore .nk-ex-grid .nk-sc{background:#fff;border:1px solid #e7dfc8;border-radius:12px;box-shadow:0 2px 8px rgba(10,16,32,.06)}
+#nk-explore .nk-ex-all{display:inline-block;margin-top:6px;font-weight:800;color:#16203a}
+#nk-cats{margin:34px 0 18px;text-align:center}
+#nk-cats h2{font-size:clamp(1.7rem,7vw,2.4rem);margin:0 0 14px;color:#16203a;line-height:1.1}
+#nk-cats hr{border:0;border-top:1px solid #e7dfc8;margin:0 0 14px}
+#nk-cats div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+#nk-cats a{color:#2563a8;font-size:1.1rem;padding:6px 0;text-decoration:none;font-weight:600}
+html.nk-is-home #nk-home-tiles{display:none!important}
 #nk-cart-fab{position:fixed;right:0;top:46%;z-index:2147482000;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border:0;border-radius:14px 0 0 14px;background:#f0d16a;color:#1a1300;box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer}
 #nk-cart-fab svg{width:30px;height:30px}
 #nk-cart-fab b{position:absolute;top:-8px;left:-8px;min-width:24px;height:24px;border-radius:999px;background:#16203a;color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center;padding:0 6px;border:2px solid #fff}
@@ -145,8 +213,22 @@ function homeStyle() {
   const st = document.createElement("style"); st.id = "nk-home-style"; st.textContent = HOME_CSS; document.head.appendChild(st);
 }
 
+function simpleCard(name, price, img, href, sub) {
+  return '<a class="nk-sc" href="' + esc(href) + '"><img src="' + esc(img) + '" alt="' + esc(name) + ' rental Nova Scotia" loading="lazy"><b>' + esc(name) +
+    "</b><strong>" + esc(price) + "</strong>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</a>";
+}
+
+function rowCards(r, bySlug) {
+  if (r.packages) return data.packages.map((p) => simpleCard(p.name, p.price, p.image, "/packages"));
+  if (r.lawn) return data.lawn.map((g) => simpleCard(g.name, /cornhole|connect/i.test(g.name) ? "$45" : "$30", g.image, "/lawn-game-rentals"));
+  let out = (r.slugs || []).map((x) => bySlug[x]).filter(Boolean).map((p) => simpleCard(p.name, p.price.split(" (")[0], p.image, "/rentals/" + p.slug, /coming soon/i.test(p.status || "") ? "Coming soon" : ""));
+  if (r.tc) out = out.concat(data.tc.filter((i) => !/tent|dance floor/i.test(i.name)).map((i) => simpleCard(i.name, i.price.split(" ·")[0], i.image, "/event-essentials")));
+  return out;
+}
+
 function homeSync() {
   const strip = document.getElementById("nk-topquote"), rows = document.getElementById("nk-home-rows");
+  document.documentElement.classList.toggle("nk-is-home", isHome());
   if (!isHome()) { if (strip) strip.remove(); if (rows) rows.remove(); return; }
   const hero = document.querySelector("main > section.home-hero-scroll") || document.querySelector("main > section");
   if (!hero || !data) return;
@@ -162,17 +244,39 @@ function homeSync() {
   const sec = document.createElement("section");
   sec.id = "nk-home-rows";
   sec.setAttribute("aria-label", "Rentals by category");
-  sec.innerHTML = HOME_ROWS.map((r) => {
-    const cards = r.packages ? data.packages.map(packageCard).join("") : r.slugs.map((s) => bySlug[s]).filter(Boolean).map(productCard).join("");
-    if (!cards) return "";
-    return '<div class="nk-row"><div class="nk-row-head"><h2>' + esc(r.title) + '</h2><a href="' + esc(r.href) + '">See All</a></div>' +
-      '<div class="nk-row-body"><button type="button" class="nk-arrow l" aria-label="Previous">‹</button><div class="nk-track">' + cards +
+  let html = HOME_ROWS.map((r) => {
+    const cards = rowCards(r, bySlug);
+    if (!cards.length) return "";
+    return '<div class="nk-row"><div class="nk-row-head"><h2>' + esc(r.title) + '</h2><a href="' + esc(CAT_URL[r.g]) + '">See All</a></div>' +
+      '<div class="nk-row-body"><button type="button" class="nk-arrow l" aria-label="Previous">‹</button><div class="nk-track">' + cards.join("") +
       '</div><button type="button" class="nk-arrow r" aria-label="Next">›</button></div></div>';
-  }).join("") + '<p class="nk-swipe">Swipe each row to see more →</p>';
+  }).join("");
+  // Explore grid with Filter By (switches in place, like ShipShape)
+  html += '<div id="nk-explore"><h2>Explore Nova Kingdom Rentals</h2><h3 class="nk-ex-title"></h3><div class="nk-ex-wrap">' +
+    '<button type="button" class="nk-ex-btn" aria-expanded="false">Filter By ↓</button><div class="nk-ex-menu" hidden>' +
+    HOME_ROWS.map((r) => '<button type="button" data-g="' + r.g + '">' + esc(r.title) + "</button>").join("") +
+    '</div></div><div class="nk-ex-grid"></div><a class="nk-ex-all" href="/all-rentals">See every rental &amp; price →</a></div>';
+  // Category list
+  html += '<div id="nk-cats"><h2>Our Event Rental Categories</h2><hr><div>' +
+    HOME_ROWS.map((r) => '<a href="' + esc(CAT_URL[r.g]) + '">' + esc(r.title) + "</a>").join("") +
+    EXTRA_LINKS.map((l) => '<a href="' + esc(l[1]) + '">' + esc(l[0]) + "</a>").join("") + "</div></div>";
+  sec.innerHTML = html;
+  const ex = sec.querySelector("#nk-explore"), grid = ex.querySelector(".nk-ex-grid"), title = ex.querySelector(".nk-ex-title");
+  const menu = ex.querySelector(".nk-ex-menu"), btn = ex.querySelector(".nk-ex-btn");
+  const show = (g) => {
+    const r = HOME_ROWS.find((x) => x.g === g);
+    title.textContent = r.title;
+    grid.innerHTML = rowCards(r, bySlug).join("");
+    menu.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.g === g));
+  };
+  show("obstacle");
+  btn.addEventListener("click", (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute("aria-expanded", String(!menu.hidden)); });
+  document.addEventListener("click", (e) => { if (!menu.hidden && !menu.contains(e.target)) { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+  menu.addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (!b) return; show(b.dataset.g); menu.hidden = true; btn.setAttribute("aria-expanded", "false"); });
   sec.addEventListener("click", (e) => {
     const a = e.target.closest(".nk-arrow"); if (!a) return;
     const t = a.parentElement.querySelector(".nk-track");
-    t.scrollBy({ left: (a.classList.contains("r") ? 1 : -1) * t.clientWidth * 0.9, behavior: "smooth" });
+    t.scrollBy({ left: (a.classList.contains("r") ? 1 : -1) * t.clientWidth, behavior: "smooth" });
   });
   hero.insertAdjacentElement("afterend", sec);
 }
@@ -202,15 +306,17 @@ function sync() {
   if (!onPage()) { if (existing) existing.remove(); return; }
   const hero = document.querySelector("main > section.page-hero");
   if (!hero || !data) return;
-  if (existing && existing.previousElementSibling === hero) return;
+  if (existing && existing.previousElementSibling === hero && existing.dataset.cat === (curCat() || "all")) return;
   if (existing) existing.remove();
   if (!document.getElementById("nk-all-style")) {
     const st = document.createElement("style"); st.id = "nk-all-style"; st.textContent = CSS; document.head.appendChild(st);
   }
   const sec = document.createElement("section");
   sec.id = "nk-all";
+  sec.className = "nk-compact";
+  sec.dataset.cat = curCat() || "all";
   sec.setAttribute("aria-label", "All rentals and prices");
-  sec.innerHTML = build();
+  sec.innerHTML = build(curCat());
   hero.insertAdjacentElement("afterend", sec);
   wireFilter(sec);
 }
