@@ -54,6 +54,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^book-now/?$ /contact [R=301,L]
   RewriteRule ^booking/?$ /contact [R=301,L]
   RewriteRule ^check-availability/?$ /contact [R=301,L]
+  RewriteRule ^event-essentials/?$ /tables-and-chairs [R=301,L]
 
   # STATIC ROUTE HTML (SEO)
   # Serve generated /route/index.html files for clean URLs before the SPA fallback.

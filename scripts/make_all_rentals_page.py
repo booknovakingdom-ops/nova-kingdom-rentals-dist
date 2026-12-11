@@ -26,17 +26,17 @@ def money(p):
 # Category pages ("See All" targets). The catalogue grid itself is rendered by
 # assets/all-rentals.mjs from data/products.json, so prices always match.
 CATEGORIES = [
-    {"slug": "bouncy-castle-rentals", "h1": "Bouncy Castle & Combo Rentals",
-     "slugs": ["crown-dino-combo", "crown-island-combo", "crown-ice-palace-combo", "crown-dash", "crown-climber", "crown-island-combo-with-pool", "crown-safari", "crown-pirate-adventure", "crown-play-palace"],
-     "what": "bouncy castles and bounce-and-slide combos", "fee": "Setup and takedown is $75 to $125 per inflatable, and each extra item is $25 less."},
+    {"slug": "bouncy-castle-rentals", "h1": "Bounce House & Combo Rentals",
+     "slugs": ["crown-island-combo", "crown-dino-combo", "crown-ice-palace-combo", "crown-island-combo-with-pool", "crown-pirate-adventure", "crown-play-palace"],
+     "what": "bounce houses and bounce-and-slide combos", "fee": "Setup and takedown is $75 to $125 per inflatable, and each extra item is $25 less."},
     {"slug": "obstacle-course-rentals", "h1": "Obstacle Course Rentals",
-     "slugs": ["crown-quest", "crown-rush-42", "72-ft-obstacle-course", "nova-reef-runner", "meltdown-challenge"],
-     "what": "inflatable obstacle courses and big attractions", "fee": "Setup and takedown is $75 to $150 per item, and each extra item is $25 less."},
+     "slugs": ["crown-dash", "crown-quest", "crown-safari", "nova-reef-runner", "crown-rush-42", "72-ft-obstacle-course"],
+     "what": "inflatable obstacle courses", "fee": "Setup and takedown is $75 to $150 per item, and each extra item is $25 less."},
     {"slug": "interactive-game-rentals", "h1": "Interactive Game Rentals",
-     "slugs": ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge"],
-     "what": "interactive inflatable games", "fee": "Setup and takedown is $35 per game, and each extra item is $25 less."},
+     "slugs": ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge", "crown-climber", "meltdown-challenge"],
+     "what": "interactive inflatable games", "fee": "Setup and takedown is $35 per game ($75 for Crown Climber, $150 for Meltdown Challenge), and each extra item is $25 less."},
     {"slug": "water-slide-rentals", "h1": "Water Slide Rentals",
-     "slugs": ["crown-cascade", "nova-surf-slide", "crown-island-combo-with-pool"],
+     "slugs": ["crown-cascade", "nova-surf-slide"],
      "what": "inflatable water slides", "fee": "Setup and takedown is $75 to $100 per slide, and each extra item is $25 less."},
     {"slug": "foam-party-rentals", "h1": "Foam Party Rentals",
      "slugs": ["kids-foam-party", "inflatable-foam-pit"],
@@ -44,9 +44,9 @@ CATEGORIES = [
     {"slug": "photo-booth-rentals", "h1": "Photo & Video Booth Rentals",
      "slugs": ["360-video-booth", "mirror-photo-booth"],
      "what": "360 video booth and mirror photo booth rentals", "fee": "An operator or attendant, setup and takedown are included with both booths."},
-    {"slug": "event-essentials", "h1": "Event Essentials Rentals",
-     "slugs": ["led-dance-floor", "10x10-pop-up-tent", "10x20-pole-tent"], "tables_chairs": True,
-     "what": "LED dance floor, tents, tables and chairs", "fee": "Tents have optional setup (+$50 or +$75); delivery, setup and takedown for the LED dance floor are quoted."},
+    {"slug": "table-and-chair-rentals", "h1": "Table & Chair Rentals",
+     "slugs": [], "tables_chairs": True,
+     "what": "tables and chairs", "fee": "Chairs and tables are priced each; delivery is quoted with your order. Standalone table and chair orders have a minimum order."},
     {"slug": "lawn-game-rentals", "h1": "Lawn Game Rentals", "slugs": [], "lawn": True,
      "what": "giant lawn games", "fee": "Individual games are $30 (Cornhole and Giant Connect 4 $45), or choose 5 games $175, 10 games $250 or all 12 games $280."},
     {"slug": "party-packages", "h1": "Party Packages", "slugs": [], "packages": True,
@@ -92,6 +92,7 @@ def category_pages(products):
 
 
 TC, LAWN, PACKAGES = [], [], []
+RETIRED = {"event-essentials"}  # replaced by /tent-rentals + /table-and-chair-rentals
 
 
 def main():
@@ -114,13 +115,13 @@ def main():
 
     faq = [
         {"question": "How much are bouncy castle and inflatable rentals?",
-         "answer": "Bouncy castles and combos: " + line(["crown-dino-combo", "crown-island-combo", "crown-ice-palace-combo", "crown-dash", "crown-climber", "crown-island-combo-with-pool", "crown-safari", "crown-pirate-adventure", "crown-play-palace"]) +
+         "answer": "Bounce houses and combos: " + line(["crown-island-combo", "crown-dino-combo", "crown-ice-palace-combo", "crown-island-combo-with-pool", "crown-pirate-adventure", "crown-play-palace"]) +
                    ". Setup and takedown is $75 to $125 per inflatable, with $25 less for each extra item."},
         {"question": "How much are obstacle course and water slide rentals?",
-         "answer": "Obstacle courses and big attractions: " + line(["crown-quest", "crown-rush-42", "72-ft-obstacle-course", "nova-reef-runner", "meltdown-challenge"]) +
+         "answer": "Obstacle courses: " + line(["crown-dash", "crown-quest", "crown-safari", "nova-reef-runner", "crown-rush-42", "72-ft-obstacle-course"]) +
                    ". Water slides: " + line(["crown-cascade", "nova-surf-slide"]) + ". Setup and takedown is $75 to $150 per item."},
         {"question": "How much are games, foam parties and photo booths?",
-         "answer": "Interactive games: " + line(["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge"]) +
+         "answer": "Interactive games: " + line(["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge", "crown-climber", "meltdown-challenge"]) +
                    ". Foam parties: " + line(["kids-foam-party", "inflatable-foam-pit"]) +
                    ". Photo and video booths: " + line(["360-video-booth", "mirror-photo-booth"]) + "."},
         {"question": "How much are tables, chairs, tents and the LED dance floor?",
@@ -162,12 +163,14 @@ def main():
     cats = category_pages(products)
     cat_slugs = {c["slug"] for c in cats}
     raw = SEO.read_text(encoding="utf-8")
-    pages = [p for p in json.loads(raw) if p["slug"] != SLUG and p["slug"] not in cat_slugs]
+    pages = [p for p in json.loads(raw) if p["slug"] != SLUG and p["slug"] not in cat_slugs and p["slug"] not in RETIRED]
     pages.append(page)
     pages.extend(cats)
     SEO.write_text(json.dumps(pages, indent=1, ensure_ascii=False) + ("\n" if raw.endswith("\n") else ""), encoding="utf-8")
 
     sm = SITEMAP.read_text(encoding="utf-8")
+    for slug in RETIRED:
+        sm = re.sub(r"\s*<url>\s*<loc>https://novakingdomrentals\.com/" + re.escape(slug) + r"</loc>.*?</url>", "", sm, flags=re.S)
     for slug in [SLUG] + sorted(cat_slugs):
         if f"/{slug}</loc>" not in sm:
             sm = sm.replace("\n</urlset>", f"\n  <url>\n    <loc>https://novakingdomrentals.com/{slug}</loc>\n    <lastmod>2026-12-11</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>")

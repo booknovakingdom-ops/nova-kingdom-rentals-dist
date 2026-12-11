@@ -5,16 +5,18 @@
 // Safe pattern: inserts one sibling section after the page hero; never edits React nodes.
 
 const GROUPS = [
-  { id: "inflatables", title: "Bouncy Castles & Combos", slugs: ["crown-dino-combo", "crown-island-combo", "crown-ice-palace-combo", "crown-dash", "crown-climber", "crown-island-combo-with-pool", "crown-safari", "crown-pirate-adventure", "crown-play-palace"] },
-  { id: "obstacle", title: "Obstacle Courses & Big Attractions", slugs: ["72-ft-obstacle-course", "crown-rush-42", "crown-quest", "nova-reef-runner", "meltdown-challenge"] },
-  { id: "water", title: "Water Slides", slugs: ["crown-cascade", "nova-surf-slide"], extra: ["crown-island-combo-with-pool"] },
-  { id: "games", title: "Interactive Games", slugs: ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge"] },
+  { id: "inflatables", title: "Bounce Houses & Combos", slugs: ["crown-island-combo", "crown-dino-combo", "crown-ice-palace-combo", "crown-island-combo-with-pool", "crown-pirate-adventure", "crown-play-palace"] },
+  { id: "obstacle", title: "Obstacle Courses", slugs: ["crown-dash", "crown-quest", "crown-safari", "nova-reef-runner", "crown-rush-42", "72-ft-obstacle-course"] },
+  { id: "water", title: "Water Slides", slugs: ["crown-cascade", "nova-surf-slide"] },
+  { id: "games", title: "Interactive Games", slugs: ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge", "crown-climber", "meltdown-challenge"] },
   { id: "foam", title: "Foam Parties", slugs: ["kids-foam-party", "inflatable-foam-pit"] },
   { id: "booths", title: "Photo & Video Booths", slugs: ["360-video-booth", "mirror-photo-booth"] },
-  { id: "essentials", title: "Event Essentials", slugs: ["led-dance-floor", "10x10-pop-up-tent", "10x20-pole-tent"], essentials: true },
+  { id: "dance", title: "LED Dance Floor", slugs: ["led-dance-floor"] },
+  { id: "tents", title: "Tents", slugs: ["10x10-pop-up-tent", "10x20-pole-tent"] },
+  { id: "tables", title: "Tables & Chairs", slugs: [], essentials: true },
   { id: "lawn", title: "Lawn Games", lawn: true },
+  { id: "power", title: "Generator", slugs: ["generator"] },
   { id: "packages", title: "Party Packages", packages: true },
-  { id: "power", title: "Power", slugs: ["generator"] },
 ];
 
 const CSS = `
@@ -56,13 +58,14 @@ const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</
 const CAT_PAGES = {
   "bouncy-castle-rentals": "inflatables", "obstacle-course-rentals": "obstacle", "water-slide-rentals": "water",
   "interactive-game-rentals": "games", "foam-party-rentals": "foam", "photo-booth-rentals": "booths",
-  "event-essentials": "essentials", "lawn-game-rentals": "lawn", "party-packages": "packages",
+  "tent-rentals": "tents", "table-and-chair-rentals": "tables", "lawn-game-rentals": "lawn", "party-packages": "packages",
 };
 // where each category's "Filter By" option goes
 const CAT_URL = {
   inflatables: "/bouncy-castle-rentals", obstacle: "/obstacle-course-rentals", water: "/water-slide-rentals",
-  games: "/interactive-game-rentals", foam: "/foam-party-rentals", booths: "/photo-booth-rentals", essentials: "/event-essentials",
-  lawn: "/lawn-game-rentals", packages: "/party-packages", power: "/rentals/generator",
+  games: "/interactive-game-rentals", foam: "/foam-party-rentals", booths: "/photo-booth-rentals",
+  dance: "/rentals/led-dance-floor", tents: "/tent-rentals", tables: "/table-and-chair-rentals",
+  lawn: "/lawn-game-rentals", power: "/rentals/generator", packages: "/party-packages",
 };
 const curCat = () => CAT_PAGES[location.pathname.replace(/^\/+|\/+$/g, "")] || null;
 const onPage = () => /^\/all-rentals\/?$/.test(location.pathname) || !!curCat();
@@ -127,11 +130,11 @@ function build(cat) {
   GROUPS.forEach((g) => {
     let cards = "", sub = "";
     if (g.slugs) cards += g.slugs.map((s) => bySlug[s]).filter(Boolean).map(productCard).join("");
-    if (g.essentials) { cards += tc.map(galleryCard).join(""); sub = "LED dance floor, tents, tables and chairs. Chairs and tables are priced each; tents have optional setup."; }
+    if (g.essentials) { cards += tc.map(galleryCard).join(""); sub = "Chairs and tables are priced each; delivery is quoted with your order."; }
     if (g.lawn) { cards = data.lawn.map(lawnCard).join(""); sub = "Individual games from $30 (Cornhole and Giant Connect 4 $45), or packages: 5 games $175, 10 games $250, all 12 games $280."; }
     if (g.packages) { cards = data.packages.map(packageCard).join(""); sub = "Bundle and save — each package lists its setup & takedown fee."; }
     if (g.id === "inflatables") sub = "Setup & takedown $75–$125 per inflatable; each extra item is $25 less.";
-    if (g.id === "obstacle") sub = "Our biggest attractions for schools, festivals and big parties.";
+    if (g.id === "tents") sub = "Optional setup & takedown +$50 (10x10) or +$75 (10x20).";
     if (!cards) return;
     const gridClass = g.lawn ? "lawn-games-grid" : g.packages ? "package-grid" : "nk-all-grid";
     html += '<div class="nk-all-group" data-g="' + g.id + '"><h2 class="nk-all-h" id="nk-all-' + g.id + '">' + esc(g.title) + "</h2>" + (sub ? '<p class="nk-all-sub">' + esc(sub) + "</p>" : "") +
@@ -146,18 +149,21 @@ function build(cat) {
 
 // ── Homepage (ShipShape-style): quote strip, category rows, Explore grid, category list ──
 const HOME_ROWS = [
-  { g: "obstacle", title: "Obstacle Courses & Big Attractions", slugs: ["72-ft-obstacle-course", "crown-rush-42", "crown-quest", "meltdown-challenge", "nova-reef-runner"] },
-  { g: "inflatables", title: "Bouncy Castles & Combos", slugs: ["crown-play-palace", "crown-pirate-adventure", "crown-safari", "crown-island-combo-with-pool", "crown-dino-combo", "crown-island-combo", "crown-ice-palace-combo", "crown-dash", "crown-climber"] },
-  { g: "water", title: "Water Slides", slugs: ["crown-cascade", "nova-surf-slide", "crown-island-combo-with-pool"] },
-  { g: "games", title: "Interactive Games", slugs: ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge"] },
+  { g: "obstacle", title: "Obstacle Courses", slugs: ["72-ft-obstacle-course", "crown-rush-42", "crown-safari", "crown-quest", "crown-dash", "nova-reef-runner"] },
+  { g: "inflatables", title: "Bounce Houses & Combos", slugs: ["crown-play-palace", "crown-pirate-adventure", "crown-island-combo-with-pool", "crown-dino-combo", "crown-island-combo", "crown-ice-palace-combo"] },
+  { g: "water", title: "Water Slides", slugs: ["crown-cascade", "nova-surf-slide"] },
+  { g: "games", title: "Interactive Games", slugs: ["meltdown-challenge", "crown-axe-challenge", "crown-kick-darts", "crown-climber", "nova-hoops-challenge"] },
   { g: "foam", title: "Foam Parties", slugs: ["kids-foam-party", "inflatable-foam-pit"] },
   { g: "booths", title: "Photo & Video Booths", slugs: ["360-video-booth", "mirror-photo-booth"] },
-  { g: "essentials", title: "Event Essentials", slugs: ["led-dance-floor", "10x10-pop-up-tent", "10x20-pole-tent"], tc: true },
+  { g: "dance", title: "LED Dance Floor", slugs: ["led-dance-floor"] },
+  { g: "tents", title: "Tents", slugs: ["10x10-pop-up-tent", "10x20-pole-tent"] },
+  { g: "tables", title: "Tables & Chairs", tc: true },
   { g: "lawn", title: "Lawn Games", lawn: true },
+  { g: "power", title: "Generator", slugs: ["generator"] },
   { g: "packages", title: "Party Packages", packages: true },
 ];
 const EXTRA_LINKS = [
-  ["All Rentals & Prices", "/all-rentals"], ["Generator Rental", "/rentals/generator"],
+  ["All Rentals & Prices", "/all-rentals"],
   ["Concession Rentals (ask us)", "/contact"], ["Future Add-Ons", "/future-add-ons"], ["Service Areas", "/service-areas"],
 ];
 const HOME_CSS = `
@@ -222,7 +228,7 @@ function rowCards(r, bySlug) {
   if (r.packages) return data.packages.map((p) => simpleCard(p.name, p.price, p.image, "/packages"));
   if (r.lawn) return data.lawn.map((g) => simpleCard(g.name, /cornhole|connect/i.test(g.name) ? "$45" : "$30", g.image, "/lawn-game-rentals"));
   let out = (r.slugs || []).map((x) => bySlug[x]).filter(Boolean).map((p) => simpleCard(p.name, p.price.split(" (")[0], p.image, "/rentals/" + p.slug, /coming soon/i.test(p.status || "") ? "Coming soon" : ""));
-  if (r.tc) out = out.concat(data.tc.filter((i) => !/tent|dance floor/i.test(i.name)).map((i) => simpleCard(i.name, i.price.split(" ·")[0], i.image, "/event-essentials")));
+  if (r.tc) out = out.concat(data.tc.filter((i) => !/tent|dance floor/i.test(i.name)).map((i) => simpleCard(i.name, i.price.split(" ·")[0], i.image, "/table-and-chair-rentals")));
   return out;
 }
 

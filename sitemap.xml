@@ -9166,12 +9166,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://novakingdomrentals.com/event-essentials</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://novakingdomrentals.com/foam-party-rentals</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
@@ -9197,6 +9191,12 @@
   </url>
   <url>
     <loc>https://novakingdomrentals.com/water-slide-rentals</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://novakingdomrentals.com/table-and-chair-rentals</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
