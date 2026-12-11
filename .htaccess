@@ -7,6 +7,9 @@
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
     Header set Expires "0"
+    Header set Cache-Control "public, no-cache" "expr=%{REQUEST_URI} =~ m#^/data/seo/[^/]+\.json$#"
+    Header unset Pragma "expr=%{REQUEST_URI} =~ m#^/data/seo/[^/]+\.json$#"
+    Header unset Expires "expr=%{REQUEST_URI} =~ m#^/data/seo/[^/]+\.json$#"
   </FilesMatch>
   <FilesMatch "\.(mjs|js|css)$">
     Header set Cache-Control "public, max-age=3600, must-revalidate"
@@ -14,6 +17,7 @@
 </IfModule>
 
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -58,9 +62,4 @@ DirectoryIndex index.html
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.+?)/?$ $1/index.html [L]
 
-  # REACT ROUTING FALLBACK
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
 </IfModule>

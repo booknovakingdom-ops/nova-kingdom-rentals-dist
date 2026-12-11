@@ -1053,6 +1053,22 @@ def validate_sitemap_routes(routes: dict[str, dict[str, Any]]) -> None:
 ROOT_DIV_EMPTY = '<div id="root"></div>'
 
 
+def write_seo_route_data(pages: list[dict[str, Any]]) -> None:
+    output = ROOT / "data" / "seo"
+    output.mkdir(parents=True, exist_ok=True)
+    expected = set()
+    for page in pages:
+        slug = page["slug"]
+        if not re.fullmatch(r"[a-z0-9-]+", slug) or slug in expected:
+            raise SystemExit(f"Invalid or duplicate SEO page slug: {slug}")
+        expected.add(slug)
+        payload = json.dumps(page, separators=(",", ":"), ensure_ascii=False)
+        (output / f"{slug}.json").write_text(payload + "\n", encoding="utf-8")
+    for stale in output.glob("*.json"):
+        if stale.stem not in expected:
+            stale.unlink()
+
+
 def main() -> None:
     site_info = load_json("data/siteInfo.json")
     products = load_json("data/products.json")
@@ -1076,6 +1092,7 @@ def main() -> None:
 
     validate_images(routes)
     validate_sitemap_routes(routes)
+    write_seo_route_data(seo_pages)
 
     template = (ROOT / "index.html").read_text(encoding="utf-8")
     prefix, suffix = split_template(template)
