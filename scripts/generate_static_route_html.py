@@ -427,7 +427,7 @@ def flatten_faqs(faq_data: dict[str, Any]) -> list[tuple[str, str]]:
 # React's createRoot().render() replaces this content once the SPA mounts.
 
 FIXED_H1 = {
-    "/": "Bouncy Castle & Inflatable Rentals Bridgewater NS",
+    "/": "Inflatable & Event Rentals in Bridgewater, Nova Scotia & Atlantic Canada",
     "/rentals": "Inflatable Rentals & Bouncy Castles",
     "/packages": "Party Rental Packages",
     "/lawn-games": "Lawn Game Rentals Bridgewater NS",
