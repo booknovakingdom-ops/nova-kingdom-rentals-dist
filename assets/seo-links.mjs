@@ -48,7 +48,7 @@ function foamLine() {
 const GBP = "https://g.page/r/CZXOs7GUjxR5EBI";
 function reviewBox() {
   if (document.getElementById("nk-reviews")) return;
-  const hero = document.querySelector("main > section");
+  const hero = document.getElementById("nk-home-rows") || document.querySelector("main > section");
   if (!hero) return;
   const sec = document.createElement("section");
   sec.id = "nk-reviews";
