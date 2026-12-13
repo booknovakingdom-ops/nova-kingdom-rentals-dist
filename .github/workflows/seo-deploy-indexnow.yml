@@ -46,6 +46,14 @@ jobs:
           python3 scripts/seo/indexnow.py --state seo-state run --timeout "${{ github.event.inputs.timeout || '1800' }}"
           echo "code=$?" >> "$GITHUB_OUTPUT"
 
+      - name: Mark fixed issues as live (only after this build is verified on Hostinger)
+        if: steps.inow.outputs.code == '0'
+        continue-on-error: true
+        run: |
+          if python3 scripts/seo/indexnow.py --state seo-state deploy-check --timeout 600; then
+            python3 scripts/seo/issue_tracker.py deployed --state seo-state
+          fi
+
       - name: Save state (seo-state branch)
         if: always()
         run: bash scripts/seo/state-branch.sh save "IndexNow run ${{ github.sha }}"
@@ -63,8 +71,11 @@ jobs:
         continue-on-error: true
         run: |
           pip install --quiet google-auth requests
-          python3 scripts/seo/gsc.py sitemaps --state seo-state --out seo-state
-          bash scripts/seo/state-branch.sh save "Search Console sitemap check"
+          mkdir -p /tmp/gsc
+          python3 scripts/seo/gsc.py sitemaps --state seo-state --out /tmp/gsc
+          # re-inspect URLs whose fix just went live (baseline; daily runs keep checking until Google confirms)
+          python3 scripts/seo/gsc.py inspect --state seo-state --out /tmp/gsc --mode fixed
+          bash scripts/seo/state-branch.sh save "Search Console sitemap check + fixed-URL inspection"
 
       - name: Alert if the deployment or submission failed
         if: steps.inow.outputs.code != '0'
@@ -76,5 +87,6 @@ jobs:
             3) msg="The IndexNow key file is not reachable on the live site." ;;
             *) msg="Some IndexNow submissions failed; they stay pending and are retried daily." ;;
           esac
-          bash scripts/seo/alert.sh "SEO automation: deployment / IndexNow problem" "$msg Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          bash scripts/seo/automation.sh alert deploy "code-${{ steps.inow.outputs.code }}-${{ github.sha }}" "SEO automation: deployment / IndexNow problem" "$msg Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          bash scripts/seo/state-branch.sh save "alert gate"
           exit 1

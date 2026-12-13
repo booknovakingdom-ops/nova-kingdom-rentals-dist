@@ -9,6 +9,8 @@ permissions:
   id-token: write   # only used for optional keyless Google auth (Workload Identity Federation)
   contents: write
   issues: write
+  pull-requests: read
+  actions: write    # start seo-auto-repair (weekly proposals / fixes) when the tracker says so
 
 concurrency:
   group: seo-weekly
@@ -17,9 +19,11 @@ concurrency:
 jobs:
   weekly:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       HAS_GCP: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY != '' || vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' }}
+      HAS_CLAUDE: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -58,12 +62,12 @@ jobs:
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
 
-      - name: Search Console performance, sitemaps, inspection
+      - name: Search Console performance, sitemaps, full URL inspection (within the daily quota)
         if: env.HAS_GCP == 'true'
         continue-on-error: true
         run: |
           pip install --quiet google-auth requests
-          python3 scripts/seo/gsc.py all --state seo-state --out reports-out --inspect 30
+          python3 scripts/seo/gsc.py all --state seo-state --out reports-out --mode weekly
 
       - name: Weekly report
         run: |
@@ -71,6 +75,21 @@ jobs:
           cat reports-out/weekly-report.md >> "$GITHUB_STEP_SUMMARY"
           cat reports-out/render.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
           mkdir -p seo-state/reports && cp reports-out/weekly-report.md "seo-state/reports/$(date -u +%F).md"
+
+      - name: Track issues + weekly status (emailed once a week via the status issue)
+        if: always()
+        continue-on-error: true
+        run: |
+          bash scripts/seo/automation.sh track reports-out weekly
+          cat reports-out/status.md >> "$GITHUB_STEP_SUMMARY"
+          bash scripts/seo/automation.sh status-issue reports-out/status.md comment
+
+      - name: Start Claude proposals / repairs only if needed
+        if: env.HAS_CLAUDE == 'true'
+        continue-on-error: true
+        run: |
+          bash scripts/seo/automation.sh maybe-repair proposals
+          bash scripts/seo/automation.sh maybe-repair fix
 
       - name: Save state + report history
         if: always()
@@ -89,6 +108,8 @@ jobs:
         run: |
           crit=$(python3 -c "import json;print(sum(json.load(open(f)).get('critical',0) for f in ['reports-out/validate.json','reports-out/live.json'] if __import__('os').path.exists(f)))")
           if [ "$crit" != "0" ]; then
-            bash scripts/seo/alert.sh "SEO automation: weekly audit found $crit critical issue(s)" "See the weekly report: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            key=$(python3 -c "import json,os;print(sorted(i.get('code','')+i['where'] for f in ['reports-out/validate.json','reports-out/live.json'] if os.path.exists(f) for i in json.load(open(f))['issues'] if i['severity']=='critical'))")
+            bash scripts/seo/automation.sh alert weekly-critical "$key" "SEO automation: weekly audit found $crit critical issue(s)" "See the weekly report: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            bash scripts/seo/state-branch.sh save "alert gate"
             exit 1
           fi

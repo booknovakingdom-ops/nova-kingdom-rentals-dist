@@ -1,6 +1,8 @@
 name: SEO daily health check
 
-# Lightweight daily check of production + retry of any IndexNow URLs still pending.
+# Daily: live production check, IndexNow retry, local audit, Search Console (sitemap status,
+# performance, URL inspection of new / changed / problem / recently fixed pages), issue
+# tracking, the daily status report, and — only when needed — the Claude auto-repair.
 on:
   schedule:
     - cron: '23 10 * * *'   # 10:23 UTC (≈ 6:23/7:23 Atlantic)
@@ -8,8 +10,10 @@ on:
 
 permissions:
   id-token: write   # only used for optional keyless Google auth (Workload Identity Federation)
-  contents: write
-  issues: write
+  contents: write   # seo-state branch only
+  issues: write     # status issue + alerts
+  pull-requests: read
+  actions: write    # start seo-auto-repair when the tracker has repairable issues
 
 concurrency:
   group: seo-indexnow
@@ -18,9 +22,11 @@ concurrency:
 jobs:
   daily:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       HAS_GCP: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY != '' || vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' }}
+      HAS_CLAUDE: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,12 +43,19 @@ jobs:
           echo "code=$?" >> "$GITHUB_OUTPUT"
           cat reports-out/live.md >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Local technical audit
+        continue-on-error: true
+        run: python3 scripts/seo/validate_site.py --json reports-out/validate.json --md reports-out/validate.md --quiet
+
       - name: Retry pending IndexNow URLs (only verified-live ones are sent)
         id: inow
         run: |
           set +e
           python3 scripts/seo/indexnow.py --state seo-state run --timeout 60
           echo "code=$?" >> "$GITHUB_OUTPUT"
+          # fixes merged since the last deploy check: mark them live once the current build is verified
+          python3 scripts/seo/indexnow.py --state seo-state deploy-check --timeout 60 && \
+            python3 scripts/seo/issue_tracker.py deployed --state seo-state || true
 
       - name: Search Console auth (optional)
         if: env.HAS_GCP == 'true'
@@ -52,21 +65,25 @@ jobs:
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
 
-      - name: Search Console sitemap status + priority URL inspection
+      - name: Search Console — sitemaps, performance, URL inspection (daily plan)
         if: env.HAS_GCP == 'true'
         continue-on-error: true
         run: |
           pip install --quiet google-auth requests
-          python3 scripts/seo/gsc.py all --state seo-state --out reports-out --inspect 15
-          python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
-          import json
-          g = json.load(open("reports-out/gsc.json"))
-          print("### Search Console (Google data)\n")
-          for s in (g.get("sitemaps") or {}).get("sitemaps", []):
-              print(f"- {s['path']}: submitted {s['submitted']}, indexed {s['indexed']}, errors {s['errors']}, warnings {s['warnings']}")
-          t = (g.get("performance") or {}).get("totals")
-          if t: print(f"- Last 28 days: {t['clicks']:.0f} clicks, {t['impressions']:.0f} impressions, CTR {t['ctr']*100:.1f}%, position {t['position']:.1f}")
-          EOF
+          python3 scripts/seo/gsc.py all --state seo-state --out reports-out --mode daily --inspect 15
+
+      - name: Track issues + daily status report
+        if: always()
+        continue-on-error: true
+        run: |
+          bash scripts/seo/automation.sh track reports-out daily
+          cat reports-out/status.md >> "$GITHUB_STEP_SUMMARY"
+          bash scripts/seo/automation.sh status-issue reports-out/status.md
+
+      - name: Start Claude auto-repair if (and only if) needed
+        if: env.HAS_CLAUDE == 'true'
+        continue-on-error: true
+        run: bash scripts/seo/automation.sh maybe-repair fix
 
       - name: Save state
         if: always()
@@ -79,10 +96,12 @@ jobs:
           path: reports-out/
           retention-days: 14
 
-      - name: Alert on critical problems
+      - name: Alert on critical problems (once per problem, not every day)
         if: steps.live.outputs.code != '0'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          bash scripts/seo/alert.sh "SEO automation: live site problem" "$(cat reports-out/live.md) Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          crit=$(python3 -c "import json;print(' '.join(sorted(i['where']+':'+i['detail'] for i in json.load(open('reports-out/live.json'))['issues'] if i['severity']=='critical')))")
+          bash scripts/seo/automation.sh alert live-critical "$crit" "SEO automation: live site problem" "$(cat reports-out/live.md)
+
+          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          bash scripts/seo/state-branch.sh save "alert gate"
           exit 1

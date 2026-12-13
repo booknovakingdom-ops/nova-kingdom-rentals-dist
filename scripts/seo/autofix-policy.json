@@ -1,0 +1,206 @@
+{
+ "_readme": "Self-repair policy. Edit to change what Claude may fix and what may merge without the owner. See docs/SEO-AUTOMATION.md section 'Self-repair'.",
+ "enabled": true,
+ "model": "claude-opus-5-5",
+ "max_turns": 40,
+ "limits": {
+  "claude_runs_per_day": 1,
+  "proposal_runs_per_week": 1,
+  "max_attempts_per_issue": 2,
+  "cooldown_days": 3,
+  "max_issues_per_run": 10,
+  "monthly_budget_usd": 40,
+  "repair_warnings": true,
+  "per_run_budget_usd": 8
+ },
+ "auto_merge": {
+  "enabled": true,
+  "categories": [
+   "titles-meta",
+   "broken-links",
+   "sitemap",
+   "structured-data",
+   "page-data",
+   "internal-linking",
+   "noindex"
+  ],
+  "max_page_files_changed": 40,
+  "max_words_changed": 400,
+  "min_text_similarity": 0.8
+ },
+ "categories": {
+  "noindex": {
+   "action": "autofix",
+   "codes": [
+    "page-not-indexable",
+    "became-non-indexable",
+    "sitemap-non-indexable",
+    "live-noindex",
+    "gsc-noindex"
+   ]
+  },
+  "robots": {
+   "action": "autofix",
+   "codes": [
+    "robots-missing",
+    "robots-blocks-site",
+    "robots-no-sitemap",
+    "live-robots",
+    "gsc-robots-blocked"
+   ]
+  },
+  "sitemap": {
+   "action": "autofix",
+   "codes": [
+    "sitemap-invalid",
+    "sitemap-duplicate",
+    "sitemap-missing-page",
+    "sitemap-out-of-date",
+    "sitemap-build-failed",
+    "not-in-sitemap",
+    "live-sitemap"
+   ]
+  },
+  "canonical": {
+   "action": "autofix",
+   "codes": [
+    "duplicate-canonical",
+    "live-canonical"
+   ]
+  },
+  "redirects": {
+   "action": "autofix",
+   "codes": [
+    "redirect-loop",
+    "redirect-broken",
+    "redirect-chain",
+    "live-redirect",
+    "gsc-redirect-error"
+   ]
+  },
+  "soft-404": {
+   "action": "autofix",
+   "codes": [
+    "soft-404",
+    "missing-page",
+    "live-http-error",
+    "gsc-soft-404",
+    "gsc-not-found",
+    "gsc-fetch-error"
+   ]
+  },
+  "page-data": {
+   "action": "autofix",
+   "codes": [
+    "seo-data-missing",
+    "seo-data-invalid",
+    "seo-data-mismatch",
+    "route-data-missing",
+    "live-page-data",
+    "render-error"
+   ]
+  },
+  "structured-data": {
+   "action": "autofix",
+   "codes": [
+    "invalid-json-ld",
+    "no-structured-data",
+    "gsc-structured-data"
+   ]
+  },
+  "titles-meta": {
+   "action": "autofix",
+   "codes": [
+    "missing-title",
+    "live-no-title",
+    "duplicate-title",
+    "duplicate-description",
+    "missing-description",
+    "no-og-image",
+    "no-viewport"
+   ]
+  },
+  "broken-links": {
+   "action": "autofix",
+   "codes": [
+    "broken-internal-link",
+    "image-missing",
+    "product-image-missing",
+    "app-file-missing",
+    "images-without-alt"
+   ]
+  },
+  "internal-linking": {
+   "action": "autofix",
+   "codes": [
+    "orphan-page"
+   ]
+  },
+  "content": {
+   "action": "approval",
+   "codes": [
+    "thin-content",
+    "near-duplicate-locations",
+    "cannibalisation",
+    "declining-page",
+    "gsc-not-indexed",
+    "gsc-canonical-mismatch"
+   ]
+  },
+  "deployment": {
+   "action": "monitor",
+   "codes": [
+    "live-deploy",
+    "live-other",
+    "indexnow-key"
+   ]
+  }
+ },
+ "approval_required": {
+  "_why": "Changes matching any of these never auto-merge; the PR waits for the owner (the business rule in the request).",
+  "protected_paths": [
+   ".htaccess",
+   "robots.txt",
+   ".github/*",
+   "scripts/seo/*",
+   "agents/*",
+   "CLAUDE.md",
+   "google*.html",
+   "BingSiteAuth.xml",
+   "bf615d4c659343c7735cd6af751cd183.txt",
+   "terms*",
+   "privacy-policy*",
+   "rental-agreement*",
+   "cancellation*",
+   "safety*",
+   "waiver*",
+   "data/products.json",
+   "data/packages.json",
+   "data/siteInfo.json",
+   "google-apps-script/*",
+   "cloudflare-worker/*",
+   "api/*"
+  ],
+  "allowed_generated": [
+   "sitemap.xml",
+   "nk-build.json",
+   "scripts/seo/state/page-state.json",
+   "llms.txt"
+  ],
+  "sensitive_patterns": [
+   "\\$\\s?\\d", "\\b\\d{1,3}\\s?%", "\\bdeposit", "\\bdiscount",
+   "\"(price|deposit|fee|setupFee|rate|cost)\"\\s*:",
+   "1670689057967915",
+   "fbq\\(",
+   "gtag\\(",
+   "googletagmanager",
+   "script\\.google\\.com",
+   "\\bHST\\b",
+   "\\brefund",
+   "\\bcancell?ation",
+   "\\bwind\\b",
+   "silly string",
+   "km/h"
+  ]
+ }
+}

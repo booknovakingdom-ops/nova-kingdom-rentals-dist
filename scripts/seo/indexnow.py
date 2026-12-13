@@ -284,7 +284,7 @@ def summary_md(res: dict, st: State) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", required=True, help="directory holding submitted.json / pending.json")
-    ap.add_argument("cmd", choices=["plan", "run"])
+    ap.add_argument("cmd", choices=["plan", "run", "deploy-check"])
     ap.add_argument("--timeout", type=int, default=1800, help="seconds to wait for the deployment")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -293,6 +293,12 @@ def main() -> None:
         p = plan(nkseo.ROOT, st)
         print(json.dumps({"pending": len(p), "sample": sorted(p)[:25]}, indent=1))
         return
+    if a.cmd == "deploy-check":
+        # exit 0 only when the live /nk-build.json matches this commit's build
+        marker = nkseo.load_json(nkseo.ROOT / "nk-build.json", {}).get("build")
+        live = wait_for_deploy(Http(), marker, a.timeout, 20)
+        print("deployment live" if live else "deployment NOT live")
+        sys.exit(0 if live else 2)
     res = run(nkseo.ROOT, st, timeout=a.timeout, dry_run=a.dry_run)
     md = summary_md(res, st)
     print(md)

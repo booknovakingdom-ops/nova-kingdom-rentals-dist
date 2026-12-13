@@ -1,0 +1,239 @@
+name: SEO auto-repair (Claude Code)
+
+# Started by seo-daily (mode=fix) or seo-weekly (mode=proposals) only when the issue tracker
+# has actionable work and every guard allows it (daily run cap, per-issue attempt limit +
+# cooldown, monthly budget, no repair PR already open). Can also be started by hand.
+#
+#   plan    → reads the tracker on the seo-state branch, picks ONE category of issues
+#   repair  → Claude Code investigates + edits files. Read-only token, no push rights.
+#   publish → applies the patch on a seo-fix/* branch, runs every SEO test, classifies risk,
+#             opens a PR, auto-merges ONLY low-risk categories approved in
+#             scripts/seo/autofix-policy.json, then triggers deploy verification + IndexNow.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'fix (technical repairs) or proposals (content analysis for approval)'
+        default: 'fix'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-auto-repair
+  cancel-in-progress: false
+
+env:
+  REPO: ${{ github.repository }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      run: ${{ steps.sel.outputs.run }}
+      category: ${{ steps.sel.outputs.category }}
+      branch: ${{ steps.sel.outputs.branch }}
+    env:
+      HAS_CLAUDE: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: bash scripts/seo/state-branch.sh checkout
+      - name: Choose work (all loop / cost guards apply)
+        id: sel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$HAS_CLAUDE" != "true" ]; then
+            echo "No ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN secret — repairs are listed in the daily report instead." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          open=$(gh api "repos/$REPO/pulls?state=open&per_page=100" --jq '[.[]|select(.head.ref|startswith("seo-fix/") or startswith("seo-proposal/"))]|length')
+          python3 scripts/seo/issue_tracker.py select --state seo-state --mode "${{ github.event.inputs.mode || 'fix' }}" --open-prs "$open" --out repair-request.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json; r = json.load(open("repair-request.json"))
+          print(f"run={'true' if r['run'] else 'false'}")
+          print(f"category={r.get('category', '')}")
+          print(f"branch={r.get('branch', '')}")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with: { name: repair-request, path: repair-request.json, retention-days: 30 }
+
+  repair:
+    needs: plan
+    if: needs.plan.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read          # Claude never holds a token that can push or merge
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/download-artifact@v4
+        with: { name: repair-request, path: /tmp/req }
+      - name: Load state (read only) and build the prompt
+        run: |
+          git fetch --depth=1 https://github.com/${REPO}.git seo-state:refs/remotes/origin/seo-state 2>/dev/null || true
+          mkdir -p /tmp/state && (git archive origin/seo-state | tar -x -C /tmp/state) 2>/dev/null || true
+          python3 scripts/seo/repair_prompt.py /tmp/req/repair-request.json --state /tmp/state > /tmp/prompt.md
+          cat /tmp/prompt.md >> "$GITHUB_STEP_SUMMARY"
+          python3 -c "import json;p=json.load(open('scripts/seo/autofix-policy.json'));print(p['model']);print(p.get('max_turns',40));print(p['limits'].get('per_run_budget_usd',8))" > /tmp/cfg
+      - name: Claude Code investigates and edits
+        env:
+          NK_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NK_OAUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -n "$NK_API_KEY" ]; then export ANTHROPIC_API_KEY="$NK_API_KEY"; else export CLAUDE_CODE_OAUTH_TOKEN="$NK_OAUTH"; fi
+          unset NK_API_KEY NK_OAUTH
+          npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
+          { read -r MODEL; read -r TURNS; read -r BUDGET; } < /tmp/cfg
+          set +e
+          claude -p "$(cat /tmp/prompt.md)" --output-format json --model "$MODEL" --max-turns "$TURNS" \
+            --max-budget-usd "$BUDGET" --permission-mode acceptEdits \
+            --allowedTools "Read" "Edit" "Write" "Glob" "Grep" \
+              "Bash(python3 scripts/generate_static_route_html.py)" "Bash(python3 scripts/seo/validate_site.py:*)" \
+              "Bash(python3 scripts/seo/content_report.py:*)" "Bash(python3 -m unittest:*)" "Bash(git diff:*)" \
+              "Bash(git status:*)" "Bash(git log:*)" "Bash(mkdir -p .seo-fix)" \
+            --disallowedTools "WebFetch" "WebSearch" "Bash(git push:*)" "Bash(git commit:*)" "Bash(curl:*)" "Bash(wget:*)" \
+            > /tmp/claude.json
+          echo "claude exit $?"
+          python3 -c "import json;r=json.load(open('/tmp/claude.json'));print('turns',r.get('num_turns'),'cost',r.get('total_cost_usd'),'subtype',r.get('subtype'))" || true
+      - name: Rebuild generated pages and capture the patch
+        run: |
+          [ "${{ needs.plan.outputs.category }}" = "content" ] || python3 scripts/generate_static_route_html.py > /dev/null
+          mkdir -p /tmp/out .seo-fix
+          cp .seo-fix/summary.md /tmp/out/summary.md 2>/dev/null || echo "_Claude did not write a summary._" > /tmp/out/summary.md
+          cp /tmp/claude.json /tmp/out/claude.json 2>/dev/null || echo '{}' > /tmp/out/claude.json
+          git add -A && git diff --cached --binary > /tmp/out/fix.patch
+          echo "patch: $(wc -l < /tmp/out/fix.patch) lines, $(git diff --cached --name-only | wc -l) files"
+      - uses: actions/upload-artifact@v4
+        with: { name: repair-patch, path: /tmp/out/, retention-days: 30 }
+
+  publish:
+    needs: [plan, repair]
+    if: always() && needs.plan.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write         # push the seo-fix/* branch, merge low-risk fixes, save state
+      pull-requests: write
+      issues: write
+      actions: write          # start seo-validate / seo-deploy-indexnow after a merge
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ needs.plan.outputs.branch }}
+      CATEGORY: ${{ needs.plan.outputs.category }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: bash scripts/seo/state-branch.sh checkout
+      - uses: actions/download-artifact@v4
+        with: { name: repair-request, path: /tmp/req }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: repair-patch, path: /tmp/out }
+      - name: Apply the patch on its own branch
+        id: apply
+        run: |
+          git config user.name "nk-seo-bot"; git config user.email "nk-seo-bot@users.noreply.github.com"
+          cost=$(python3 -c "import json;print(json.load(open('/tmp/out/claude.json')).get('total_cost_usd') or 0)" 2>/dev/null || echo 0)
+          echo "cost=$cost" >> "$GITHUB_OUTPUT"
+          if [ ! -s /tmp/out/fix.patch ]; then echo "outcome=no-change" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git checkout -b "$BRANCH"
+          git apply --index /tmp/out/fix.patch
+          if git diff --cached --name-only | grep -q '^\.github/'; then
+            echo "Patch touches .github/ — rejected (the automation may never change its own workflows)." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "outcome=failed" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "$CATEGORY" = "content" ] && git diff --cached --name-only | grep -v '^docs/seo-proposals/' ; then
+            echo "Proposal run changed website files — rejected." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "outcome=failed" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "outcome=applied" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.apply.outputs.outcome == 'applied' && env.CATEGORY != 'content'
+        with: { node-version: '20' }
+      - name: Run every SEO test on the patched site
+        id: checks
+        if: steps.apply.outputs.outcome == 'applied' && env.CATEGORY != 'content'
+        run: |
+          set -e
+          mkdir -p reports-out
+          python3 -m unittest discover -s scripts/seo/tests
+          python3 scripts/seo/build_sitemap.py --check
+          git show origin/main:scripts/seo/state/page-state.json > /tmp/baseline.json
+          python3 scripts/seo/validate_site.py --json reports-out/validate.json --md reports-out/validate.md --baseline /tmp/baseline.json
+          python3 scripts/seo/content_report.py --json reports-out/content.json > /dev/null
+          python3 scripts/seo/issue_tracker.py verify --state seo-state --request /tmp/req/repair-request.json --validate reports-out/validate.json --content reports-out/content.json
+          npm install --no-save --no-package-lock playwright@1.48.2 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          node scripts/seo/render_check.mjs --json reports-out/render.json > reports-out/render.md
+          rm -rf node_modules
+      - name: Risk classification
+        id: risk
+        if: steps.apply.outputs.outcome == 'applied'
+        run: |
+          python3 scripts/seo/pr_risk.py --base origin/main --category "$CATEGORY" --json /tmp/risk.json --md /tmp/risk.md
+          echo "auto=$(python3 -c "import json;print(str(json.load(open('/tmp/risk.json'))['auto_merge']).lower())")" >> "$GITHUB_OUTPUT"
+      - name: Commit, open PR, merge only if low risk
+        id: pr
+        if: steps.apply.outputs.outcome == 'applied' && (steps.checks.outcome == 'success' || env.CATEGORY == 'content')
+        run: |
+          kind=$([ "$CATEGORY" = "content" ] && echo "SEO proposals for approval" || echo "SEO fix: $CATEGORY")
+          git commit -q -m "$kind (automatic)" -m "Prepared by Claude Code via seo-auto-repair; checked by the SEO test suite."
+          git push -q origin "$BRANCH"
+          for l in seo-fix needs-approval auto-merge; do gh api "repos/$REPO/labels" -f name="$l" -f color=0e8a16 >/dev/null 2>&1 || true; done
+          python3 - <<'EOF' > /tmp/body.md
+          import json
+          req = json.load(open("/tmp/req/repair-request.json"))
+          print("## Issues\n" + "\n".join(f"- `{i['id']}` — {i.get('detail','')[:150]}" for i in req["issues"]))
+          print("\n## Claude's report\n" + open("/tmp/out/summary.md").read())
+          try: print("\n## Risk\n" + open("/tmp/risk.md").read())
+          except FileNotFoundError: pass
+          print("\n## Checks\nUnit tests, sitemap/fingerprint check, technical validation (no new critical issue), targeted issues re-checked, rendered browser check — all passed before this PR was opened." if req["mode"] == "fix" else "\n_Analysis only — no website file changed. Nothing here is applied until you approve and ask for it._")
+          print("\n_Opened by the SEO self-repair automation. Merging deploys to Hostinger; the deploy is verified before search engines are notified._")
+          EOF
+          label=$([ "${{ steps.risk.outputs.auto }}" = "true" ] && echo auto-merge || echo needs-approval)
+          n=$(gh api "repos/$REPO/pulls" -f title="$kind" -f head="$BRANCH" -f base=main -F body=@/tmp/body.md --jq .number)
+          gh api "repos/$REPO/issues/$n/labels" -f "labels[]=seo-fix" -f "labels[]=$label" >/dev/null || true
+          echo "pr=$n" >> "$GITHUB_OUTPUT"
+          gh workflow run seo-validate.yml --ref "$BRANCH" || true
+          if [ "$label" = "auto-merge" ] && [ "$CATEGORY" != "content" ]; then
+            if gh api -X PUT "repos/$REPO/pulls/$n/merge" -f merge_method=squash >/dev/null; then
+              echo "outcome=merged" >> "$GITHUB_OUTPUT"
+              gh workflow run seo-validate.yml --ref main || true
+              gh workflow run seo-deploy-indexnow.yml --ref main || true
+              exit 0
+            fi
+            # branch protection: let GitHub merge it once the required checks pass (needs "Allow auto-merge")
+            if gh pr merge "$n" --auto --squash >/dev/null 2>&1; then
+              echo "Queued for GitHub auto-merge after required checks." >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "Merge refused — left for the owner." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          echo "outcome=pr-opened" >> "$GITHUB_OUTPUT"
+      - name: Record the attempt (loop + cost guards)
+        if: always()
+        run: |
+          o="${{ steps.pr.outputs.outcome }}"; [ -n "$o" ] || o="${{ steps.apply.outputs.outcome }}"
+          [ "$o" = "applied" ] && o=failed; [ -n "$o" ] || o=failed
+          python3 scripts/seo/issue_tracker.py record --state seo-state --request /tmp/req/repair-request.json \
+            --outcome "$o" ${{ steps.pr.outputs.pr && format('--pr {0}', steps.pr.outputs.pr) || '' }} --cost "${{ steps.apply.outputs.cost || 0 }}"
+          echo "Outcome: $o ${{ steps.pr.outputs.pr }}" >> "$GITHUB_STEP_SUMMARY"
+          bash scripts/seo/state-branch.sh save "Auto-repair $CATEGORY: $o"
+          if [ "$o" = "failed" ] && python3 scripts/seo/issue_tracker.py alert-gate --state seo-state --key "repair-$CATEGORY" --message "$(python3 -c "import json;print(sorted(i['id'] for i in json.load(open('/tmp/req/repair-request.json'))['issues']))")"; then
+            bash scripts/seo/alert.sh "SEO auto-repair could not fix: $CATEGORY" "The checks did not pass, so no change was made to the site. Run: ${{ github.server_url }}/$REPO/actions/runs/${{ github.run_id }}"
+            bash scripts/seo/state-branch.sh save "alert gate"
+          fi

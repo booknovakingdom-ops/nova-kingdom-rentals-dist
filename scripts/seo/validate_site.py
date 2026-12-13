@@ -181,6 +181,8 @@ def validate(root: Path = nkseo.ROOT, baseline: dict | None = None) -> dict:
                 continue
             if not resolves(cur):
                 add("critical", "redirect-broken", src, f"-> {dst} (no such page)")
+            elif len(chain) > 1:
+                add("warning", "redirect-chain", src, " -> ".join(chain + [cur_p]))
             break
 
     # ── internal links + images ──────────────────────────────────────
