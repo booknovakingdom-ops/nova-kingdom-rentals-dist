@@ -1,9 +1,11 @@
 {
- "deployed": null,
+ "deployed": true,
  "failed": [],
- "pending": 0,
- "status": "nothing-to-submit",
- "submitted": [],
- "time": "2026-12-13T01:28:44Z",
+ "pending": 1,
+ "status": "ok",
+ "submitted": [
+  "https://novakingdomrentals.com/bouncy-castle-rental-cost-nova-scotia"
+ ],
+ "time": "2026-12-13T01:35:32Z",
  "unverified": []
 }
