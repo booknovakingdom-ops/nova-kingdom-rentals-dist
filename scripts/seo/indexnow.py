@@ -41,6 +41,7 @@ import nkseo  # noqa: E402
 
 UA = "NovaKingdomRentals-SEO-Automation/1.0 (+https://novakingdomrentals.com)"
 BATCH = 1000
+PACE = float(os.environ.get("NK_VERIFY_PACE", "0.3"))
 
 
 class Http:
@@ -169,7 +170,8 @@ def verify_url(http, url: str, item: dict) -> tuple[bool, str]:
             return True, f"gone ({code})"
         return False, f"still answers {code}"
     if code != 200:
-        return False, f"HTTP {code}"
+        loc = headers.get("Location") or headers.get("location") or ""
+        return False, f"HTTP {code}" + (f" -> {loc}" if loc else "")
     if "noindex" in (headers.get("X-Robots-Tag", "") + headers.get("x-robots-tag", "")).lower():
         return False, "X-Robots-Tag noindex"
     p = nkseo.parse_page(body)
@@ -232,11 +234,12 @@ def run(root: Path, st: State, http=None, timeout: int = 1800, dry_run: bool = F
     smap = live_sitemap(http) or set()
     checks = {}
     def check(u):
+        time.sleep(PACE)  # be gentle with shared hosting (bursts get throttled)
         it = pending[u]
         if it["fp"] != "removed" and u not in smap:
             return u, (False, "not in live sitemap yet")
         return u, verify_url(http, u, it)
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=4) as ex:
         for u, r in ex.map(check, sorted(pending)):
             checks[u] = r
     ready = [u for u, (good, _) in checks.items() if good]
