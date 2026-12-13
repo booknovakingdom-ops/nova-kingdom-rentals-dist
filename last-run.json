@@ -1,9 +1,15 @@
 {
- "deployed": null,
+ "deployed": true,
  "failed": [],
- "pending": 0,
- "status": "nothing-to-submit",
- "submitted": [],
- "time": "2026-12-13T02:03:16Z",
+ "pending": 5,
+ "status": "ok",
+ "submitted": [
+  "https://novakingdomrentals.com/",
+  "https://novakingdomrentals.com/articles",
+  "https://novakingdomrentals.com/bouncy-castle-rental-cost-nova-scotia",
+  "https://novakingdomrentals.com/how-delivery-charges-work-party-rentals-nova-scotia",
+  "https://novakingdomrentals.com/why-party-rental-companies-charge-setup-and-takedown-fees"
+ ],
+ "time": "2026-12-13T02:20:53Z",
  "unverified": []
 }
