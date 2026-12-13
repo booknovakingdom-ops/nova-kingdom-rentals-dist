@@ -1,11 +1,9 @@
 {
- "deployed": true,
+ "deployed": null,
  "failed": [],
- "pending": 1,
- "status": "ok",
- "submitted": [
-  "https://novakingdomrentals.com/why-party-rental-companies-charge-setup-and-takedown-fees"
- ],
- "time": "2026-12-13T01:53:30Z",
+ "pending": 0,
+ "status": "nothing-to-submit",
+ "submitted": [],
+ "time": "2026-12-13T02:01:07Z",
  "unverified": []
 }
