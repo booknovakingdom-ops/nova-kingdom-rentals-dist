@@ -17,7 +17,7 @@ Full Lawn Games (12 games): $250
 Travel fee: $[amount]
 TOTAL: $[total]
 
-Deposit to confirm: $[30%]
+Deposit to confirm: $[50%]
 Duration: [4/5/6/8] hours
 
 Happy to adjust based on student count or budget. COI and rental agreement available on request.

@@ -18,7 +18,7 @@ Booking Days: 7 days a week, anytime
 ## Pricing Rules
 Hours: Every day 8:00 am – 9:00 pm
 Travel: NO free delivery. $0.72/km from Bridgewater, quoted by address (updated Dec 7, 2026).
-Deposit: 30% of total
+Deposit: 50% of total (non-refundable; updated Dec 2026)
 Extension 8hr to 12hr: +$60
 Credit card/bank: +5%
 E-transfer: No fee (booknovakingdom@gmail.com)

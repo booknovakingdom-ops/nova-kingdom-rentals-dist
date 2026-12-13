@@ -4,7 +4,7 @@
 1. Inquiry received → respond within 60 min
 2. Collect: date / address / unit interest / guest count
 3. Quote sent within 5 min of having info
-4. Deposit received (30%) → confirm + calendar block + send agreement
+4. Deposit received (50%) → confirm + calendar block + send agreement
 5. Pre-event sequence: T-7 days, T-48 hrs, T-morning, T-30 min
 
 ## Event Day

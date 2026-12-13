@@ -17,7 +17,7 @@ Seasonal: "Summer weekends filling up. Starting at $210. → novakingdomrentals.
 ## Pre-Seeded Q&As (Add These)
 Q: Do you deliver and set up? A: Yes — our team delivers, sets up and takes down. Setup & takedown is $35–$150 per item ($25 less each extra item); delivery quoted by address.
 Q: How far do you deliver? A: Across Atlantic Canada. Delivery is quoted based on your address (no free delivery). Text address for exact quote: 902-990-0005.
-Q: Deposit required? A: Yes, 30% to hold date. Contact 902-990-0005.
+Q: Deposit required? A: Yes, 50% non-refundable to hold the date. Contact 902-990-0005.
 Q: Weather/rain policy? A: Heavy rain = reschedule at no charge. Deposit always carries forward.
 Q: Insurance? A: Yes, $2M commercial general liability. COI available for schools and events.
 

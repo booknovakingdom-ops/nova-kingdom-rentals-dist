@@ -24,7 +24,7 @@ Run before sending: any quote, booking confirmation, invoice, social post, ad, w
 
 ## Auto-Fail (Do Not Send)
 Wrong price | HST charged when not registered | Crown Rush 42 before June 2026
-Deposit under 30% | Admission of fault/liability | "AI" mention to customer
+Deposit under 50% | Admission of fault/liability | "AI" mention to customer
 Missing customer name in personal message | Availability confirmed without calendar check
 
 ## Common Catches

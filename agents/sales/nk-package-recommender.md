@@ -34,4 +34,4 @@ Package has no games → "Add 5 games for $150 or all 12 for $250"
 "Based on [X kids, age Y, event Z], I'd recommend [Unit/Package].
 [Reason matching their event]
 Our team handles setup and takedown (package setup fee from nk-source-of-truth.md) — you focus on your guests.
-Total: $[price] + $[travel] = $[total] | Deposit: $[30%] | Want to lock it in?"
+Total: $[price] + $[travel] = $[total] | Deposit: $[50%] | Want to lock it in?"
