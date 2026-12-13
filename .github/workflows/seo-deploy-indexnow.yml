@@ -1,0 +1,80 @@
+name: SEO deploy watch + IndexNow
+
+# After a push to main: wait until Hostinger has really published this build
+# (polls /nk-build.json), verify each changed page is live (content fingerprint, no
+# noindex) and listed in the live sitemap, then submit ONLY those URLs to IndexNow.
+# Anything not yet live stays pending in the `seo-state` branch and is retried daily.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'docs/**', 'agents/**', '.github/**', 'scripts/seo/tests/**']
+  workflow_dispatch:
+    inputs:
+      timeout:
+        description: 'Seconds to wait for the Hostinger deployment'
+        default: '1800'
+
+permissions:
+  id-token: write   # only used for optional keyless Google auth (Workload Identity Federation)
+  contents: write   # to save submission state on the seo-state branch (not main)
+  issues: write     # to open an alert issue if the deployment never goes live
+
+concurrency:
+  group: seo-indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HAS_GCP: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY != '' || vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check out state branch
+        run: bash scripts/seo/state-branch.sh checkout
+
+      - name: Wait for deployment, verify live pages, submit changed URLs
+        id: inow
+        run: |
+          set +e
+          python3 scripts/seo/indexnow.py --state seo-state run --timeout "${{ github.event.inputs.timeout || '1800' }}"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Save state (seo-state branch)
+        if: always()
+        run: bash scripts/seo/state-branch.sh save "IndexNow run ${{ github.sha }}"
+
+      - name: Search Console auth (optional)
+        if: env.HAS_GCP == 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Submit sitemap to Search Console only if its URL list changed
+        if: env.HAS_GCP == 'true' && steps.inow.outputs.code == '0'
+        continue-on-error: true
+        run: |
+          pip install --quiet google-auth requests
+          python3 scripts/seo/gsc.py sitemaps --state seo-state --out seo-state
+          bash scripts/seo/state-branch.sh save "Search Console sitemap check"
+
+      - name: Alert if the deployment or submission failed
+        if: steps.inow.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "${{ steps.inow.outputs.code }}" in
+            2) msg="Hostinger did not publish commit ${{ github.sha }} within the wait time (live /nk-build.json still shows the old build). Changed URLs were NOT submitted; they stay pending and are retried daily." ;;
+            3) msg="The IndexNow key file is not reachable on the live site." ;;
+            *) msg="Some IndexNow submissions failed; they stay pending and are retried daily." ;;
+          esac
+          bash scripts/seo/alert.sh "SEO automation: deployment / IndexNow problem" "$msg Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          exit 1

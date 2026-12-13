@@ -1091,7 +1091,7 @@ def main() -> None:
     )
 
     validate_images(routes)
-    validate_sitemap_routes(routes)
+    # sitemap.xml is now generated from the built pages (scripts/seo/build_sitemap.py)
     write_seo_route_data(seo_pages)
 
     template = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -1109,6 +1109,20 @@ def main() -> None:
         output_path.write_text(body, encoding="utf-8")
 
     print(f"Generated {len(routes)} route HTML files with static SEO metadata.")
+
+    # Sitemap + content fingerprints + deployment marker (lastmod only moves when a
+    # page's meaningful content changes). Then block on critical SEO regressions.
+    import subprocess
+    import sys as _sys
+    seo = ROOT / "scripts" / "seo"
+    _sys.path.insert(0, str(seo))
+    import build_sitemap  # noqa: E402
+    import llms_update  # noqa: E402
+    llms_update.update()
+    r = build_sitemap.build(write=True)
+    print(f"Sitemap: {r['urls']} URLs (new {len(r['added'])}, updated {len(r['updated'])}, removed {len(r['removed'])}).")
+    if subprocess.run([_sys.executable, str(seo / "validate_site.py"), "--quiet"]).returncode != 0:
+        raise SystemExit("Critical SEO problems found (see above). Fix them before committing.")
 
 
 if __name__ == "__main__":

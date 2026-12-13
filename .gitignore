@@ -7,3 +7,7 @@ node_modules/
 
 # Claude Code local session files
 .claude/
+__pycache__/
+*.pyc
+reports-out/
+seo-state/

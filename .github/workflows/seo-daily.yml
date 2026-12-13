@@ -1,0 +1,88 @@
+name: SEO daily health check
+
+# Lightweight daily check of production + retry of any IndexNow URLs still pending.
+on:
+  schedule:
+    - cron: '23 10 * * *'   # 10:23 UTC (≈ 6:23/7:23 Atlantic)
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # only used for optional keyless Google auth (Workload Identity Federation)
+  contents: write
+  issues: write
+
+concurrency:
+  group: seo-indexnow
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HAS_GCP: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY != '' || vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bash scripts/seo/state-branch.sh checkout
+
+      - name: Live production health (sampled)
+        id: live
+        run: |
+          set +e
+          mkdir -p reports-out
+          python3 scripts/seo/live_check.py --mode daily --json reports-out/live.json --md reports-out/live.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat reports-out/live.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retry pending IndexNow URLs (only verified-live ones are sent)
+        id: inow
+        run: |
+          set +e
+          python3 scripts/seo/indexnow.py --state seo-state run --timeout 60
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Search Console auth (optional)
+        if: env.HAS_GCP == 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Search Console sitemap status + priority URL inspection
+        if: env.HAS_GCP == 'true'
+        continue-on-error: true
+        run: |
+          pip install --quiet google-auth requests
+          python3 scripts/seo/gsc.py all --state seo-state --out reports-out --inspect 15
+          python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          g = json.load(open("reports-out/gsc.json"))
+          print("### Search Console (Google data)\n")
+          for s in (g.get("sitemaps") or {}).get("sitemaps", []):
+              print(f"- {s['path']}: submitted {s['submitted']}, indexed {s['indexed']}, errors {s['errors']}, warnings {s['warnings']}")
+          t = (g.get("performance") or {}).get("totals")
+          if t: print(f"- Last 28 days: {t['clicks']:.0f} clicks, {t['impressions']:.0f} impressions, CTR {t['ctr']*100:.1f}%, position {t['position']:.1f}")
+          EOF
+
+      - name: Save state
+        if: always()
+        run: bash scripts/seo/state-branch.sh save "Daily SEO check"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-daily-${{ github.run_number }}
+          path: reports-out/
+          retention-days: 14
+
+      - name: Alert on critical problems
+        if: steps.live.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/seo/alert.sh "SEO automation: live site problem" "$(cat reports-out/live.md) Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          exit 1

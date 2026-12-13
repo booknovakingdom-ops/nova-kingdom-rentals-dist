@@ -1,0 +1,67 @@
+name: SEO validate (technical checks)
+
+# Runs on every pull request to main (blocks merging when branch protection requires it)
+# and on every push to main. Critical issues fail the run; warnings never do.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'docs/**', 'agents/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Scenario tests (sitemap / IndexNow / validation logic)
+        run: python3 -m unittest discover -s scripts/seo/tests -v
+
+      - name: Sitemap and page fingerprints are up to date
+        run: python3 scripts/seo/build_sitemap.py --check
+
+      - name: Technical SEO validation (critical issues fail)
+        run: |
+          mkdir -p reports-out
+          git show HEAD~1:scripts/seo/state/page-state.json > /tmp/baseline.json 2>/dev/null || echo '{}' > /tmp/baseline.json
+          python3 scripts/seo/validate_site.py --json reports-out/validate.json --md reports-out/validate.md --baseline /tmp/baseline.json
+          cat reports-out/validate.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Duplicate / thin content report (never fails)
+        if: always()
+        run: |
+          python3 scripts/seo/content_report.py --json reports-out/content.json --md reports-out/content.md > /dev/null
+          cat reports-out/content.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Rendered browser check (slow / failed data must not noindex)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.48.2
+          npx playwright install --with-deps chromium
+          node scripts/seo/render_check.mjs --json reports-out/render.json | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-validate-${{ github.run_number }}
+          path: reports-out/
+          retention-days: 30

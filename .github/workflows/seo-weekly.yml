@@ -1,0 +1,94 @@
+name: SEO weekly audit + report
+
+on:
+  schedule:
+    - cron: '47 11 * * 1'   # Mondays 11:47 UTC
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # only used for optional keyless Google auth (Workload Identity Federation)
+  contents: write
+  issues: write
+
+concurrency:
+  group: seo-weekly
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HAS_GCP: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY != '' || vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bash scripts/seo/state-branch.sh checkout
+      - run: mkdir -p reports-out
+
+      - name: Technical audit (local build)
+        continue-on-error: true
+        run: python3 scripts/seo/validate_site.py --json reports-out/validate.json --md reports-out/validate.md
+
+      - name: Duplicate / thin / orphan content report
+        run: python3 scripts/seo/content_report.py --json reports-out/content.json --md reports-out/content.md > /dev/null
+
+      - name: Controlled crawl of every live sitemap URL
+        id: live
+        continue-on-error: true
+        run: python3 scripts/seo/live_check.py --mode weekly --json reports-out/live.json --md reports-out/live.md
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Rendered browser check
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-package-lock playwright@1.48.2
+          npx playwright install --with-deps chromium
+          node scripts/seo/render_check.mjs --samples 10 --json reports-out/render.json > reports-out/render.md
+
+      - name: Search Console auth (optional)
+        if: env.HAS_GCP == 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Search Console performance, sitemaps, inspection
+        if: env.HAS_GCP == 'true'
+        continue-on-error: true
+        run: |
+          pip install --quiet google-auth requests
+          python3 scripts/seo/gsc.py all --state seo-state --out reports-out --inspect 30
+
+      - name: Weekly report
+        run: |
+          python3 scripts/seo/weekly_report.py --in reports-out --state seo-state --out reports-out/weekly-report.md --snapshot
+          cat reports-out/weekly-report.md >> "$GITHUB_STEP_SUMMARY"
+          cat reports-out/render.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          mkdir -p seo-state/reports && cp reports-out/weekly-report.md "seo-state/reports/$(date -u +%F).md"
+
+      - name: Save state + report history
+        if: always()
+        run: bash scripts/seo/state-branch.sh save "Weekly SEO report"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-weekly-report-${{ github.run_number }}
+          path: reports-out/
+          retention-days: 90
+
+      - name: Alert if critical problems were found
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          crit=$(python3 -c "import json;print(sum(json.load(open(f)).get('critical',0) for f in ['reports-out/validate.json','reports-out/live.json'] if __import__('os').path.exists(f)))")
+          if [ "$crit" != "0" ]; then
+            bash scripts/seo/alert.sh "SEO automation: weekly audit found $crit critical issue(s)" "See the weekly report: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            exit 1
+          fi
