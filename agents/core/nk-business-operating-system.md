@@ -10,7 +10,7 @@ Website: novakingdomrentals.com
 Deliver the South Shore's most professional, reliable, and memorable inflatable and lawn game rental experience — where every family feels like royalty.
 
 ## Booking Rules (Non-Negotiable)
-- 30% deposit required to confirm any booking
+- 50% deposit required to confirm any booking
 - No booking confirmed without received deposit
 - Agreement/waiver must be signed before delivery
 - Balance due on day of event

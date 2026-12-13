@@ -23,7 +23,7 @@ Lawn games (if applicable): +$[price]
 Travel fee ([X] km from Bridgewater): $[amount]
 ─────────────────────
 TOTAL: $[total]
-30% deposit to confirm: $[deposit]
+50% deposit to confirm: $[deposit]
 Balance due day-of: $[balance]
 
 Setup & takedown: $[fee] ✅ | Delivery: $[travel] ✅

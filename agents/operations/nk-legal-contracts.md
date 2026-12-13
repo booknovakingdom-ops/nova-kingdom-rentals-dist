@@ -6,7 +6,7 @@
 [ ] Equipment-specific rules communicated | [ ] Emergency contact on file
 
 ## Key Rental Agreement Terms (Per Signed Document)
-Deposit: 30% non-refundable (except as required by law)
+Deposit: 50% non-refundable (except as required by law)
 Cancel 24+ hrs: One reschedule within 90 days
 Cancel under 24 hrs: No refund, no reschedule
 Weather reschedule: Customer must request in writing 12 hrs before

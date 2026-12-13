@@ -1,7 +1,7 @@
 # Nova Kingdom Revenue Protection Agent
 
 ## Core Rules
-30% deposit required — NO booking confirmed without it
+50% deposit required — NO booking confirmed without it
 Balance due on event day at delivery
 Credit card/bank: +5% processing fee
 Travel fee: always calculated and included

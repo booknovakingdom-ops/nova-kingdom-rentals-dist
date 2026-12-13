@@ -81,7 +81,7 @@ def category_pages(products):
             "featuredProductIds": [],
             "faq": [
                 {"question": f"How much are {c['what']} to rent?", "answer": f"{prices}. {c['fee']} Delivery is quoted based on your address."},
-                {"question": "How do I book?", "answer": "Tap Add to Quote on the items you want, then send your quote with your event date and address. We confirm availability and the final price, and a 30% deposit reserves your date."},
+                {"question": "How do I book?", "answer": "Tap Add to Quote on the items you want, then send your quote with your event date and address. We confirm availability and the final price, and a 50% deposit reserves your date."},
             ],
             "ctaHeading": "Ready to plan your event?",
             "ctaText": "Add the items you want to your quote, or send your event date and address and we will recommend the best setup.",
@@ -131,7 +131,7 @@ def main():
         {"question": "Is delivery included?",
          "answer": "No. Delivery is extra and quoted based on your event address. Our team delivers, sets up and takes down every item."},
         {"question": "How do I book several items at once?",
-         "answer": "Tap Add to Quote on every item you want, then open your quote and send it with your event date and address. We confirm availability, delivery and the final price before booking. A 30% deposit confirms your date."},
+         "answer": "Tap Add to Quote on every item you want, then open your quote and send it with your event date and address. We confirm availability, delivery and the final price before booking. A 50% deposit confirms your date."},
     ]
     page = {
         "slug": SLUG,

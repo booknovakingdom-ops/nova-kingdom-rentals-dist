@@ -5,7 +5,7 @@ content and internal links so Google stops treating them as near-duplicates:
   1. a local fact sentence for the town (taken from that town's party-rentals page)
   2. "nearby" links to 3-5 same-service pages for neighbouring towns (cityLinks)
   3. links to the same town's other service pages + the service hub (links)
-  4. town-named FAQs: nearby communities, how far ahead to book (30% deposit)
+  4. town-named FAQs: nearby communities, how far ahead to book (50% deposit)
   5. hub pages link down to every town page of their service (cityLinks)
 
 Idempotent: safe to re-run after adding towns. Never changes slugs, titles or prices.
@@ -185,7 +185,7 @@ def main():
         if "advance" not in qs and "how far ahead" not in qs and "how early" not in qs:
             faq.append({"question": f"How far ahead should I book {lc(label)} in {town}?",
                         "answer": "As early as you can. Summer weekends, school fun days and graduation season fill up first. "
-                                  "A 30% non-refundable deposit and a signed rental agreement reserve your date."})
+                                  "A 50% non-refundable deposit and a signed rental agreement reserve your date."})
             added = True
         if added:
             stats["faq"] += 1
