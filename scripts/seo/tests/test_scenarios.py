@@ -273,6 +273,18 @@ class Scenarios(unittest.TestCase):
         self.assertEqual(submitted(self.http), [])
         self.assertIn(B + "/party-rentals-lunenburg-ns", self.state.pending)
 
+    def test_new_key_awaiting_verification(self):
+        self.site.put("/rentals/crown-dash", "Crown Dash $399", "Price $399")
+        self.site.build("2026-12-14")
+        self.http.deploy()
+        orig = self.http.post_json
+        self.http.post_json = lambda url, payload: (403, '{"errorCode":"SiteVerificationNotCompleted"}')
+        res = self.run_indexnow()
+        self.assertEqual(res["status"], "awaiting-key-verification")
+        self.assertIn(B + "/rentals/crown-dash", self.state.pending)
+        self.http.post_json = orig
+        self.assertEqual(self.run_indexnow()["status"], "ok")
+
     def test_idempotent_rebuild(self):
         before = (self.site.root / "sitemap.xml").read_text()
         r = self.site.build("2026-12-20")

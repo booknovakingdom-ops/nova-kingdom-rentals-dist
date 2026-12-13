@@ -253,7 +253,10 @@ def run(root: Path, st: State, http=None, timeout: int = 1800, dry_run: bool = F
         pending[u]["attempts"] = pending[u].get("attempts", 0) + 1
         pending[u]["last_error"] = why
     res["submitted"], res["failed"] = ok, failed
-    if failed:
+    if failed and all("SiteVerificationNotCompleted" in why for _, why in failed):
+        # brand-new key: IndexNow is still verifying the key file -> just retry later
+        res["status"] = "awaiting-key-verification"
+    elif failed:
         res["status"] = "submission-errors"
     st.log(event="run", build=marker, submitted=len(ok), failed=len(failed), unverified=len(res["unverified"]),
            still_pending=len(pending), sample=ok[:20])
@@ -294,7 +297,7 @@ def main() -> None:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(md)
     nkseo.write_json(Path(a.state) / "last-run.json", {**res, "time": now()})
-    sys.exit({"ok": 0, "nothing-to-submit": 0, "dry-run": 0, "submission-errors": 1,
+    sys.exit({"ok": 0, "nothing-to-submit": 0, "dry-run": 0, "awaiting-key-verification": 0, "submission-errors": 1,
               "deployment-not-live": 2, "key-file-not-live": 3}.get(res["status"], 1))
 
 
