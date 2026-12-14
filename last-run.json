@@ -1,9 +1,12 @@
 {
- "deployed": null,
+ "deployed": true,
  "failed": [],
- "pending": 0,
- "status": "nothing-to-submit",
- "submitted": [],
- "time": "2026-12-14T02:01:00Z",
+ "pending": 2,
+ "status": "ok",
+ "submitted": [
+  "https://novakingdomrentals.com/articles",
+  "https://novakingdomrentals.com/wedding-tent-rental-cost-nova-scotia"
+ ],
+ "time": "2026-12-14T15:01:23Z",
  "unverified": []
 }
