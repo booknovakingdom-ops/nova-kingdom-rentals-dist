@@ -53,6 +53,8 @@ def session():
         creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/webmasters"])
     except Exception as e:
         return None, f"no Google credentials configured ({type(e).__name__})"
+    kind = "owner sign-in token" if type(creds).__module__.endswith("oauth2.credentials") else "service account / keyless"
+    print(f"Search Console: authenticated with {kind}.")
     return AuthorizedSession(creds), None
 
 
