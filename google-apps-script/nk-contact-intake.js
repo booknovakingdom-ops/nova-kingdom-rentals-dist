@@ -63,8 +63,81 @@ function _assertSpreadsheetId() {
 
 // ─── Main Entry Point ─────────────────────────────────────────────────────────
 
+// ─── One-time migration: deposit 30% → 50% (owner decision, Dec 2026) ─────────
+// Runs once (guarded by a Script Property), only changes cells that still hold the
+// old 30% deposit, logs every change, and never blocks the intake if it fails.
+// Existing bookings/quotes are NOT touched — only the config used for new quotes.
+var DEPOSIT_MIGRATION_PROP = 'MIGRATION_DEPOSIT_50_DONE';
+var OPS_CRM_SPREADSHEET_ID = '1FSGVpOnocWp_Aci7If07P7Jg3Qo3ZF3NewLa5uSO7bQ'; // AI Business OS CRM (Settings tab)
+
+function _isThirtyPct(v) {
+  if (typeof v === 'number') return Math.abs(v - 0.3) < 1e-9;
+  return /^\s*(0?\.30?|30\s*%)\s*$/.test(String(v));
+}
+
+function _migrateTab(ss, tabName, fn, log) {
+  var sh = ss.getSheetByName(tabName);
+  if (!sh) { log.push(tabName + ': tab not found (skipped)'); return; }
+  var values = sh.getDataRange().getValues();
+  if (values.length < 2) return;
+  var head = values[0].map(function (h) { return String(h).trim(); });
+  for (var r = 1; r < values.length; r++) {
+    var changes = fn(head, values[r]) || [];
+    changes.forEach(function (c) {
+      var col = head.indexOf(c.col);
+      if (col < 0) return;
+      sh.getRange(r + 1, col + 1).setValue(c.value);
+      log.push(tabName + ' row ' + (r + 1) + ' ' + c.col + ': ' + values[r][col] + ' → ' + c.value);
+    });
+  }
+}
+
+function runDepositMigration50() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty(DEPOSIT_MIGRATION_PROP)) return 'already done';
+  var log = [];
+  var ss = SpreadsheetApp.openById(TENANT.SPREADSHEET_ID);
+  _migrateTab(ss, 'Config_BusinessProfile', function (h, row) {
+    var i = h.indexOf('deposit_rate');
+    return i >= 0 && _isThirtyPct(row[i]) ? [{ col: 'deposit_rate', value: 0.5 }] : [];
+  }, log);
+  _migrateTab(ss, 'Config_PricingRules', function (h, row) {
+    if (String(row[h.indexOf('rule_type')]) !== 'deposit') return [];
+    var out = [];
+    var v = h.indexOf('calc_value'), n = h.indexOf('rule_name');
+    if (v >= 0 && _isThirtyPct(row[v])) out.push({ col: 'calc_value', value: 0.5 });
+    if (n >= 0 && /30\s*%/.test(String(row[n]))) out.push({ col: 'rule_name', value: String(row[n]).replace(/30\s*%/g, '50%') });
+    return out;
+  }, log);
+  _migrateTab(ss, 'Config_MessageTemplates', function (h, row) {
+    var b = h.indexOf('body_template');
+    var body = b >= 0 ? String(row[b]) : '';
+    return body.indexOf('Deposit to confirm (30%)') >= 0
+      ? [{ col: 'body_template', value: body.split('Deposit to confirm (30%)').join('Deposit to confirm (50%)') }] : [];
+  }, log);
+  // Owner's manual CRM: Settings → "Standard Deposit %"
+  try {
+    var ops = SpreadsheetApp.openById(OPS_CRM_SPREADSHEET_ID).getSheetByName('Settings');
+    if (ops) {
+      var vals = ops.getRange(1, 1, Math.min(ops.getLastRow(), 200), 2).getValues();
+      for (var r = 0; r < vals.length; r++) {
+        if (String(vals[r][0]).trim() === 'Standard Deposit %' && _isThirtyPct(vals[r][1])) {
+          ops.getRange(r + 1, 2).setValue(0.5);
+          log.push('AI Business OS CRM Settings row ' + (r + 1) + ': Standard Deposit % 30% → 50%');
+        }
+      }
+    }
+  } catch (e) {
+    log.push('AI Business OS CRM Settings: not updated (' + e.message + ')');
+  }
+  props.setProperty(DEPOSIT_MIGRATION_PROP, new Date().toISOString());
+  console.log('Deposit 50% migration:\n' + (log.join('\n') || 'nothing to change'));
+  return log;
+}
+
 function processContactIntake() {
   _assertSpreadsheetId();
+  try { runDepositMigration50(); } catch (e) { console.error('Deposit 50% migration failed (intake continues): ' + e.message); }
   var controls, profile;
   try {
     controls = ConfigLoader.getOpsControls(TENANT.SPREADSHEET_ID, TENANT.TENANT_ID);
