@@ -68,6 +68,13 @@ Without this, everything else still works; the reports just show "Search Console
    script finds whichever property the account can see.
 8. Run *Actions → SEO daily health check → Run workflow* to confirm.
 
+**Option C — owner sign-in token (use this if Search Console says "email not found" for the
+service account; a known Google issue with newly created service accounts).** Create an OAuth
+client in Google Cloud, use the OAuth 2.0 Playground with your own client to authorise the scope
+`https://www.googleapis.com/auth/webmasters` as the Search Console owner, then save
+`{"type":"authorized_user","client_id":"…","client_secret":"…","refresh_token":"…"}` as the
+repository secret `GSC_OAUTH_JSON`. When set, it is used instead of the service account.
+
 **Option B — keyless (Workload Identity Federation)**: create a workload identity pool +
 GitHub provider for `booknovakingdom-ops/nova-kingdom-rentals-dist`, allow it to impersonate
 the service account, then set repository *variables* `GCP_WORKLOAD_IDENTITY_PROVIDER`

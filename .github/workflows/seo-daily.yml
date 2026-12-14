@@ -24,7 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      HAS_GCP: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY != '' || vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' }}
+      HAS_GCP: ${{ secrets.GSC_OAUTH_JSON != '' || secrets.GSC_SERVICE_ACCOUNT_KEY != '' || vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' }}
+      HAS_OAUTH: ${{ secrets.GSC_OAUTH_JSON != '' }}
       HAS_CLAUDE: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -58,12 +59,21 @@ jobs:
             python3 scripts/seo/issue_tracker.py deployed --state seo-state || true
 
       - name: Search Console auth (optional)
-        if: env.HAS_GCP == 'true'
+        if: env.HAS_GCP == 'true' && env.HAS_OAUTH != 'true'
         uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY }}
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Search Console auth via owner sign-in token (preferred when set)
+        if: env.HAS_OAUTH == 'true'
+        env:
+          GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
+        run: |
+          f="$RUNNER_TEMP/gsc-oauth.json"
+          printf '%s' "$GSC_OAUTH_JSON" > "$f" && chmod 600 "$f"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$f" >> "$GITHUB_ENV"
 
       - name: Search Console — sitemaps, performance, URL inspection (daily plan)
         if: env.HAS_GCP == 'true'

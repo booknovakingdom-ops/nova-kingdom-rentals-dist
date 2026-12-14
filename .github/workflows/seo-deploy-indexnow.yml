@@ -28,7 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      HAS_GCP: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY != '' || vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' }}
+      HAS_GCP: ${{ secrets.GSC_OAUTH_JSON != '' || secrets.GSC_SERVICE_ACCOUNT_KEY != '' || vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' }}
+      HAS_OAUTH: ${{ secrets.GSC_OAUTH_JSON != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -59,12 +60,21 @@ jobs:
         run: bash scripts/seo/state-branch.sh save "IndexNow run ${{ github.sha }}"
 
       - name: Search Console auth (optional)
-        if: env.HAS_GCP == 'true'
+        if: env.HAS_GCP == 'true' && env.HAS_OAUTH != 'true'
         uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY }}
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Search Console auth via owner sign-in token (preferred when set)
+        if: env.HAS_OAUTH == 'true'
+        env:
+          GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
+        run: |
+          f="$RUNNER_TEMP/gsc-oauth.json"
+          printf '%s' "$GSC_OAUTH_JSON" > "$f" && chmod 600 "$f"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$f" >> "$GITHUB_ENV"
 
       - name: Submit sitemap to Search Console only if its URL list changed
         if: env.HAS_GCP == 'true' && steps.inow.outputs.code == '0'
