@@ -723,6 +723,42 @@ def render_service_areas_fallback(site_info: dict[str, Any]) -> str:
     return "".join(parts)
 
 
+_TOWN_RING: dict[str, list[tuple[str, str]]] = {}
+
+
+def other_town_links(page: dict[str, Any]) -> list[tuple[str, str]]:
+    """Same service in 4 other towns (ring over each service family), so every town page
+    gets several plain links from its siblings instead of depending on one hub link."""
+    if not _TOWN_RING:
+        try:
+            import sys as _sys
+            _sys.path.insert(0, str(ROOT / "scripts"))
+            from enrich_location_pages import split_slug  # type: ignore
+            pages = json.loads((ROOT / "data" / "seoPages.json").read_text(encoding="utf-8"))
+        except Exception:
+            _TOWN_RING["_"] = []
+            return []
+        fams: dict[str, list[dict[str, Any]]] = {}
+        for sp in pages:
+            r = split_slug(sp["slug"])
+            if r:
+                fams.setdefault(r[0], []).append(sp)
+        for members in fams.values():
+            members.sort(key=lambda x: x["slug"])
+            n = len(members)
+            if n < 3:
+                continue
+            for i, sp in enumerate(members):
+                picks = []
+                for d in (1, -1, 2, -2):
+                    o = members[(i + d) % n]
+                    if o["slug"] != sp["slug"] and all(o["slug"] != q for q, _ in picks):
+                        picks.append((o["slug"], o.get("h1") or o["slug"]))
+                _TOWN_RING[sp["slug"]] = picks
+        _TOWN_RING.setdefault("_", [])
+    return _TOWN_RING.get(page.get("slug", ""), [])
+
+
 def render_seo_page_fallback(
     page: dict[str, Any],
     product_by_id: dict[str, dict[str, Any]],
@@ -731,6 +767,10 @@ def render_seo_page_fallback(
     parts = [f"<p>{h(page['intro'])}</p>"]
     if page.get("serviceAreaText"):
         parts.append(f"<p>{h(page['serviceAreaText'])}</p>")
+    towns = other_town_links(page)
+    if towns:
+        parts.append("<h2>Also available in other towns</h2><ul>" + "".join(
+            f'<li><a href="/{h(slug)}">{h(label)}</a></li>' for slug, label in towns) + "</ul>")
     if page.get("links"):
         link_items = "".join(
             f'<li><a href="{h(l["href"])}">{h(l["label"])}</a></li>' for l in page["links"] if l.get("href")
@@ -801,8 +841,72 @@ LOOKING_ELSE_BLOCK = (
 )
 
 
+# Site-wide crawlable links in every page's initial HTML (the React app replaces this
+# summary once it loads, so visitors see no change). Gives search engines a plain <a href>
+# path to category, regional and guide pages that otherwise are only linked from JS menus.
+EXPLORE_GROUPS = [
+    ("Rental categories", [
+        ("/all-rentals", "All Rentals & Prices"),
+        ("/bouncy-castle-rentals", None), ("/obstacle-course-rentals", None), ("/water-slide-rentals", None),
+        ("/interactive-game-rentals", None), ("/foam-party-rentals", None), ("/photo-booth-rentals", None),
+        ("/rentals/led-dance-floor", "LED Dance Floor"), ("/tent-rentals", "Tent Rentals"),
+        ("/table-and-chair-rentals", None), ("/lawn-game-rentals", None), ("/rentals/generator", "Generator Rental"),
+        ("/party-packages", None),
+    ]),
+    ("Areas & events", [
+        ("/inflatable-rentals-atlantic-canada", None), ("/event-rentals-atlantic-canada", None),
+        ("/community-event-rentals-nova-scotia", None), ("/festival-inflatable-rentals-atlantic-canada", None),
+        ("/school-event-rentals-atlantic-canada", None), ("/school-event-inflatable-rentals-nova-scotia", None),
+        ("/school-event-rentals-kentville-ns", None), ("/school-event-rentals-new-minas-ns", None),
+        ("/school-event-rentals-windsor-ns", None), ("/school-event-rentals-wolfville-ns", None),
+        ("/photo-booth-rentals-maritimes", None), ("/event-photo-booth-rental-atlantic-canada", None),
+        ("/360-video-booth-rental-nova-scotia", None), ("/360-video-booth-rental-new-brunswick", None),
+        ("/360-video-booth-rental-pei", None), ("/lawn-game-rentals-nova-scotia", None),
+        ("/service-areas", "Service Areas"),
+    ]),
+    ("Planning guides", [
+        ("/articles", "Articles & Event Planning Guides"),
+        ("/bouncy-castle-rental-cost-nova-scotia", "How Much Does It Cost to Rent a Bouncy Castle in Nova Scotia?"),
+        ("/wedding-tent-rental-cost-nova-scotia", "How Much Does a Wedding Tent Rental Cost in Nova Scotia?"),
+        ("/how-delivery-charges-work-party-rentals-nova-scotia", "How Delivery Charges Work for Party Rentals in Nova Scotia"),
+        ("/why-party-rental-companies-charge-setup-and-takedown-fees", "Why Do Party Rental Companies Charge Setup and Takedown Fees?"),
+        ("/birthday-party-inflatable-guide", None), ("/bouncy-castle-space-guide", None),
+        ("/wet-vs-dry-inflatable-guide", None), ("/how-to-book-inflatable-rental", None),
+        ("/school-event-inflatable-guide", None), ("/community-event-inflatable-guide", None),
+        ("/festival-inflatable-planning-guide", None), ("/360-video-booth-event-ideas", None),
+    ]),
+]
+_EXPLORE_CACHE: dict[str, str] = {}
+
+
+def explore_block(current: str = "") -> str:
+    if "html" not in _EXPLORE_CACHE:
+        try:
+            pages = {"/" + p["slug"]: p for p in json.loads((ROOT / "data" / "seoPages.json").read_text(encoding="utf-8"))}
+        except Exception:
+            pages = {}
+        parts = ['<nav class="site-explore" aria-label="Explore Nova Kingdom Rentals"><h2>Explore Nova Kingdom Rentals</h2>']
+        for title, links in EXPLORE_GROUPS:
+            items = []
+            for href, label in links:
+                p = pages.get(href)
+                if label is None:
+                    if not p:
+                        continue  # never link to a page that does not exist
+                    label = p.get("h1") or p.get("title") or href
+                elif not p and not (ROOT / href.lstrip("/") / "index.html").exists():
+                    continue
+                items.append(f'<li><a href="{h(href)}">{h(label)}</a></li>')
+            if items:
+                parts.append(f"<h3>{h(title)}</h3><ul>{''.join(items)}</ul>")
+        parts.append("</nav>")
+        _EXPLORE_CACHE["html"] = "".join(parts)
+    return _EXPLORE_CACHE["html"]
+
+
 def wrap_fallback(h1: str, body: str) -> str:
-    return f'<section class="static-fallback" aria-label="Page summary"><h1>{h(h1)}</h1>{body}{LOOKING_ELSE_BLOCK}</section>'
+    return (f'<section class="static-fallback" aria-label="Page summary"><h1>{h(h1)}</h1>{body}'
+            f'{LOOKING_ELSE_BLOCK}{explore_block()}</section>')
 
 
 def route_metadata(
