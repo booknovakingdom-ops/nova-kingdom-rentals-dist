@@ -1,14 +1,9 @@
 name: Deploy NK Contact Intake to Apps Script
 
+# Retired by the owner (Dec 2026): the Apps Script booking automation is no longer used.
+# Manual-only so pushes no longer try to deploy it (and no failure emails).
+# To deploy again: Actions → this workflow → Run workflow (needs a fresh CLASPRC_JSON secret).
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'google-apps-script/nk-contact-intake.js'
-      - 'google-apps-script/CoreBundle.gs'
-      - 'google-apps-script/contact-intake-app/**'
-      - '.github/workflows/deploy-contact-intake-apps-script.yml'
   workflow_dispatch:
 
 jobs:
