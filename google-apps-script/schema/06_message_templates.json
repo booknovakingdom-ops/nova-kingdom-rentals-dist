@@ -27,7 +27,7 @@
       "trigger_event": "quote_or_availability",
       "reply_mode": "quote", "channel": "email",
       "subject_template": "Nova Kingdom Rentals Quote — {{booking_id}}",
-      "body_template": "Hi {{first_name}},\n\nThanks for reaching out — happy to put this together for you.\n\nHere's your quote for {{event_date}}:\n\n{{quote_line_items}}\n\nTravel fee: {{travel_fee}}\n{{attendant_line}}\nSubtotal: {{subtotal}}\n{{card_surcharge_line}}\nTotal: {{quote_total}}\nDeposit to confirm (30%): {{deposit_amount}}\n\nTo lock in your date, I just need the deposit — {{payment_instructions}}.\n\nLet me know if you have any questions.\n— Harkirat | Nova Kingdom Rentals | 902-990-0005",
+      "body_template": "Hi {{first_name}},\n\nThanks for reaching out — happy to put this together for you.\n\nHere's your quote for {{event_date}}:\n\n{{quote_line_items}}\n\nTravel fee: {{travel_fee}}\n{{attendant_line}}\nSubtotal: {{subtotal}}\n{{card_surcharge_line}}\nTotal: {{quote_total}}\nDeposit to confirm (50%): {{deposit_amount}}\n\nTo lock in your date, I just need the deposit — {{payment_instructions}}.\n\nLet me know if you have any questions.\n— Harkirat | Nova Kingdom Rentals | 902-990-0005",
       "tags": "quote,email", "status": "active", "version": 1, "effective_from": "2026-05-20", "effective_to": null,
       "changed_by": "Harkirat Singh", "changed_at": "2026-05-20T00:00:00"
     },

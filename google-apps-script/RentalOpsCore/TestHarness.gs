@@ -29,7 +29,7 @@ var TestHarness = (function () {
   function _mockBusinessProfile() {
     return {
       tenant_id:            'nkr',
-      deposit_rate:         0.30,
+      deposit_rate:         0.50,
       free_travel_km:       15,
       travel_fee_per_km:    0.72,
       card_surcharge_rate:  0.05,
@@ -57,7 +57,7 @@ var TestHarness = (function () {
     assertEqual('QuoteEngine: no travel fee within free km', r.travelFee, 0);
     assertEqual('QuoteEngine: no card surcharge on etransfer', r.processingFee, 0);
     assertEqual('QuoteEngine: quote total = subtotal', r.quoteTotal, 240);
-    assertEqual('QuoteEngine: deposit = 30%', r.depositAmount, 72);
+    assertEqual('QuoteEngine: deposit = 50%', r.depositAmount, 120);
     assertEqual('QuoteEngine: balance = 70%', r.balanceDue, 168);
   }
 
@@ -167,8 +167,8 @@ var TestHarness = (function () {
   }
 
   function testRiskEvaluator_draftPriceGrounding() {
-    var priceBlock = [240, 10.80, 250.80, 75.24, 175.56];
-    var cleanDraft = 'Your quote total is $250.80. Deposit: $75.24.';
+    var priceBlock = [240, 10.80, 250.80, 125.40, 125.40];
+    var cleanDraft = 'Your quote total is $250.80. Deposit: $125.40.';
     var badDraft   = 'Your quote total is $299.00. Deposit: $89.70.';
     assert('RiskEvaluator: clean draft passes grounding check', !RiskEvaluator.draftContainsUnlistedPrice(cleanDraft, priceBlock));
     assert('RiskEvaluator: hallucinated price fails grounding check', RiskEvaluator.draftContainsUnlistedPrice(badDraft, priceBlock));

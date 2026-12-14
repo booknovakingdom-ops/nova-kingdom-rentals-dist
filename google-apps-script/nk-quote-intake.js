@@ -55,7 +55,7 @@ const CONFIG = {
   FROM_EMAIL:       "booknovakingdom@gmail.com",
   BUSINESS_PHONE:   "902-990-0005",
   WEBSITE:          "https://novakingdomrentals.com",
-  DEPOSIT_RATE:     0.30,
+  DEPOSIT_RATE:     0.50,
   BOOKING_ID_PREFIX: "NK",
   CALENDAR_ID:      "primary",
   TRIGGER_MINUTES:  5,
@@ -480,7 +480,7 @@ function createQuoteDraft_(data, bookingId) {
   }
   const firstName   = (data.name || "there").split(/\s+/)[0];
   const deposit     = calcDeposit_(data.estimatedTotal);
-  const depositFmt  = deposit > 0 ? "$" + deposit.toFixed(2) : "30% of quoted total";
+  const depositFmt  = deposit > 0 ? "$" + deposit.toFixed(2) : "50% of quoted total";
   const missingInfo = detectMissingInfo_(data);
 
   const body = missingInfo.length > 0

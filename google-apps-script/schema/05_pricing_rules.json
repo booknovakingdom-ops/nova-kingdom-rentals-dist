@@ -54,9 +54,9 @@
     },
     {
       "rule_id": "nkr-PR-004", "tenant_id": "nkr",
-      "rule_type": "deposit", "rule_name": "Standard Deposit — 30%",
+      "rule_type": "deposit", "rule_name": "Standard Deposit — 50%",
       "trigger_field": null, "trigger_operator": "always", "trigger_value": null,
-      "calc_type": "percent", "calc_value": 0.30, "calc_basis": "quote_total_with_fees", "threshold_value": null,
+      "calc_type": "percent", "calc_value": 0.50, "calc_basis": "quote_total_with_fees", "threshold_value": null,
       "applies_to": null, "requires_approval": false, "priority": 40,
       "status": "active", "version": 1, "effective_from": "2026-05-20", "effective_to": null,
       "changed_by": "Harkirat Singh", "changed_at": "2026-05-20T00:00:00"

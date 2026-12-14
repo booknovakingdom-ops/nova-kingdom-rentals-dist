@@ -236,7 +236,7 @@ Settings → click the calendar name → scroll to **Calendar ID**.
 
 ### Change the Deposit Rate
 
-Edit `CONFIG.DEPOSIT_RATE` (default: `0.30` = 30%).
+Edit `CONFIG.DEPOSIT_RATE` (default: `0.50` = 50%).
 
 ---
 
@@ -266,7 +266,7 @@ quote submission as a distinct inbound record.
 | Subtotal | `subtotal` (numeric) |
 | Delivery / Sandbag / Attendant Estimate | From Web3Forms calculator fields |
 | Estimated Total | `estimatedTotal` (numeric) |
-| Deposit Required | 30% of Estimated Total |
+| Deposit Required | 50% of Estimated Total |
 | Manual Review Flags | Auto-populated: "Anchoring review needed", "Power outlet review needed", "Delivery address review needed" |
 | Notes | Customer freetext notes |
 | Source Message ID | Gmail message ID — links record to the original email |

@@ -139,7 +139,7 @@ function _buildSchemas() {
         [
           'nkr', 'Nova Kingdom Rentals', 'Harkirat Singh', '902-990-0005', 'booknovakingdom@gmail.com',
           'Bridgewater', 'NS', 'CA', 'America/Halifax', 'CAD',
-          0.30, 15, 0.72, 0.05,
+          0.50, 15, 0.72, 0.05,
           35, 38, 500, 60,
           0.10, false, 4, 9,
           'https://g.page/r/CZXOs7GUjxR5EBI/review', null, 'active', 1,
@@ -237,7 +237,7 @@ function _buildSchemas() {
         ['nkr-PR-001', 'nkr', 'travel',    'Travel Fee — Per km over 15',                    'distance_km',         'gt',     '15',   'per_unit_over_threshold', 0.72, 'chargeable_km',       15,   null, false, 10, 'active', 1, '2026-05-20', null, 'Harkirat Singh', '2026-05-20T00:00:00'],
         ['nkr-PR-002', 'nkr', 'extension', 'Booking Extension Fee',                          'extension_requested', 'eq',     'true', 'flat',                    60,   null,                  null, null, false, 20, 'active', 1, '2026-05-20', null, 'Harkirat Singh', '2026-05-20T00:00:00'],
         ['nkr-PR-003', 'nkr', 'surcharge', 'Credit Card Processing Surcharge',               'payment_method',      'in',     'credit_card,card', 'percent',    0.05, 'quote_total',         null, null, false, 30, 'active', 1, '2026-05-20', null, 'Harkirat Singh', '2026-05-20T00:00:00'],
-        ['nkr-PR-004', 'nkr', 'deposit',   'Standard Deposit — 30%',                         null,                  'always', null,   'percent',                 0.30, 'quote_total_with_fees',null, null, false, 40, 'active', 1, '2026-05-20', null, 'Harkirat Singh', '2026-05-20T00:00:00'],
+        ['nkr-PR-004', 'nkr', 'deposit',   'Standard Deposit — 50%',                         null,                  'always', null,   'percent',                 0.50, 'quote_total_with_fees',null, null, false, 40, 'active', 1, '2026-05-20', null, 'Harkirat Singh', '2026-05-20T00:00:00'],
         ['nkr-PR-005', 'nkr', 'attendant', 'Event Attendant — Per Hour',                     'attendant_hours',     'gt',     '0',    'per_unit_over_threshold', 35,   'attendant_hours',     0,    null, false, 50, 'active', 1, '2026-05-20', null, 'Harkirat Singh', '2026-05-20T00:00:00'],
         ['nkr-PR-006', 'nkr', 'damage',    'Silly String Damage Fee',                        'silly_string_damage', 'eq',     'true', 'flat',                    500,  null,                  null, null, false, 60, 'active', 1, '2026-05-20', null, 'Harkirat Singh', '2026-05-20T00:00:00'],
         ['nkr-PR-007', 'nkr', 'discount',  'Owner-Approved Discount — Max 10% Before Approval','discount_pct',      'gt',     '0',    'percent',                 null, 'quote_subtotal',      null, null, true,  70, 'active', 1, '2026-05-20', null, 'Harkirat Singh', '2026-05-20T00:00:00']
@@ -256,7 +256,7 @@ function _buildSchemas() {
         [
           'nkr-MT-001', 'nkr', 'Quote — Full Quote Response', 'quote_or_availability', 'quote', 'email',
           'Nova Kingdom Rentals Quote — {{booking_id}}',
-          'Hi {{first_name}},\n\nThanks for reaching out — happy to put this together for you.\n\nHere\'s your quote for {{event_date}}:\n\n{{quote_line_items}}\n\nTravel fee: {{travel_fee}}\n{{attendant_line}}\nSubtotal: {{subtotal}}\n{{card_surcharge_line}}\nTotal: {{quote_total}}\nDeposit to confirm (30%): {{deposit_amount}}\n\nTo lock in your date, I just need the deposit — {{payment_instructions}}.\n\nLet me know if you have any questions.\n— Harkirat | Nova Kingdom Rentals | 902-990-0005',
+          'Hi {{first_name}},\n\nThanks for reaching out — happy to put this together for you.\n\nHere\'s your quote for {{event_date}}:\n\n{{quote_line_items}}\n\nTravel fee: {{travel_fee}}\n{{attendant_line}}\nSubtotal: {{subtotal}}\n{{card_surcharge_line}}\nTotal: {{quote_total}}\nDeposit to confirm (50%): {{deposit_amount}}\n\nTo lock in your date, I just need the deposit — {{payment_instructions}}.\n\nLet me know if you have any questions.\n— Harkirat | Nova Kingdom Rentals | 902-990-0005',
           'quote,email', 'active', 1, '2026-05-20', null, 'Harkirat Singh', '2026-05-20T00:00:00'
         ],
         [

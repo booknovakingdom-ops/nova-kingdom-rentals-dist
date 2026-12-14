@@ -131,7 +131,7 @@ var QuoteEngine = (function () {
     result.quoteTotal = _round2(preSurchargeTotal + result.processingFee);
 
     // 9. Deposit and balance
-    result.depositAmount = _round2(result.quoteTotal * (bp.deposit_rate || 0.30));
+    result.depositAmount = _round2(result.quoteTotal * (bp.deposit_rate || 0.50));
     result.balanceDue    = _round2(result.quoteTotal - result.depositAmount);
 
     // 10. HST guard
