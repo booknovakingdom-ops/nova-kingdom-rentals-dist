@@ -1,13 +1,9 @@
 {
- "deployed": true,
+ "deployed": null,
  "failed": [],
- "pending": 3,
- "status": "ok",
- "submitted": [
-  "https://novakingdomrentals.com/",
-  "https://novakingdomrentals.com/rentals",
-  "https://novakingdomrentals.com/rentals/gold-camera-photo-booth-enclosure"
- ],
- "time": "2026-12-14T21:55:05Z",
+ "pending": 0,
+ "status": "nothing-to-submit",
+ "submitted": [],
+ "time": "2026-12-14T22:25:46Z",
  "unverified": []
 }
