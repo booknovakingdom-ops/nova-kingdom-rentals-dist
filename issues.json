@@ -1,4 +1,87 @@
 {
- "issues": {},
- "meta": {}
+ "issues": {
+  "duplicate-description|/future-attractions-sackville-nb": {
+   "action": "autofix",
+   "attempts": 0,
+   "category": "titles-meta",
+   "code": "duplicate-description",
+   "detail": "2 pages",
+   "first_seen": "2026-12-14",
+   "id": "duplicate-description|/future-attractions-sackville-nb",
+   "last_seen": "2026-12-14",
+   "regressions": 0,
+   "severity": "warning",
+   "source": "local",
+   "status": "open",
+   "url": "https://novakingdomrentals.com/future-attractions-sackville-nb",
+   "where": "/future-attractions-sackville-nb"
+  },
+  "no-og-image|/future-add-ons": {
+   "action": "autofix",
+   "attempts": 0,
+   "category": "titles-meta",
+   "code": "no-og-image",
+   "detail": "",
+   "first_seen": "2026-12-14",
+   "id": "no-og-image|/future-add-ons",
+   "last_seen": "2026-12-14",
+   "regressions": 0,
+   "severity": "warning",
+   "source": "local",
+   "status": "open",
+   "url": "https://novakingdomrentals.com/future-add-ons",
+   "where": "/future-add-ons"
+  },
+  "no-og-image|/privacy-policy": {
+   "action": "autofix",
+   "attempts": 0,
+   "category": "titles-meta",
+   "code": "no-og-image",
+   "detail": "",
+   "first_seen": "2026-12-14",
+   "id": "no-og-image|/privacy-policy",
+   "last_seen": "2026-12-14",
+   "regressions": 0,
+   "severity": "warning",
+   "source": "local",
+   "status": "open",
+   "url": "https://novakingdomrentals.com/privacy-policy",
+   "where": "/privacy-policy"
+  },
+  "no-structured-data|/future-add-ons": {
+   "action": "autofix",
+   "attempts": 0,
+   "category": "structured-data",
+   "code": "no-structured-data",
+   "detail": "",
+   "first_seen": "2026-12-14",
+   "id": "no-structured-data|/future-add-ons",
+   "last_seen": "2026-12-14",
+   "regressions": 0,
+   "severity": "warning",
+   "source": "local",
+   "status": "open",
+   "url": "https://novakingdomrentals.com/future-add-ons",
+   "where": "/future-add-ons"
+  },
+  "no-structured-data|/privacy-policy": {
+   "action": "autofix",
+   "attempts": 0,
+   "category": "structured-data",
+   "code": "no-structured-data",
+   "detail": "",
+   "first_seen": "2026-12-14",
+   "id": "no-structured-data|/privacy-policy",
+   "last_seen": "2026-12-14",
+   "regressions": 0,
+   "severity": "warning",
+   "source": "local",
+   "status": "open",
+   "url": "https://novakingdomrentals.com/privacy-policy",
+   "where": "/privacy-policy"
+  }
+ },
+ "meta": {
+  "last_update": "2026-12-14"
+ }
 }
