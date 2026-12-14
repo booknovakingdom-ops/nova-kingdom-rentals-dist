@@ -1145,6 +1145,19 @@
       "Digital — $500 for 2 hours · each additional hour $125",
       "Printed — $600 for 2 hours · each additional hour $150",
       "2-hour minimum · Delivery extra"
+    ],
+    "addOns": [
+      {
+        "id": "gold-camera-photo-booth-enclosure",
+        "name": "Gold Camera Photo Booth Enclosure",
+        "image": "/images/gold-camera-photo-booth-enclosure.jpg",
+        "imageAlt": "White-and-gold inflatable photo booth enclosure shaped like a giant camera",
+        "description": "Upgrade your Mirror Photo Booth with a white-and-gold enclosure shaped like a giant camera. Colour-changing LED lights make it a fun addition to birthdays, school dances, holiday parties, and corporate events.",
+        "size": "11.5 ft × 9.2 ft × 8.2 ft",
+        "price": "$300 for 2 hours · $125 per additional hour · Plus HST",
+        "status": "Coming soon for indoor events.",
+        "cta": "Ask About This Add-On"
+      }
     ]
   },
   {

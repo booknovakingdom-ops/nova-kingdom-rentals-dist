@@ -278,6 +278,24 @@ function syncContact() {
   root.setAttribute("data-nkcontact", "1");
   wire(box);
   renderPicks(box);
+  prefillAsk(box);
+}
+
+// /contact?ask=<add-on name>&interest=<one of INTERESTS> — used by "Ask About This Add-On" buttons
+function prefillAsk(box) {
+  let q;
+  try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
+  const ask = (q.get("ask") || "").replace(/[<>]/g, "").slice(0, 120).trim();
+  const interest = q.get("interest");
+  if (interest && INTERESTS.includes(interest)) {
+    const chip = box.querySelector('[data-group="interestedIn"] .cf-chip[data-val="' + interest.replace(/"/g, "") + '"]');
+    if (chip) chip.setAttribute("aria-pressed", "true");
+  }
+  if (!ask) return;
+  const notes = box.querySelector("#cf-notes");
+  if (notes && !notes.value) notes.value = "I'd like to ask about the " + ask + " add-on.";
+  const opt = box.querySelector("#cf-opt");
+  if (opt && opt.hidden && notes && opt.contains(notes)) { const b = box.querySelector("#cf-more"); if (b) b.click(); }
 }
 
 function syncStrip() {
