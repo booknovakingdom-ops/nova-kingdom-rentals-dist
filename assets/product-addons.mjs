@@ -18,7 +18,11 @@ const CSS = `
 #nk-addons .ao-facts li{background:#f8f4ea;border-radius:12px;padding:9px 12px;font-size:.93rem;line-height:1.4}
 #nk-addons .ao-facts b{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#8a6a1c;margin-bottom:2px}
 #nk-addons .ao-cta{display:inline-block;background:linear-gradient(135deg,#fbe7a1,#e2b93b);color:#16203a;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 22px;box-shadow:0 6px 16px rgba(226,185,59,.35)}
+#nk-addons .ao-actions{display:flex;flex-wrap:wrap;gap:10px}
+#nk-addons .ao-cta-2{background:#fff;border:2px solid #e2b93b;box-shadow:none}
 #nk-addons .ao-cta:focus-visible{outline:3px solid #16203a;outline-offset:2px}
+#nk-gc-booth .booth-card-soon{display:inline-block;background:#16203a;color:#f0d16a;font-weight:800;font-size:.8rem;border-radius:999px;padding:4px 12px;margin:0 0 8px}
+@media(min-width:1000px){.booth-grid:has(> #nk-gc-booth){grid-template-columns:repeat(3,1fr)!important}.booth-grid:has(> #nk-gc-booth) .booth-card h2{font-size:clamp(1.7rem,2.6vw,2.5rem);line-height:1.1}}
 @media(min-width:760px){#nk-addons .ao-card{grid-template-columns:1fr 1fr}#nk-addons .ao-img img{max-height:none;min-height:100%}}
 `;
 
@@ -41,7 +45,8 @@ function cardHtml(a) {
       (a.size ? "<li><b>Size</b>" + esc(a.size) + "</li>" : "") +
       (a.status ? "<li><b>Availability</b>" + esc(a.status) + "</li>" : "") +
     "</ul>" +
-    '<a class="ao-cta" href="' + esc(href) + '">' + esc(a.cta || "Ask About This Add-On") + "</a></div></article>";
+    '<div class="ao-actions">' + (a.bookSlug ? '<a class="ao-cta" href="/rentals/' + esc(a.bookSlug) + '">Book It On Its Own</a>' : "") +
+    '<a class="ao-cta ao-cta-2" href="' + esc(href) + '">' + esc(a.cta || "Ask About This Add-On") + "</a></div></div></article>";
 }
 
 function sync() {
@@ -64,6 +69,29 @@ function sync() {
   anchor.insertAdjacentElement("afterend", sec);
 }
 
+// Photo & Video Booths page: show the stand-alone booth enclosure next to the Mirror Photo Booth.
+const BOOTH_EXTRA = "gold-camera-photo-booth-enclosure";
+function syncBoothsPage() {
+  const onPage = window.location.pathname.replace(/\/+$/, "") === "/photo-video-booths";
+  const existing = document.getElementById("nk-gc-booth");
+  if (!onPage) { if (existing) existing.remove(); return; }
+  const p = products && products.find((x) => x.slug === BOOTH_EXTRA);
+  const cards = [...document.querySelectorAll("article.booth-card:not(#nk-gc-booth)")];
+  const mirror = cards.find((c) => /Mirror Photo Booth/.test((c.querySelector("h2") || {}).textContent || ""));
+  if (!p || !mirror) return;
+  if (existing && existing.previousElementSibling === mirror) return;
+  if (existing) existing.remove();
+  const a = document.createElement("article");
+  a.className = "booth-card";
+  a.id = "nk-gc-booth";
+  a.innerHTML = '<img class="booth-card-img" alt="' + esc(p.name) + ' rental Nova Scotia" loading="lazy" src="' + esc(p.image) + '">' +
+    "<h2>" + esc(p.name) + '</h2><span class="booth-card-soon">Coming soon · indoor events · pre-book now</span>' +
+    "<p>A white-and-gold enclosure shaped like a giant camera, with colour-changing LED lights. Book it on its own or pair it with the Mirror Photo Booth.</p>" +
+    '<ul class="booth-card-pricing"><li>$300 for 2 hours (+$125/additional hour) · plus HST</li><li>Size: 11.5 ft × 9.2 ft × 8.2 ft</li></ul>' +
+    '<a class="button button-gold" href="/rentals/' + esc(p.slug) + '">View Details</a>';
+  mirror.insertAdjacentElement("afterend", a);
+}
+
 function boot() {
   const st = document.createElement("style");
   st.textContent = CSS;
@@ -71,12 +99,13 @@ function boot() {
   fetch("/data/products.json").then((r) => r.json()).then((j) => {
     products = Array.isArray(j) ? j : [];
     try { sync(); } catch (e) {}
+    try { syncBoothsPage(); } catch (e) {}
     let t = null;
     new MutationObserver(() => {
       if (t) return;
-      t = setTimeout(() => { t = null; try { sync(); } catch (e) {} }, 120);
+      t = setTimeout(() => { t = null; try { sync(); } catch (e) {} try { syncBoothsPage(); } catch (e) {} }, 120);
     }).observe(document.body, { childList: true, subtree: true });
-    window.addEventListener("popstate", () => setTimeout(() => { try { sync(); } catch (e) {} }, 80));
+    window.addEventListener("popstate", () => setTimeout(() => { try { sync(); } catch (e) {} try { syncBoothsPage(); } catch (e) {} }, 80));
   }).catch(() => {});
 }
 

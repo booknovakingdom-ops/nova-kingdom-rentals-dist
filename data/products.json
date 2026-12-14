@@ -1156,8 +1156,49 @@
         "size": "11.5 ft × 9.2 ft × 8.2 ft",
         "price": "$300 for 2 hours · $125 per additional hour · Plus HST",
         "status": "Coming soon for indoor events.",
-        "cta": "Ask About This Add-On"
+        "cta": "Ask About This Add-On",
+        "bookSlug": "gold-camera-photo-booth-enclosure"
       }
+    ]
+  },
+  {
+    "id": "gold-camera-photo-booth-enclosure",
+    "slug": "gold-camera-photo-booth-enclosure",
+    "name": "Gold Camera Photo Booth Enclosure",
+    "tagline": "A Giant White-and-Gold Camera for Your Photos",
+    "category": "Photo Booth",
+    "price": "From $300",
+    "status": "Available to Pre-Book",
+    "image": "/images/gold-camera-photo-booth-enclosure.jpg",
+    "metaTitle": "Gold Camera Photo Booth Enclosure Rental | Nova Kingdom Rentals",
+    "metaDescription": "Rent a white-and-gold photo booth enclosure shaped like a giant camera, with colour-changing LED lights. $300 for 2 hours, $125 per additional hour, plus HST. Coming soon for indoor events in Nova Scotia — pre-book now.",
+    "shortDescription": "A white-and-gold enclosure shaped like a giant camera with colour-changing LED lights — book it on its own or with the Mirror Photo Booth.",
+    "fullDescription": "Our Gold Camera Photo Booth Enclosure is a white-and-gold enclosure shaped like a giant camera, with colour-changing LED lights. It is a fun addition to birthdays, school dances, holiday parties, and corporate events.\n\nBook it on its own for any event, or pair it with our Mirror Photo Booth for a complete photo experience.\n\n$300 for 2 hours, $125 per additional hour, plus HST. Delivery is quoted based on your address.\n\nComing soon for indoor events — pre-book your date now. Your booking is confirmed once availability is confirmed and the deposit is received.",
+    "bestFor": [
+      "Birthday Parties",
+      "School Dances",
+      "Holiday Parties",
+      "Corporate Events"
+    ],
+    "features": [
+      "White-and-gold enclosure shaped like a giant camera",
+      "Colour-changing LED lights",
+      "Size: 11.5 ft × 9.2 ft × 8.2 ft",
+      "Book on its own or with the Mirror Photo Booth",
+      "Indoor events"
+    ],
+    "setupNotes": [
+      "Indoor events only",
+      "Clear, level indoor space larger than 11.5 ft × 9.2 ft, with a ceiling higher than 8.2 ft",
+      "2-hour minimum"
+    ],
+    "duration": "2 hour minimum",
+    "wetUse": false,
+    "specs": [
+      "Size: 11.5 ft × 9.2 ft × 8.2 ft",
+      "$300 for 2 hours · $125 per additional hour · plus HST",
+      "2-hour minimum · Delivery extra",
+      "Coming soon for indoor events — pre-book now"
     ]
   },
   {

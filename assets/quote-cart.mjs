@@ -307,6 +307,10 @@ const CART_ITEM_META = {
     image:      "/images/kids-foam-party.jpg",
     subtitle:   "Price is for the first hour · extra hours quoted · Inflatable Foam Pit option available — confirm at booking",
   },
+  "product-gold-camera-photo-booth-enclosure": {
+    image:    "/images/gold-camera-photo-booth-enclosure.jpg",
+    subtitle: "$300 for 2 hours · $125 each additional hour · indoor events · coming soon",
+  },
   "product-led-dance-floor": {
     image:    "/images/led-dance-floor.jpg",
     subtitle: "12 × 12 ft · from $1,099 per event · delivery, setup & takedown quoted",
