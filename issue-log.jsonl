@@ -100,3 +100,8 @@
 {"date": "2026-12-15", "event": "status", "id": "no-structured-data|/privacy-policy", "new": "technically-resolved", "old": "open"}
 {"date": "2026-12-15", "event": "new", "id": "thin-content|site", "status": "needs-approval"}
 {"date": "2026-12-15", "event": "new", "id": "near-duplicate-locations|site", "status": "needs-approval"}
+{"date": "2026-12-15", "event": "deployed", "id": "duplicate-description|/future-attractions-sackville-nb"}
+{"date": "2026-12-15", "event": "deployed", "id": "no-og-image|/future-add-ons"}
+{"date": "2026-12-15", "event": "deployed", "id": "no-og-image|/privacy-policy"}
+{"date": "2026-12-15", "event": "deployed", "id": "no-structured-data|/future-add-ons"}
+{"date": "2026-12-15", "event": "deployed", "id": "no-structured-data|/privacy-policy"}
