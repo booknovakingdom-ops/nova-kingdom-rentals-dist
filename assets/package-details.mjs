@@ -160,7 +160,7 @@ function renderPackagePanel(pkg) {
 
       <div class="package-detail-facts">
         <article><span>Rental length</span><strong>${escapeHtml(pkg.duration || "Private parties: up to 4 hrs · Events: up to 3 hrs")}</strong></article>
-        <article><span>Setup &amp; takedown</span><strong>${pkg.setupFee ? escapeHtml(pkg.setupFee) + " for this package" : "Setup and takedown by our team"}</strong></article>
+        <article><span>Setup &amp; takedown</span><strong>${pkg.setupFee ? "Included in the price (" + escapeHtml(pkg.setupFee) + ")" : "Setup and takedown by our team"}</strong></article>
         <article><span>Delivery</span><strong>Delivery extra</strong></article>
         <article><span>Event attendants</span><strong>Additional where required ($45/hour per attendant)</strong></article>
         <article><span>Booking</span><strong>Final availability and setup suitability are confirmed manually</strong></article>
@@ -254,7 +254,7 @@ function enhancePackageCards() {
         const fee = document.createElement("small");
         fee.className = "nk-pkg-fee";
         fee.style.cssText = "display:block;margin:2px 0 8px;font-weight:700;opacity:.85";
-        fee.textContent = "+ " + pkg.setupFee + " setup & takedown";
+        fee.textContent = "✓ Includes " + pkg.setupFee + " setup & takedown";
         priceEl.insertAdjacentElement("afterend", fee);
         if (pkg.id === "full-kingdom-takeover" && !card.querySelector(".nk-pkg-obst")) {
           const up = document.createElement("p");

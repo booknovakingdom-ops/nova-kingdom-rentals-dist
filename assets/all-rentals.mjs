@@ -92,7 +92,7 @@ function lawnCard(g) {
 
 function packageCard(p) {
   return '<article class="package-card"><span>' + esc(p.badge || "Package") + "</span><h3>" + esc(p.name) + "</h3><p>" + esc((p.included || []).join(" + ")) + "</p>" +
-    "<strong>" + esc(p.price) + "</strong>" + (p.setupFee ? '<small style="display:block;margin:2px 0 8px;font-weight:700;opacity:.85">+ ' + esc(p.setupFee) + " setup &amp; takedown</small>" : "") +
+    "<strong>" + esc(p.price) + "</strong>" + (p.setupFee ? '<small style="display:block;margin:2px 0 8px;font-weight:700;opacity:.85">✓ Includes ' + esc(p.setupFee) + " setup &amp; takedown</small>" : "") +
     '<a class="button button-dark" href="/packages">View Package</a></article>';
 }
 

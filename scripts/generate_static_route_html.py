@@ -111,7 +111,7 @@ def build_catalog_offers(products: list[dict[str, Any]]) -> None:
             "itemOffered": {"@type": "Service", "name": p["name"] + " rental", "category": p.get("category"), "url": f"{BASE_URL}/rentals/{p['slug']}"},
         }
         if p.get("setupFee"):
-            offer["description"] = f"Setup and takedown ${p['setupFee']}; delivery quoted by address."
+            offer["description"] = f"Price includes ${p['setupFee']} setup and takedown; delivery quoted by address."
         CATALOG_OFFERS.append(offer)
 
 

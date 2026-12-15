@@ -24,7 +24,17 @@ Credit card/bank: +5%
 E-transfer: No fee (booknovakingdom@gmail.com)
 Cheque: Schools/orgs only
 HST: REGISTERED (confirmed by Harkirat, Dec 9, 2026) — HST added on top of prices
-Setup & takedown: charged per unit (updated Dec 4, 2026: Safari $100, Rush 42 $125)
+Setup & takedown: INCLUDED in all website prices below (owner decision Dec 15, 2026). Quote the all-in price and say "includes $X setup & takedown".
+  WEBSITE PRICES — setup & takedown included (these supersede the older "Unit Pricing" and "Event Packages" lists further down):
+  - 72 ft Obstacle Course $849 pre-book (regular $999) · Meltdown Challenge $1,149 pre-book (regular $1,399) · Crown Play Palace $824 · Crown Rush 42 $674
+  - Crown Pirate Adventure $574 · Crown Safari $549 · Nova Reef Runner $549 · Nova Surf Slide dry $549 / wet $599
+  - Crown Island Combo with Pool $474 · Crown Cascade $454 · Crown Quest $444
+  - Crown Island Combo / Climber / Dino Combo / Ice Palace Combo / Dash $424 each
+  - Crown Axe Challenge / Kick Darts / Nova Hoops Challenge $234 each
+  - Inflatable Foam Pit: $424 first hour (up to 30 kids), then $349/hr · 31–80 kids $674 first hour, then $599/hr · 80+ kids from $875 first hour, then $800/hr
+  - Packages: Family Kingdom $959 · Adventure Kingdom $1,110 · Rush Party $1,209 · Royal Fun $1,974 · Royal Kingdom $2,714 · Full Kingdom Takeover $4,964
+  - Multi-item: customer saves $25 on setup for each extra unit (highest fee counted in full) — the quote cart shows this as "Multi-item setup discount"
+  Setup & takedown amounts included in those prices (per unit):
   - 72 ft Obstacle Course $150 · Meltdown Challenge $150 · Crown Play Palace $125 · Crown Rush 42 $125
   - Crown Safari $100 · Nova Surf Slide $100 · Nova Reef Runner $100
   - $75: Pirate Adventure, Island Combo with Pool, Cascade, Quest, Island Combo, Climber, Dino Combo, Ice Palace Combo, Dash, Inflatable Foam Pit
@@ -36,7 +46,7 @@ NSF fee: $35
 Overstay: $50 per 30 minutes
 Silly string: $500 per unit
 
-## Unit Pricing (8 Hours)
+## Unit Pricing (8 Hours) — LEGACY, superseded by the website prices above (Dec 15, 2026)
 Crown Rush 42: $450 (June 2026)
 Crown Quest: $240
 Crown Cascade: $260 (wet/dry)
@@ -53,7 +63,7 @@ Crown Kick Darts: $160
 
 Pricing: Any 5 games: $150 | All 12: $250 | Upgrade 5→12: +$100
 
-## Event Packages (6 Hours)
+## Event Packages (6 Hours) — LEGACY, superseded by the website packages above (Dec 15, 2026)
 Cascade Starter: $320 — Crown Cascade + 5 Games (save $50)
 Dino Dash: $310 — Crown Dino Combo + Crown Kick Darts (save $50)
 Island Splash: $370 — Crown Island Combo + 5 Games (save $50)

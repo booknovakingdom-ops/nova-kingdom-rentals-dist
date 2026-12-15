@@ -2,7 +2,7 @@
   {
     "id": "family-kingdom",
     "name": "Family Kingdom",
-    "price": "$824",
+    "price": "$959",
     "badge": "Family Favourite",
     "image": "/images/packages/dino-dash-package.jpg",
     "included": [
@@ -19,18 +19,19 @@
     "swapEligible": true,
     "description": "A family-friendly package that pairs the Crown Dino Combo and Crown Island Combo with Football Darts for backyard birthdays, school fun days, and community events.",
     "bookingNotes": [
-      "Setup and takedown: $135 for this package.",
+      "Includes $135 setup & takedown for this package.",
       "Delivery is quoted based on your address — request a quote.",
       "Event attendants additional where required ($45/hour per attendant).",
       "Customize This Package — swap an included attraction for another eligible attraction.",
       "Final availability and setup suitability are confirmed manually before booking is finalized."
     ],
-    "setupFee": "$135"
+    "setupFee": "$135",
+    "setupIncluded": true
   },
   {
     "id": "adventure-kingdom",
     "name": "Adventure Kingdom",
-    "price": "$950",
+    "price": "$1,110",
     "badge": "Adventure Pick",
     "image": "/images/packages/quest-games-package.jpg",
     "included": [
@@ -47,18 +48,19 @@
     "swapEligible": true,
     "description": "An action-packed package with Crown Dash, the large Crown Safari, and the Crown Axe Challenge — a strong pick for birthdays, schools, and community events.",
     "bookingNotes": [
-      "Setup and takedown: $160 for this package.",
+      "Includes $160 setup & takedown for this package.",
       "Delivery is quoted based on your address — request a quote.",
       "Event attendants additional where required ($45/hour per attendant).",
       "Customize This Package — swap an included attraction for another eligible attraction.",
       "Final availability and setup suitability are confirmed manually before booking is finalized."
     ],
-    "setupFee": "$160"
+    "setupFee": "$160",
+    "setupIncluded": true
   },
   {
     "id": "rush-party",
     "name": "Rush Party",
-    "price": "$1,024",
+    "price": "$1,209",
     "badge": "Obstacle Course",
     "image": "/images/packages/royal-all-star-package.jpg",
     "included": [
@@ -75,18 +77,19 @@
     "swapEligible": true,
     "description": "Built around the full Crown Rush 42 obstacle course with the Crown Island Combo and Football Darts — a high-energy package for bigger birthdays and events.",
     "bookingNotes": [
-      "Setup and takedown: $185 for this package.",
+      "Includes $185 setup & takedown for this package.",
       "Delivery is quoted based on your address — request a quote.",
       "Event attendants additional where required ($45/hour per attendant).",
       "Customize This Package — swap an included attraction for another eligible attraction.",
       "Final availability and setup suitability are confirmed manually before booking is finalized."
     ],
-    "setupFee": "$185"
+    "setupFee": "$185",
+    "setupIncluded": true
   },
   {
     "id": "royal-fun",
     "name": "Royal Fun",
-    "price": "$1,754",
+    "price": "$1,974",
     "badge": "Crowd Pleaser",
     "image": "/images/packages/island-royale-package.jpg",
     "included": [
@@ -109,18 +112,19 @@
     "swapEligible": true,
     "description": "A big-event package with the Crown Pirate Adventure, Crown Safari, Crown Ice Palace Combo, Crown Axe Challenge, Football Darts, and a set of 5 lawn games.",
     "bookingNotes": [
-      "Setup and takedown: $220 for this package.",
+      "Includes $220 setup & takedown for this package.",
       "Delivery is quoted based on your address — request a quote.",
       "Event attendants additional where required ($45/hour per attendant).",
       "Customize This Package — swap an included inflatable for another eligible inflatable (same number of attractions).",
       "Final availability and setup suitability are confirmed manually before booking is finalized."
     ],
-    "setupFee": "$220"
+    "setupFee": "$220",
+    "setupIncluded": true
   },
   {
     "id": "royal-kingdom",
     "name": "Royal Kingdom",
-    "price": "$2,369",
+    "price": "$2,714",
     "badge": "Premium",
     "image": "/images/packages/kingdom-deluxe-package.jpg",
     "included": [
@@ -143,18 +147,19 @@
     "swapEligible": true,
     "description": "A premium multi-inflatable package with the Crown Rush 42 obstacle course, Crown Play Palace, Crown Pirate Adventure, Crown Dino Combo, Football Darts, and the Crown Axe Challenge.",
     "bookingNotes": [
-      "Setup and takedown: $345 for this package.",
+      "Includes $345 setup & takedown for this package.",
       "Delivery is quoted based on your address — request a quote.",
       "Event attendants additional where required ($45/hour per attendant).",
       "Customize This Package — swap an included attraction for another eligible attraction.",
       "Final availability and setup suitability are confirmed manually before booking is finalized."
     ],
-    "setupFee": "$345"
+    "setupFee": "$345",
+    "setupIncluded": true
   },
   {
     "id": "full-kingdom-takeover",
     "name": "Full Kingdom Takeover",
-    "price": "$4,344",
+    "price": "$4,964",
     "badge": "Everything Included",
     "image": "/images/packages/ultimate-kingdom-package.jpg",
     "included": [
@@ -189,12 +194,13 @@
     "swapEligible": false,
     "description": "Our complete lineup in one booking — the Crown Rush 42 obstacle course, Crown Play Palace, Crown Safari, Crown Pirate Adventure, Crown Ice Palace Combo, Crown Island Combo, Crown Dash, Crown Climber, Crown Dino Combo, Crown Axe Challenge, Football Darts, and 5 lawn games.",
     "bookingNotes": [
-      "Setup and takedown: $620 for this package.",
+      "Includes $620 setup & takedown for this package.",
       "Delivery is quoted based on your address — request a quote.",
       "Event attendants additional where required ($45/hour per attendant).",
       "Includes the full available inflatable lineup — no substitutions needed.",
       "Final availability and setup suitability are confirmed manually before booking is finalized."
     ],
-    "setupFee": "$620"
+    "setupFee": "$620",
+    "setupIncluded": true
   }
 ]

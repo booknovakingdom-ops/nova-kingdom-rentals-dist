@@ -37,8 +37,8 @@ const FOAM_PARTY_ID = "product-kids-foam-party";
 // dry-wet selector is retired: this id intentionally matches nothing.
 const ISLAND_ID = "__crown-island-split__";
 const ISLAND_OPTIONS = [
-  { value: "no-pool", label: "Without pool (dry) — $349", name: "Crown Island Combo (without pool)", price: 349 },
-  { value: "pool",    label: "With pool (wet) — $399",    name: "Crown Island Combo (with pool)",    price: 399 },
+  { value: "no-pool", label: "Without pool (dry) — $424", name: "Crown Island Combo (without pool)", price: 424 },
+  { value: "pool",    label: "With pool (wet) — $474",    name: "Crown Island Combo (with pool)",    price: 474 },
 ];
 function injectIslandBtn(container, insertBefore) {
   if (container.querySelector(".nk-add-to-quote, .nk-tent-quote")) return;
@@ -177,9 +177,9 @@ const FOAM_COLOUR_PRICE = 99; // Royal Colour Foam, per barrel
 // Inflatable Foam Pit — hourly pricing by guest count
 const FOAM_PIT_ID = "product-inflatable-foam-pit";
 const FOAM_PIT_TIERS = [
-  { label: "Up to 30 kids", price: 349, prefix: "" },
-  { label: "31–80 kids",    price: 599, prefix: "" },
-  { label: "80+ kids",      price: 800, prefix: "from " },
+  { label: "Up to 30 kids", price: 424, hourly: 349, prefix: "" },
+  { label: "31–80 kids",    price: 674, hourly: 599, prefix: "" },
+  { label: "80+ kids",      price: 875, hourly: 800, prefix: "from " },
 ];
 function injectFoamPitBtn(container, insertBefore) {
   if (container.querySelector(".nk-add-to-quote, .nk-pit-quote")) return;
@@ -190,7 +190,7 @@ function injectFoamPitBtn(container, insertBefore) {
   sel.setAttribute("aria-label", "Foam Pit guest count");
   FOAM_PIT_TIERS.forEach(function (t, i) {
     const o = document.createElement("option");
-    o.value = String(i); o.textContent = t.label + " — " + t.prefix + "$" + t.price + "/hr";
+    o.value = String(i); o.textContent = t.label + " — " + t.prefix + "$" + t.price + " 1st hr (setup & takedown incl.), then $" + t.hourly + "/hr";
     sel.appendChild(o);
   });
   const btn = document.createElement("button");
@@ -374,11 +374,11 @@ const swapProductId = (key) => SWAP_BY_KEY[key]?.productId || ("product-" + key)
 // non-swappable extras kept as-is (e.g. lawn games). Full Kingdom Takeover is
 // intentionally absent — it has no swap feature.
 const PKG_SWAP_CONFIG = {
-  "pkg-family-kingdom":    { base: 824,  slots: ["crown-dino-combo", "crown-island-combo", "football-darts"], fixedItems: [] },
-  "pkg-adventure-kingdom": { base: 950, slots: ["crown-dash", "crown-safari", "crown-axe-challenge"], fixedItems: [] },
-  "pkg-rush-party":        { base: 1024, slots: ["crown-rush-42", "crown-island-combo", "football-darts"], fixedItems: [] },
-  "pkg-royal-fun":         { base: 1754, slots: ["crown-pirate-adventure", "crown-safari", "crown-ice-palace-combo", "crown-axe-challenge", "football-darts"], fixedItems: ["5 Lawn Games"] },
-  "pkg-royal-kingdom":     { base: 2369, slots: ["crown-rush-42", "crown-play-palace", "crown-pirate-adventure", "crown-dino-combo", "football-darts", "crown-axe-challenge"], fixedItems: [] },
+  "pkg-family-kingdom":    { base: 959,  slots: ["crown-dino-combo", "crown-island-combo", "football-darts"], fixedItems: [] },
+  "pkg-adventure-kingdom": { base: 1110, slots: ["crown-dash", "crown-safari", "crown-axe-challenge"], fixedItems: [] },
+  "pkg-rush-party":        { base: 1209, slots: ["crown-rush-42", "crown-island-combo", "football-darts"], fixedItems: [] },
+  "pkg-royal-fun":         { base: 1974, slots: ["crown-pirate-adventure", "crown-safari", "crown-ice-palace-combo", "crown-axe-challenge", "football-darts"], fixedItems: ["5 Lawn Games"] },
+  "pkg-royal-kingdom":     { base: 2714, slots: ["crown-rush-42", "crown-play-palace", "crown-pirate-adventure", "crown-dino-combo", "football-darts", "crown-axe-challenge"], fixedItems: [] },
 };
 
 // Crown Rush 42 is a combined unit — functionally covers Cascade and Quest.
@@ -560,7 +560,14 @@ function clearFormState() {
 }
 
 // ── Cart state (sessionStorage) ──────────────────────────────────
+const PRICE_MODEL = "setup-included-2026-12";
 function loadCart() {
+  try {
+    if (sessionStorage.getItem("nk_price_model") !== PRICE_MODEL) {
+      sessionStorage.setItem("nk_price_model", PRICE_MODEL);
+      sessionStorage.removeItem(CART_KEY); // old prices excluded setup — start fresh once
+    }
+  } catch {}
   try { return JSON.parse(sessionStorage.getItem(CART_KEY) || "[]"); }
   catch { return []; }
 }
@@ -611,6 +618,25 @@ const SETUP_FEES = {
   "product-crown-axe-challenge": 35, "product-crown-kick-darts": 35, "product-nova-hoops-challenge": 35,
 };
 const SETUP_EXTRA_OFF = 25;
+SETUP_FEES[ISLAND_ID] = 75; // Island Combo (pool / no pool picker) — same $75 as the product
+// Prices shown on the site now INCLUDE setup & takedown (Dec 2026). Each cart item therefore
+// already carries its own full setup fee; packages carry their published package fee.
+const PKG_SETUP_INCLUDED = {
+  "pkg-family-kingdom": 135, "pkg-adventure-kingdom": 160, "pkg-rush-party": 185,
+  "pkg-royal-fun": 220, "pkg-royal-kingdom": 345, "pkg-full-kingdom-takeover": 620,
+};
+function includedSetupFor(items) {
+  return items.reduce((s, it) => {
+    if (PKG_SETUP_INCLUDED[it.id] != null) return s + PKG_SETUP_INCLUDED[it.id];
+    if (it.includedProducts) return s + setupFeeFor([it]).total;
+    return s + (SETUP_FEES[it.id] || 0);
+  }, 0);
+}
+// What the order really costs for setup (multi-item rule) minus what the item prices already
+// include. Negative = multi-item discount; positive only if a package swap adds a bigger unit.
+function setupAdjustmentFor(items) {
+  return setupFeeFor(items).total - includedSetupFor(items);
+}
 function setupFeeFor(items) {
   const ids = new Set();
   for (const item of items) {
@@ -1117,7 +1143,7 @@ function makeEstimateSection(items, stats) {
   tbl.innerHTML =
     "<tr><td>Subtotal</td><td id='nk-subtotal-val'>" + escHtml(formatMoney(subtotal)) + "</td></tr>" +
     "<tr id='nk-promo-row' hidden><td id='nk-promo-label' style='color:#1f7a3f;font-weight:700'></td><td id='nk-promo-val' style='color:#1f7a3f;font-weight:700'></td></tr>" +
-    "<tr id='nk-setupfee-row' hidden><td>Setup &amp; takedown<br><small class='nk-delivery-sub' id='nk-setupfee-sub'></small></td><td id='nk-setupfee-val'></td></tr>" +
+    "<tr id='nk-setupfee-row' hidden><td><span id='nk-setupfee-label'>Multi-item setup discount</span><br><small class='nk-delivery-sub' id='nk-setupfee-sub'></small></td><td id='nk-setupfee-val'></td></tr>" +
     "<tr id='nk-booth360-row' hidden><td id='nk-booth360-label' style='font-size:0.82em;color:#888;padding-left:0.8em'></td><td id='nk-booth360-price' style='font-size:0.82em;color:#888'></td></tr>" +
     "<tr><td>Delivery estimate <span class='nk-tooltip-wrap'>" +
       "<button class='nk-tooltip-icon nk-tip-setup' type='button' aria-label='About delivery estimate'>ⓘ</button>" +
@@ -1359,7 +1385,8 @@ function makeFormSection(items, stats) {
     var effectiveSubtotal = subtotal + booth360Adj;
     var subtotalEl = eid("nk-subtotal-val");
     if (subtotalEl) { subtotalEl.textContent = formatMoney(effectiveSubtotal); }
-    var promo = promoFor(formState.eventDate, effectiveSubtotal);
+    var includedSetup = includedSetupFor(items);
+    var promo = promoFor(formState.eventDate, effectiveSubtotal - includedSetup);
     var promoRow = eid("nk-promo-row"), promoLabel = eid("nk-promo-label"), promoVal = eid("nk-promo-val");
     if (promoRow) {
       if (promo && promo.type === "winter" && promo.discount > 0) {
@@ -1376,14 +1403,16 @@ function makeFormSection(items, stats) {
       }
     }
 
-    var sf = setupFeeFor(items);
+    var sfAdj = setupAdjustmentFor(items);
     var sfRow = eid("nk-setupfee-row");
     if (sfRow) {
-      sfRow.hidden = sf.units === 0;
-      eid("nk-setupfee-val").textContent = formatMoney(sf.total);
-      eid("nk-setupfee-sub").textContent = sf.units > 1 ? sf.units + " units \xb7 $25 off each extra unit (saves " + formatMoney(sf.full - sf.total) + ")" : "";
+      sfRow.hidden = sfAdj === 0;
+      sfRow.style.display = sfAdj === 0 ? "none" : "";
+      eid("nk-setupfee-label").textContent = sfAdj < 0 ? "Multi-item setup discount" : "Setup adjustment";
+      eid("nk-setupfee-val").textContent = (sfAdj < 0 ? "\u2212" : "+") + formatMoney(Math.abs(sfAdj));
+      eid("nk-setupfee-sub").textContent = sfAdj < 0 ? "$25 off setup & takedown for each extra item" : "bigger unit swapped into a package";
     }
-    effectiveSubtotal = effectiveSubtotal + sf.total;
+    effectiveSubtotal = effectiveSubtotal + sfAdj;
 
     if (deliveryState.isPending) {
       totalEl.textContent = formatMoney(effectiveSubtotal + sandbags + attendantCost) + " + delivery (pending)";
@@ -1438,10 +1467,12 @@ function makeFormSection(items, stats) {
     const attendantCostFinal = extraState.attendantsWanted
       ? Math.max(1, extraState.attendantCount || 1) * Math.max(1, extraState.attendantHours || 1) * ATTENDANT_RATE
       : 0;
-    const promoFinal = promoFor(formState.eventDate, subtotal);
+    const includedSetupFinal = includedSetupFor(items);
+    const promoFinal = promoFor(formState.eventDate, subtotal - includedSetupFinal);
     const winterDiscountFinal = promoFinal && promoFinal.type === "winter" ? promoFinal.discount : 0;
     const setupFinal = setupFeeFor(items);
-    const totalFinal = subtotal - winterDiscountFinal + setupFinal.total + combinedFeePayload + sandbags + attendantCostFinal;
+    const setupAdjFinal = setupFinal.total - includedSetupFinal;
+    const totalFinal = subtotal - winterDiscountFinal + setupAdjFinal + combinedFeePayload + sandbags + attendantCostFinal;
 
     const payload = {
       access_key:            W3F_KEY,
@@ -1469,7 +1500,7 @@ function makeFormSection(items, stats) {
       notes:                 formState.notes,
       selectedItems:         selectedSummary,
       subtotal:              formatMoney(subtotal),
-      setupTakedownFee:      setupFinal.units ? formatMoney(setupFinal.total) + " (" + setupFinal.units + " unit" + (setupFinal.units !== 1 ? "s" : "") + (setupFinal.units > 1 ? ", $25 off each extra unit" : "") + ")" : "None",
+      setupTakedownFee:      setupFinal.units ? "Included in item prices (" + formatMoney(includedSetupFinal) + ")" + (setupAdjFinal ? (setupAdjFinal < 0 ? "; multi-item setup discount -" : "; setup adjustment +") + formatMoney(Math.abs(setupAdjFinal)) : "") + "; net setup & takedown " + formatMoney(setupFinal.total) + " for " + setupFinal.units + " unit" + (setupFinal.units !== 1 ? "s" : "") : "None",
       seasonalOffer:         promoFinal ? (promoFinal.type === "winter" ? "Winter Special 10% off: -" + formatMoney(winterDiscountFinal) : (promoFinal.games > 0 ? "Book summer early: " + promoFinal.games + " free lawn game(s) — confirm which" : "Summer early booking (order under $400 — no free games)")) : "None",
       // Delivery
       deliveryLookupSource:    hasDeliveryData ? "api" : "manual — api unavailable or address not entered",
@@ -1491,7 +1522,7 @@ function makeFormSection(items, stats) {
       attendantEstimate:  extraState.attendantsWanted ? formatMoney(attendantCostFinal) + " est." : "N/A",
       estimatedTotal:     hasDeliveryData
         ? formatMoney(totalFinal)
-        : formatMoney(subtotal - winterDiscountFinal + setupFinal.total + sandbags + attendantCostFinal) + (deliveryState.isPending ? " + delivery (pending)" : " + delivery (manual)"),
+        : formatMoney(subtotal - winterDiscountFinal + setupAdjFinal + sandbags + attendantCostFinal) + (deliveryState.isPending ? " + delivery (pending)" : " + delivery (manual)"),
       disclaimer: DISCLAIMER,
     };
 

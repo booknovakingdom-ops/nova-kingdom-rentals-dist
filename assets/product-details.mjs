@@ -54,7 +54,7 @@ function html(p) {
   const fact = (ic, h, body) => '<li><span class="pd-ic" aria-hidden="true">' + ic + '</span><div><b class="pd-h">' + h + "</b>" + (body || "") + "</div></li>";
   const specs = [
     ["Price", esc(p.price) + (d.priceNote ? " <small>(" + esc(d.priceNote) + ")</small>" : "")],
-    ["Setup &amp; takedown", p.setupFee ? "$" + esc(p.setupFee) : ""],
+    ["Setup &amp; takedown", p.setupFee ? "Included ($" + esc(p.setupFee) + ")" : ""],
     ["Item size", esc(d.itemSize)],
     ["Space needed", esc(d.spaceNeeded)],
     ["Outlets needed", esc(d.outlets)],
@@ -67,7 +67,7 @@ function html(p) {
     fact("👧", d.capacity ? "Capacity" : "Rules", (d.capacity ? esc(d.capacity) + ". Rules:" : "") + "<ul class=\"pd-rules\">" +
       RULES.filter((r) => !(d.skipShoesRule && r === "No shoes")).map((r) => "<li>" + r + "</li>").join("") + "</ul>") +
     fact("🚚", "Delivery", "From Bridgewater, across Atlantic Canada. Delivery quoted based on your address.") +
-    (p.setupFee ? fact("🛠️", "Setup &amp; takedown: $" + esc(p.setupFee), "Our team sets it up, checks it and takes it down. Booking more than one item? Each extra unit is $25 less.") : fact("🛠️", "Setup &amp; takedown", "We set it up, check it, and take it down.")) +
+    (p.setupFee ? fact("🛠️", "Setup &amp; takedown included ($" + esc(p.setupFee) + ")", "Our team sets it up, checks it and takes it down — already in the price. Booking more than one item? You save $25 on setup for each extra item.") : fact("🛠️", "Setup &amp; takedown", "We set it up, check it, and take it down.")) +
     fact("🧽", "Cleaned &amp; sanitized", "Before every rental.") +
     fact("🛡️", "Fully insured") +
     fact("🌬️", "Weather", "Not used in wind 38 km/h or higher. Shut down right away for thunder or lightning.") +
@@ -92,11 +92,11 @@ function syncFeeLine(slug) {
   const el = document.createElement("p");
   el.id = "nk-fee-line"; el.dataset.slug = slug;
   el.style.cssText = "margin:6px 0 10px;font-size:.95rem;font-weight:700;opacity:.85";
-  el.textContent = "+ $" + p.setupFee + " setup & takedown";
+  el.textContent = "✓ Includes $" + p.setupFee + " setup & takedown";
   meta.insertAdjacentElement("afterend", el);
 }
 
-// "+ $75 setup & takedown" under the price on every product card (rentals list, homepage, etc.)
+// "✓ Includes $75 setup & takedown" under the price on every product card (rentals list, homepage, etc.)
 function syncCards() {
   if (!products) return;
   document.querySelectorAll(".product-card").forEach((card) => {
@@ -110,7 +110,7 @@ function syncCards() {
     const el = document.createElement("small");
     el.className = "nk-card-fee";
     el.style.cssText = "display:block;margin:2px 0 6px;font-weight:700;opacity:.8";
-    el.textContent = "+ $" + p.setupFee + " setup & takedown";
+    el.textContent = "✓ Includes $" + p.setupFee + " setup & takedown";
     price.insertAdjacentElement("afterend", el);
   });
 }
