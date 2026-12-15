@@ -1458,6 +1458,22 @@
    "url": "https://novakingdomrentals.com/community-event-inflatable-guide",
    "where": "/community-event-inflatable-guide"
   },
+  "near-duplicate-locations|site": {
+   "action": "approval",
+   "attempts": 0,
+   "category": "content",
+   "code": "near-duplicate-locations",
+   "detail": "10664 near-duplicate page pairs (town name removed)",
+   "first_seen": "2026-12-15",
+   "id": "near-duplicate-locations|site",
+   "last_seen": "2026-12-15",
+   "regressions": 0,
+   "severity": "warning",
+   "source": "content",
+   "status": "needs-approval",
+   "url": null,
+   "where": "site"
+  },
   "no-og-image|/future-add-ons": {
    "action": "autofix",
    "attempts": 0,
@@ -1529,6 +1545,22 @@
    "status": "technically-resolved",
    "url": "https://novakingdomrentals.com/privacy-policy",
    "where": "/privacy-policy"
+  },
+  "thin-content|site": {
+   "action": "approval",
+   "attempts": 0,
+   "category": "content",
+   "code": "thin-content",
+   "detail": "409 thin pages, e.g. /bouncy-castle-rentals-annapolis-royal-ns, /bouncy-castle-rentals-oromocto-nb, /bouncy-castle-rentals-caraquet-nb, /bouncy-castle-rentals-st-stephen-nb, /bouncy-castle-rentals-grand-bay-westfield-nb",
+   "first_seen": "2026-12-15",
+   "id": "thin-content|site",
+   "last_seen": "2026-12-15",
+   "regressions": 0,
+   "severity": "warning",
+   "source": "content",
+   "status": "needs-approval",
+   "url": null,
+   "where": "site"
   }
  },
  "meta": {

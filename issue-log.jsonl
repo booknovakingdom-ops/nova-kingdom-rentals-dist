@@ -98,3 +98,5 @@
 {"date": "2026-12-15", "event": "status", "id": "no-og-image|/privacy-policy", "new": "technically-resolved", "old": "open"}
 {"date": "2026-12-15", "event": "status", "id": "no-structured-data|/future-add-ons", "new": "technically-resolved", "old": "open"}
 {"date": "2026-12-15", "event": "status", "id": "no-structured-data|/privacy-policy", "new": "technically-resolved", "old": "open"}
+{"date": "2026-12-15", "event": "new", "id": "thin-content|site", "status": "needs-approval"}
+{"date": "2026-12-15", "event": "new", "id": "near-duplicate-locations|site", "status": "needs-approval"}
