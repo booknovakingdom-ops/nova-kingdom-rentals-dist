@@ -5030,5 +5030,63 @@
   "url": "https://novakingdomrentals.com/community-event-rentals-nova-scotia",
   "userCanonical": "https://novakingdomrentals.com/community-event-rentals-nova-scotia",
   "verdict": "PASS"
+ },
+ "https://novakingdomrentals.com/future-add-ons": {
+  "coverageState": "Submitted and indexed",
+  "crawledAs": "MOBILE",
+  "googleCanonical": "https://novakingdomrentals.com/future-add-ons",
+  "indexingState": "INDEXING_ALLOWED",
+  "inspected": "2026-12-15",
+  "lastCrawlTime": "2026-12-04T16:09:37Z",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=mW8z_NuDKhvD71o92iBonw&utm_medium=link&utm_source=api",
+  "pageFetchState": "SUCCESSFUL",
+  "problems": [],
+  "richResultsIssues": [],
+  "richResultsVerdict": null,
+  "robotsTxtState": "ALLOWED",
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
+  "url": "https://novakingdomrentals.com/future-add-ons",
+  "userCanonical": "https://novakingdomrentals.com/future-add-ons",
+  "verdict": "PASS"
+ },
+ "https://novakingdomrentals.com/future-attractions-sackville-nb": {
+  "coverageState": "Submitted and indexed",
+  "crawledAs": "MOBILE",
+  "googleCanonical": "https://novakingdomrentals.com/future-attractions-sackville-nb",
+  "indexingState": "INDEXING_ALLOWED",
+  "inspected": "2026-12-15",
+  "lastCrawlTime": "2026-11-14T21:26:42Z",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=7I61gtXOqicqm00StgspvQ&utm_medium=link&utm_source=api",
+  "pageFetchState": "SUCCESSFUL",
+  "problems": [],
+  "richResultsIssues": [],
+  "richResultsVerdict": "PASS",
+  "robotsTxtState": "ALLOWED",
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
+  "url": "https://novakingdomrentals.com/future-attractions-sackville-nb",
+  "userCanonical": "https://novakingdomrentals.com/future-attractions-sackville-nb",
+  "verdict": "PASS"
+ },
+ "https://novakingdomrentals.com/privacy-policy": {
+  "coverageState": "Submitted and indexed",
+  "crawledAs": "MOBILE",
+  "googleCanonical": "https://novakingdomrentals.com/privacy-policy",
+  "indexingState": "INDEXING_ALLOWED",
+  "inspected": "2026-12-15",
+  "lastCrawlTime": "2026-10-30T05:58:42Z",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=C6tCnViiqWU4M3gvJBopCw&utm_medium=link&utm_source=api",
+  "pageFetchState": "SUCCESSFUL",
+  "problems": [],
+  "richResultsIssues": [],
+  "richResultsVerdict": null,
+  "robotsTxtState": "ALLOWED",
+  "sitemaps": [],
+  "url": "https://novakingdomrentals.com/privacy-policy",
+  "userCanonical": "https://novakingdomrentals.com/privacy-policy",
+  "verdict": "PASS"
  }
 }
