@@ -105,3 +105,14 @@
 {"date": "2026-12-15", "event": "deployed", "id": "no-og-image|/privacy-policy"}
 {"date": "2026-12-15", "event": "deployed", "id": "no-structured-data|/future-add-ons"}
 {"date": "2026-12-15", "event": "deployed", "id": "no-structured-data|/privacy-policy"}
+{"date": "2026-12-16", "event": "new", "id": "gsc-not-indexed|/foam-machine-rental-amherst-ns", "status": "needs-approval"}
+{"date": "2026-12-16", "event": "new", "id": "gsc-not-indexed|/foam-machine-rental-antigonish-ns", "status": "needs-approval"}
+{"date": "2026-12-16", "event": "new", "id": "gsc-not-indexed|/foam-machine-rental-bridgewater-ns", "status": "needs-approval"}
+{"date": "2026-12-16", "event": "new", "id": "gsc-not-indexed|/foam-machine-rental-caledonia-ns", "status": "needs-approval"}
+{"date": "2026-12-16", "event": "new", "id": "gsc-not-indexed|/foam-machine-rental-hubbards-ns", "status": "needs-approval"}
+{"date": "2026-12-16", "event": "new", "id": "gsc-not-indexed|/foam-machine-rental-lunenburg-ns", "status": "needs-approval"}
+{"date": "2026-12-16", "event": "new", "id": "gsc-not-indexed|/foam-machine-rental-musquodoboit-harbour-ns", "status": "needs-approval"}
+{"date": "2026-12-16", "event": "new", "id": "gsc-not-indexed|/foam-machine-rental-new-minas-ns", "status": "needs-approval"}
+{"date": "2026-12-16", "event": "new", "id": "gsc-noindex|/foam-machine-rental-tantallon-ns", "status": "open"}
+{"date": "2026-12-16", "event": "new", "id": "gsc-not-indexed|/foam-machine-rental-wolfville-ns", "status": "needs-approval"}
+{"date": "2026-12-16", "event": "new", "id": "gsc-not-indexed|/foam-party", "status": "needs-approval"}
