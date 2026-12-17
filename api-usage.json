@@ -11,5 +11,10 @@
   "searchAnalytics": 10,
   "sitemaps": 3,
   "urlInspection": 500
+ },
+ "2026-12-17": {
+  "searchAnalytics": 5,
+  "sitemaps": 1,
+  "urlInspection": 250
  }
 }
