@@ -166,7 +166,7 @@ const HOME_ROWS = [
 // Potential future attractions (same list as /future-add-ons). Advance price where set.
 const FUTURE = [
   ["Jump & Slide", "/images/attractions-2027/jump-and-slide.jpg", 599],
-  ["Meltdown Challenge", "/images/attractions-2027/meltdown-challenge.jpg?v=2", 1149],
+  ["Meltdown Challenge", "/images/attractions-2027/meltdown-challenge.jpg?v=2", 1249, "Setup & takedown included"],
   ["Glow Mini Golf (9 Holes)", "/images/attractions-2027/glow-mini-golf.jpg", 899],
   ["Mechanical Bull", "/images/attractions-2027/mechanical-bull.jpg", 999],
   ["Toddler Soft Play", "/images/attractions-2027/toddler-soft-play.jpg", null],
@@ -244,7 +244,7 @@ function simpleCard(name, price, img, href, sub) {
 
 function rowCards(r, bySlug) {
   if (r.packages) return data.packages.map((p) => simpleCard(p.name, p.price, p.image, "/packages"));
-  if (r.future) return FUTURE.map((f) => simpleCard(f[0], f[2] ? "$" + f[2].toLocaleString("en-CA") : "Price coming soon", f[1], "/future-add-ons", f[2] ? "Advance booking price" : "Coming soon"));
+  if (r.future) return FUTURE.map((f) => simpleCard(f[0], f[2] ? "$" + f[2].toLocaleString("en-CA") : "Price coming soon", f[1], "/future-add-ons", f[3] || (f[2] ? "Advance booking price" : "Coming soon")));
   if (r.lawn) return data.lawn.map((g) => simpleCard(g.name, /cornhole|connect/i.test(g.name) ? "$45" : "$30", g.image, "/lawn-game-rentals"));
   let out = (r.slugs || []).map((x) => bySlug[x]).filter(Boolean).map((p) => simpleCard(p.name, p.price.split(" (")[0], p.image, "/rentals/" + p.slug, /coming soon/i.test(p.status || "") ? "Coming soon" : ""));
   if (r.tc) out = out.concat(data.tc.filter((i) => !/tent|dance floor/i.test(i.name)).map((i) => simpleCard(i.name, i.price.split(" ·")[0], i.image, "/table-and-chair-rentals")));

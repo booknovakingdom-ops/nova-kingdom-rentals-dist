@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # name → (old rental price, setup fee)
 ITEMS = {
-    "72 ft Obstacle Course": (699, 150), "Meltdown Challenge": (999, 150), "Crown Play Palace": (699, 125),
+    "72 ft Obstacle Course": (699, 150), "Meltdown Challenge": (1100, 149), "Crown Play Palace": (699, 125),
     "Crown Rush 42": (549, 125), "Crown Pirate Adventure": (499, 75), "Crown Safari": (449, 100),
     "Nova Surf Slide": (449, 100), "Nova Reef Runner": (449, 100), "Crown Island Combo with Pool": (399, 75),
     "Crown Cascade": (379, 75), "Crown Quest": (369, 75), "Crown Island Combo": (349, 75),
@@ -96,7 +96,7 @@ def walk(obj, fn):
 
 # advance/regular pairs and sums the generic pass cannot know
 POST_FIXES = [
-    ("(regular $1,249)", "(regular $1,399)"), ("regular $1,249", "regular $1,399"),
+    # Meltdown: owner set a flat $1,249 incl. $149 setup (Dec 18, 2026) — no advance/regular pair
     ("advance (regular $849)", "advance (regular $999)"), ("advance price of $849 (regular $849)", "advance price of $849 (regular $999)"),
     ("to pre-book (regular $849)", "to pre-book (regular $999)"),
     ("wet $499", "wet $599"), ("Wet / with pool $499", "Wet / with pool $599"),

@@ -26,7 +26,7 @@ Cheque: Schools/orgs only
 HST: REGISTERED (confirmed by Harkirat, Dec 9, 2026) — HST added on top of prices
 Setup & takedown: INCLUDED in all website prices below (owner decision Dec 15, 2026). Quote the all-in price and say "includes $X setup & takedown".
   WEBSITE PRICES — setup & takedown included (these supersede the older "Unit Pricing" and "Event Packages" lists further down):
-  - 72 ft Obstacle Course $849 pre-book (regular $999) · Meltdown Challenge $1,149 pre-book (regular $1,399) · Crown Play Palace $824 · Crown Rush 42 $674
+  - 72 ft Obstacle Course $849 pre-book (regular $999) · Meltdown Challenge $1,249 (includes $149 setup & takedown) · Crown Play Palace $824 · Crown Rush 42 $674
   - Crown Pirate Adventure $574 · Crown Safari $549 · Nova Reef Runner $549 · Nova Surf Slide dry $549 / wet $599
   - Crown Island Combo with Pool $474 · Crown Cascade $454 · Crown Quest $444
   - Crown Island Combo / Climber / Dino Combo / Ice Palace Combo / Dash $424 each
@@ -35,7 +35,7 @@ Setup & takedown: INCLUDED in all website prices below (owner decision Dec 15, 2
   - Packages: Family Kingdom $959 · Adventure Kingdom $1,110 · Rush Party $1,209 · Royal Fun $1,974 · Royal Kingdom $2,714 · Full Kingdom Takeover $4,964
   - Multi-item: customer saves $25 on setup for each extra unit (highest fee counted in full) — the quote cart shows this as "Multi-item setup discount"
   Setup & takedown amounts included in those prices (per unit):
-  - 72 ft Obstacle Course $150 · Meltdown Challenge $150 · Crown Play Palace $125 · Crown Rush 42 $125
+  - 72 ft Obstacle Course $150 · Meltdown Challenge $149 · Crown Play Palace $125 · Crown Rush 42 $125
   - Crown Safari $100 · Nova Surf Slide $100 · Nova Reef Runner $100
   - $75: Pirate Adventure, Island Combo with Pool, Cascade, Quest, Island Combo, Climber, Dino Combo, Ice Palace Combo, Dash, Inflatable Foam Pit
   - $35: Axe Challenge, Kick Darts, Hoops Challenge

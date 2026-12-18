@@ -7,7 +7,7 @@ const W3F_KEY = "909ed8f7-78ca-494f-b960-1713b60bc012";
 
 const ATTRACTIONS = [
   { key: "jump-and-slide",    name: "Jump & Slide",          img: "/images/attractions-2027/jump-and-slide.jpg",        reg: 749,  adv: 599, save: 150, dims: "26.2 ft L × 19.7 ft W × 16.4 ft H" },
-  { key: "meltdown-challenge",name: "Meltdown Challenge", video: "/videos/meltdown-challenge.mp4", poster: "/videos/meltdown-challenge-poster.jpg",    img: "/images/attractions-2027/meltdown-challenge.jpg?v=2", reg: 1399, adv: 1149, save: 250, dims: "19.7 × 19.7 ft footprint" },
+  { key: "meltdown-challenge",name: "Meltdown Challenge", video: "/videos/meltdown-challenge.mp4", poster: "/videos/meltdown-challenge-poster.jpg",    img: "/images/attractions-2027/meltdown-challenge.jpg?v=2", reg: 1249, adv: 1249, save: 0, dims: "19.7 × 19.7 ft footprint" },
   { key: "glow-mini-golf",    name: "Glow Mini Golf (9 Holes)", img: "/images/attractions-2027/glow-mini-golf.jpg", reg: 999, adv: 899, save: 100, dims: "9 holes · indoor & outdoor · 1-day rental" },
   { key: "mechanical-bull",   name: "Mechanical Bull",       img: "/images/attractions-2027/mechanical-bull.jpg", reg: 1249, adv: 999, save: 250, dims: "Kids, teens & adults · operator included · setup & takedown" },
   { key: "toddler-soft-play", name: "Toddler Soft Play",     img: "/images/attractions-2027/toddler-soft-play.jpg", reg: null, adv: null, save: null, dims: "Babies & toddlers (0–5) · indoor & outdoor" },
@@ -52,11 +52,11 @@ function cardHtml(a) {
         '<span class="nk27-card-dims">' + esc(a.dims) + '</span>' +
         (a.reg ? (
         '<span class="nk27-card-pricing">' +
-          '<span class="nk27-reg">' + money(a.reg) + '</span>' +
+          (a.save ? '<span class="nk27-reg">' + money(a.reg) + '</span>' : '') +
           '<span class="nk27-adv">' + money(a.adv) + '</span>' +
-          '<span class="nk27-adv-label">advance booking</span>' +
+          '<span class="nk27-adv-label">' + (a.save ? 'advance booking' : 'setup & takedown included') + '</span>' +
         '</span>' +
-        '<span class="nk27-save">Save ' + money(a.save) + '</span>') :
+        (a.save ? '<span class="nk27-save">Save ' + money(a.save) + '</span>' : '')) :
         '<span class="nk27-card-pricing"><span class="nk27-adv-label">Price coming soon</span></span>') +
         '<span class="nk27-pick"><span class="pick-off">Tap to select</span><span class="pick-on">Selected</span></span>' +
       '</span>' +
@@ -123,9 +123,9 @@ function refreshSelected(root) {
     display.classList.remove("has-selection");
     input.value = "";
   } else {
-    display.textContent = chosen.map((a) => a.reg ? a.name + " (advance " + money(a.adv) + ", reg " + money(a.reg) + ")" : a.name + " (price coming soon)").join("  •  ");
+    display.textContent = chosen.map((a) => a.reg ? a.name + (a.save ? " (advance " + money(a.adv) + ", reg " + money(a.reg) + ")" : " (" + money(a.adv) + ")") : a.name + " (price coming soon)").join("  •  ");
     display.classList.add("has-selection");
-    input.value = chosen.map((a) => a.reg ? a.name + " — advance " + money(a.adv) + " / regular " + money(a.reg) + " (save " + money(a.save) + ")" : a.name + " — price coming soon").join("; ");
+    input.value = chosen.map((a) => a.reg ? a.name + (a.save ? " — advance " + money(a.adv) + " / regular " + money(a.reg) + " (save " + money(a.save) + ")" : " — " + money(a.adv)) : a.name + " — price coming soon").join("; ");
   }
 }
 
@@ -210,7 +210,7 @@ function wire(root) {
       replyto: email,
       business: "Nova Kingdom Rentals",
       enquiryType: "Future Attraction Enquiry — potential future addition, not a confirmed booking",
-      selectedAttractions: chosen.map((a) => a.reg ? a.name + " (advance " + money(a.adv) + " / regular " + money(a.reg) + ", save " + money(a.save) + ")" : a.name + " (price coming soon)").join("; "),
+      selectedAttractions: chosen.map((a) => a.reg ? a.name + (a.save ? " (advance " + money(a.adv) + " / regular " + money(a.reg) + ", save " + money(a.save) + ")" : " (" + money(a.adv) + ")") : a.name + " (price coming soon)").join("; "),
       name: name,
       email: email,
       phone: form.phone.value.trim() || "Not provided",

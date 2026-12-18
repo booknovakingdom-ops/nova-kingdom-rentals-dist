@@ -79,14 +79,14 @@
     "name": "Meltdown Challenge",
     "tagline": "Jump, Duck, Survive",
     "category": "Large Inflatable",
-    "price": "$1,149",
+    "price": "$1,249",
     "status": "Coming Soon",
     "comingSoon": true,
     "image": "/images/attractions-2027/meltdown-challenge.jpg",
     "metaTitle": "Meltdown Challenge Rental | Spinning Arm Inflatable Game | Nova Kingdom Rentals",
-    "metaDescription": "Meltdown Challenge spinning-arm inflatable game for up to 6 players. Coming Soon — pre-book for $1,149 (regular $1,399). Nova Scotia and Atlantic Canada.",
-    "shortDescription": "Spinning-arm elimination game for all ages, up to 6 players. Coming Soon — pre-book $1,149 (regular $1,399).",
-    "fullDescription": "Meltdown Challenge is an interactive inflatable game. Players stand around the arena while two padded sweeper arms spin from the centre, and they have to jump or duck to stay in. Miss and you're out — the last player standing wins. The arms are controlled from an operator console. Great for birthdays, school carnivals, corporate events, festivals and youth groups.\n\nComing Soon — pre-book your date now at the advance price of $1,149 (regular $1,399).",
+    "metaDescription": "Meltdown Challenge spinning-arm inflatable game for up to 6 players. Coming Soon — pre-book now for $1,249, setup & takedown included. Nova Scotia and Atlantic Canada.",
+    "shortDescription": "Spinning-arm elimination game for all ages, up to 6 players. Coming Soon — pre-book now for $1,249, setup & takedown included.",
+    "fullDescription": "Meltdown Challenge is an interactive inflatable game. Players stand around the arena while two padded sweeper arms spin from the centre, and they have to jump or duck to stay in. Miss and you're out — the last player standing wins. The arms are controlled from an operator console. Great for birthdays, school carnivals, corporate events, festivals and youth groups.\n\nComing Soon — pre-book your date now for $1,249, including $149 setup & takedown.",
     "bestFor": [
       "Birthdays",
       "School carnivals",
@@ -111,8 +111,8 @@
     "specs": [
       "Footprint: 19.7 ft × 19.7 ft",
       "Up to 6 players",
-      "Pre-book price $1,149 · regular $1,399",
-      "Includes $150 setup & takedown",
+      "Price $1,249",
+      "Includes $149 setup & takedown",
       "Delivery extra",
       "HST extra"
     ],
@@ -122,7 +122,7 @@
       "itemSize": "19.7 ft × 19.7 ft footprint",
       "spaceNeeded": "About 28 ft × 28 ft",
       "wetDry": "Dry",
-      "priceNote": "pre-book price · regular $1,399 · HST extra",
+      "priceNote": "Includes $149 setup & takedown · HST extra",
       "included": [
         "Meltdown Challenge arena",
         "Blowers",
@@ -139,7 +139,7 @@
       "video": "/videos/meltdown-challenge.mp4",
       "poster": "/videos/meltdown-challenge-poster.jpg"
     },
-    "setupFee": 150,
+    "setupFee": 149,
     "setupIncluded": true
   },
   {
