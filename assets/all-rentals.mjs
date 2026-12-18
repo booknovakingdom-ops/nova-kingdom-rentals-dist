@@ -61,7 +61,7 @@ const CAT_PAGES = {
   "tent-rentals": "tents", "table-and-chair-rentals": "tables", "lawn-game-rentals": "lawn", "party-packages": "packages",
 };
 // where each category's "Filter By" option goes
-const CAT_URL = {
+const CAT_URL = { future: "/future-add-ons",
   inflatables: "/bouncy-castle-rentals", obstacle: "/obstacle-course-rentals", water: "/water-slide-rentals",
   games: "/interactive-game-rentals", foam: "/foam-party-rentals", booths: "/photo-booth-rentals",
   dance: "/rentals/led-dance-floor", tents: "/tent-rentals", tables: "/table-and-chair-rentals",
@@ -161,10 +161,28 @@ const HOME_ROWS = [
   { g: "lawn", title: "Lawn Games", lawn: true },
   { g: "power", title: "Generator", slugs: ["generator"] },
   { g: "packages", title: "Party Packages", packages: true },
+  { g: "future", title: "Future Lineup — Coming Soon", future: true },
+];
+// Potential future attractions (same list as /future-add-ons). Advance price where set.
+const FUTURE = [
+  ["Jump & Slide", "/images/attractions-2027/jump-and-slide.jpg", 599],
+  ["Meltdown Challenge", "/images/attractions-2027/meltdown-challenge.jpg?v=2", 1149],
+  ["Glow Mini Golf (9 Holes)", "/images/attractions-2027/glow-mini-golf.jpg", 899],
+  ["Mechanical Bull", "/images/attractions-2027/mechanical-bull.jpg", 999],
+  ["Toddler Soft Play", "/images/attractions-2027/toddler-soft-play.jpg", null],
+  ["Inflatable Tennis Game", "/images/attractions-2027/inflatable-tennis-game.jpg", null],
+  ["Nova Beach Volleyball", "/images/attractions-2027/nova-beach-volleyball.jpg", null],
+  ["Nova Speedway", "/images/attractions-2027/nova-speedway.jpg", null],
+  ["Nova Gladiator Arena", "/images/attractions-2027/nova-gladiator-arena.jpg", null],
+  ["Party Mascots", "/images/attractions-2027/party-mascots.svg", null],
+  ["Large Event Tents", "/images/attractions-2027/large-event-tents.svg", null],
+  ["Padded Banquet Chairs", "/images/attractions-2027/padded-banquet-chairs.svg", null],
+  ["LED Glow Furniture", "/images/attractions-2027/led-glow-furniture.svg", null],
+  ["Tablecloths, Linens & Chair Covers", "/images/attractions-2027/tablecloths-linens.svg", null],
 ];
 const EXTRA_LINKS = [
   ["All Rentals & Prices", "/all-rentals"],
-  ["Concession Rentals (ask us)", "/contact"], ["Future Add-Ons", "/future-add-ons"], ["Service Areas", "/service-areas"],
+  ["Concession Rentals (ask us)", "/contact"], ["Service Areas", "/service-areas"],
 ];
 const HOME_CSS = `
 #nk-topquote{display:flex;gap:10px;justify-content:center;align-items:center;padding:12px 12px;background:#fff;border-bottom:1px solid #eee3c4}
@@ -226,6 +244,7 @@ function simpleCard(name, price, img, href, sub) {
 
 function rowCards(r, bySlug) {
   if (r.packages) return data.packages.map((p) => simpleCard(p.name, p.price, p.image, "/packages"));
+  if (r.future) return FUTURE.map((f) => simpleCard(f[0], f[2] ? "$" + f[2].toLocaleString("en-CA") : "Price coming soon", f[1], "/future-add-ons", f[2] ? "Advance booking price" : "Coming soon"));
   if (r.lawn) return data.lawn.map((g) => simpleCard(g.name, /cornhole|connect/i.test(g.name) ? "$45" : "$30", g.image, "/lawn-game-rentals"));
   let out = (r.slugs || []).map((x) => bySlug[x]).filter(Boolean).map((p) => simpleCard(p.name, p.price.split(" (")[0], p.image, "/rentals/" + p.slug, /coming soon/i.test(p.status || "") ? "Coming soon" : ""));
   if (r.tc) out = out.concat(data.tc.filter((i) => !/tent|dance floor/i.test(i.name)).map((i) => simpleCard(i.name, i.price.split(" ·")[0], i.image, "/table-and-chair-rentals")));
