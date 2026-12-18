@@ -1,9 +1,12 @@
 {
- "deployed": null,
+ "deployed": true,
  "failed": [],
- "pending": 0,
- "status": "nothing-to-submit",
- "submitted": [],
- "time": "2026-12-18T16:22:33Z",
+ "pending": 2,
+ "status": "ok",
+ "submitted": [
+  "https://novakingdomrentals.com/",
+  "https://novakingdomrentals.com/faq"
+ ],
+ "time": "2026-12-18T23:09:00Z",
  "unverified": []
 }

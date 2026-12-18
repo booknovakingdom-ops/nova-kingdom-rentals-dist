@@ -363,3 +363,4 @@
 {"date": "2026-12-18", "event": "new", "id": "gsc-not-indexed|/photo-booth-rental-windsor-ns", "status": "needs-approval"}
 {"date": "2026-12-18", "event": "new", "id": "gsc-noindex|/rentals/72-ft-obstacle-course", "status": "open"}
 {"date": "2026-12-18", "event": "status", "id": "declining-page|/party-rentals-glace-bay-ns", "new": "technically-resolved", "old": "needs-approval"}
+{"date": "2026-12-18", "event": "deployed", "id": "declining-page|/party-rentals-glace-bay-ns"}
