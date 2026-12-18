@@ -190,17 +190,17 @@ Tertiary coverage: New Brunswick, Prince Edward Island, and the Maritimes (selec
 
 Prices are in CAD. Delivery is quoted by address. Setup and takedown fees are listed on each item page.
 
-- 72 ft Obstacle Course — $849; setup & takedown $150 — Available to Pre-Book — https://novakingdomrentals.com/rentals/72-ft-obstacle-course
+- 72 ft Obstacle Course — $848; setup & takedown $149 — Available to Pre-Book — https://novakingdomrentals.com/rentals/72-ft-obstacle-course
 - Meltdown Challenge — $1,249; setup & takedown $149 — Coming Soon — https://novakingdomrentals.com/rentals/meltdown-challenge
-- Crown Play Palace — $824; setup & takedown $125 — Available Now — https://novakingdomrentals.com/rentals/crown-play-palace
-- Crown Rush 42 — $674; setup & takedown $125 — Available Now — https://novakingdomrentals.com/rentals/crown-rush-42
-- Crown Pirate Adventure — $574; setup & takedown $75 — Available Now — https://novakingdomrentals.com/rentals/crown-pirate-adventure
+- Crown Play Palace — $774; setup & takedown $125 — Available Now — https://novakingdomrentals.com/rentals/crown-play-palace
+- Crown Rush 42 — $624; setup & takedown $125 — Available Now — https://novakingdomrentals.com/rentals/crown-rush-42
+- Crown Pirate Adventure — $598; setup & takedown $99 — Available Now — https://novakingdomrentals.com/rentals/crown-pirate-adventure
 - Crown Safari — $549; setup & takedown $100 — Available Now — https://novakingdomrentals.com/rentals/crown-safari
 - Nova Surf Slide — From $549; setup & takedown $100 — Coming Soon — https://novakingdomrentals.com/rentals/nova-surf-slide
 - Nova Reef Runner — $549; setup & takedown $100 — Coming Soon — https://novakingdomrentals.com/rentals/nova-reef-runner
-- Crown Island Combo with Pool — $474; setup & takedown $75 — Available Now — https://novakingdomrentals.com/rentals/crown-island-combo-with-pool
+- Crown Island Combo with Pool — $474; setup & takedown $99 — Available Now — https://novakingdomrentals.com/rentals/crown-island-combo-with-pool
 - Crown Cascade — $454; setup & takedown $75 — Available Now — https://novakingdomrentals.com/rentals/crown-cascade
-- Crown Quest — $444; setup & takedown $75 — Available Now — https://novakingdomrentals.com/rentals/crown-quest
+- Crown Quest — $424; setup & takedown $75 — Available Now — https://novakingdomrentals.com/rentals/crown-quest
 - Crown Island Combo — $424; setup & takedown $75 — Available Now — https://novakingdomrentals.com/rentals/crown-island-combo
 - Crown Climber — $424; setup & takedown $75 — Available Now — https://novakingdomrentals.com/rentals/crown-climber
 - Crown Dino Combo — $424; setup & takedown $75 — Available Now — https://novakingdomrentals.com/rentals/crown-dino-combo
@@ -209,9 +209,9 @@ Prices are in CAD. Delivery is quoted by address. Setup and takedown fees are li
 - 360 Video Booth — From $450 — Available Now — https://novakingdomrentals.com/rentals/360-video-booth
 - Mirror Photo Booth — From $500 — Available Now — https://novakingdomrentals.com/rentals/mirror-photo-booth
 - Gold Camera Photo Booth Enclosure — From $300 — Available to Pre-Book — https://novakingdomrentals.com/rentals/gold-camera-photo-booth-enclosure
-- Crown Axe Challenge — $234; setup & takedown $35 — Available Now — https://novakingdomrentals.com/rentals/crown-axe-challenge
-- Crown Kick Darts — $234; setup & takedown $35 — Available Now — https://novakingdomrentals.com/rentals/crown-kick-darts
-- Nova Hoops Challenge — $234; setup & takedown $35 — Coming Soon — https://novakingdomrentals.com/rentals/nova-hoops-challenge
+- Crown Axe Challenge — $248; setup & takedown $49 — Available Now — https://novakingdomrentals.com/rentals/crown-axe-challenge
+- Crown Kick Darts — $248; setup & takedown $49 — Available Now — https://novakingdomrentals.com/rentals/crown-kick-darts
+- Nova Hoops Challenge — $248; setup & takedown $49 — Coming Soon — https://novakingdomrentals.com/rentals/nova-hoops-challenge
 - Kids Foam Party — From $299 — Available Now — https://novakingdomrentals.com/rentals/kids-foam-party
 - 10x10 Pop-Up Tent — $175 rental (+$50 setup) — Available Now — https://novakingdomrentals.com/rentals/10x10-pop-up-tent
 - 10x20 Pole Tent — $275 rental (+$75 setup) — Available Now — https://novakingdomrentals.com/rentals/10x20-pole-tent
@@ -219,12 +219,12 @@ Prices are in CAD. Delivery is quoted by address. Setup and takedown fees are li
 - Generator Rental — $150 — Available Now — https://novakingdomrentals.com/rentals/generator
 - LED Dance Floor — From $1,099 — Available for Booking — https://novakingdomrentals.com/rentals/led-dance-floor
 
-- Package: Family Kingdom — $959; setup & takedown $135 — https://novakingdomrentals.com/packages
-- Package: Adventure Kingdom — $1,110; setup & takedown $160 — https://novakingdomrentals.com/packages
-- Package: Rush Party — $1,209; setup & takedown $185 — https://novakingdomrentals.com/packages
-- Package: Royal Fun — $1,974; setup & takedown $220 — https://novakingdomrentals.com/packages
-- Package: Royal Kingdom — $2,714; setup & takedown $345 — https://novakingdomrentals.com/packages
-- Package: Full Kingdom Takeover — $4,964; setup & takedown $620 — https://novakingdomrentals.com/packages
+- Package: Family Kingdom — $973; setup & takedown $149 — https://novakingdomrentals.com/packages
+- Package: Adventure Kingdom — $1,124; setup & takedown $174 — https://novakingdomrentals.com/packages
+- Package: Rush Party — $1,173; setup & takedown $199 — https://novakingdomrentals.com/packages
+- Package: Royal Fun — $2,026; setup & takedown $272 — https://novakingdomrentals.com/packages
+- Package: Royal Kingdom — $2,666; setup & takedown $397 — https://novakingdomrentals.com/packages
+- Package: Full Kingdom Takeover — $4,916; setup & takedown $672 — https://novakingdomrentals.com/packages
 
 Category pages:
 - All rentals & prices: https://novakingdomrentals.com/all-rentals

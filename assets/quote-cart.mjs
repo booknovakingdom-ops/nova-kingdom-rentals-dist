@@ -357,12 +357,12 @@ const SWAP_OPTIONS = [
   { key: "crown-dino-combo",       label: "Crown Dino Combo",       price: 349 },
   { key: "crown-climber",          label: "Crown Climber",          price: 349 },
   { key: "crown-dash",             label: "Crown Dash",             price: 349 },
-  { key: "crown-island-combo",     label: "Crown Island Combo",     price: 349, wetUpgrade: 50 },
+  { key: "crown-island-combo",     label: "Crown Island Combo",     price: 349, wetUpgrade: 26 },
   { key: "crown-ice-palace-combo", label: "Crown Ice Palace Combo", price: 349 },
   { key: "crown-safari",           label: "Crown Safari",           price: 449 },
   { key: "crown-pirate-adventure", label: "Crown Pirate Adventure", price: 499 },
-  { key: "crown-rush-42",          label: "Crown Rush 42",          price: 549 },
-  { key: "crown-play-palace",      label: "Crown Play Palace",      price: 699 },
+  { key: "crown-rush-42",          label: "Crown Rush 42",          price: 499 },
+  { key: "crown-play-palace",      label: "Crown Play Palace",      price: 649 },
   { key: "crown-axe-challenge",    label: "Crown Axe Challenge",    price: 199 },
   { key: "football-darts",         label: "Football Darts",         price: 199, productId: "product-crown-kick-darts" },
 ];
@@ -374,11 +374,11 @@ const swapProductId = (key) => SWAP_BY_KEY[key]?.productId || ("product-" + key)
 // non-swappable extras kept as-is (e.g. lawn games). Full Kingdom Takeover is
 // intentionally absent — it has no swap feature.
 const PKG_SWAP_CONFIG = {
-  "pkg-family-kingdom":    { base: 959,  slots: ["crown-dino-combo", "crown-island-combo", "football-darts"], fixedItems: [] },
-  "pkg-adventure-kingdom": { base: 1110, slots: ["crown-dash", "crown-safari", "crown-axe-challenge"], fixedItems: [] },
-  "pkg-rush-party":        { base: 1209, slots: ["crown-rush-42", "crown-island-combo", "football-darts"], fixedItems: [] },
-  "pkg-royal-fun":         { base: 1974, slots: ["crown-pirate-adventure", "crown-safari", "crown-ice-palace-combo", "crown-axe-challenge", "football-darts"], fixedItems: ["5 Lawn Games"] },
-  "pkg-royal-kingdom":     { base: 2714, slots: ["crown-rush-42", "crown-play-palace", "crown-pirate-adventure", "crown-dino-combo", "football-darts", "crown-axe-challenge"], fixedItems: [] },
+  "pkg-family-kingdom":    { base: 973,  slots: ["crown-dino-combo", "crown-island-combo", "football-darts"], fixedItems: [] },
+  "pkg-adventure-kingdom": { base: 1124, slots: ["crown-dash", "crown-safari", "crown-axe-challenge"], fixedItems: [] },
+  "pkg-rush-party":        { base: 1173, slots: ["crown-rush-42", "crown-island-combo", "football-darts"], fixedItems: [] },
+  "pkg-royal-fun":         { base: 2026, slots: ["crown-pirate-adventure", "crown-safari", "crown-ice-palace-combo", "crown-axe-challenge", "football-darts"], fixedItems: ["5 Lawn Games"] },
+  "pkg-royal-kingdom":     { base: 2666, slots: ["crown-rush-42", "crown-play-palace", "crown-pirate-adventure", "crown-dino-combo", "football-darts", "crown-axe-challenge"], fixedItems: [] },
 };
 
 // Crown Rush 42 is a combined unit — functionally covers Cascade and Quest.
@@ -560,7 +560,7 @@ function clearFormState() {
 }
 
 // ── Cart state (sessionStorage) ──────────────────────────────────
-const PRICE_MODEL = "setup-included-2026-12";
+const PRICE_MODEL = "setup-included-2026-12-18";
 function loadCart() {
   try {
     if (sessionStorage.getItem("nk_price_model") !== PRICE_MODEL) {
@@ -608,28 +608,30 @@ function promoFor(dateStr, amount) {
 // Highest fee in the order is charged in full; every additional unit is $25 less (never below $0).
 // Packages count each attraction inside them. Rush 42 covers Cascade + Quest (one fee).
 const SETUP_FEES = {
-  "product-72-ft-obstacle-course": 150, "product-meltdown-challenge": 149,
+  "product-72-ft-obstacle-course": 149, "product-meltdown-challenge": 149,
   "product-crown-play-palace": 125, "product-crown-rush-42": 125,
   "product-crown-safari": 100, "product-nova-surf-slide": 100, "product-nova-reef-runner": 100,
-  "product-crown-pirate-adventure": 75, "product-crown-island-combo-with-pool": 75,
+  "product-crown-pirate-adventure": 99, "product-crown-island-combo-with-pool": 99,
   "product-crown-cascade": 75, "product-crown-quest": 75, "product-crown-island-combo": 75,
   "product-crown-climber": 75, "product-crown-dino-combo": 75, "product-crown-ice-palace-combo": 75,
   "product-crown-dash": 75, "product-inflatable-foam-pit": 75,
-  "product-crown-axe-challenge": 35, "product-crown-kick-darts": 35, "product-nova-hoops-challenge": 35,
+  "product-crown-axe-challenge": 49, "product-crown-kick-darts": 49, "product-nova-hoops-challenge": 49,
 };
 const SETUP_EXTRA_OFF = 25;
-SETUP_FEES[ISLAND_ID] = 75; // Island Combo (pool / no pool picker) — same $75 as the product
+SETUP_FEES[ISLAND_ID] = 75;            // Island Combo picker, without pool ($75)
+SETUP_FEES[ISLAND_ID + ":pool"] = 99;  // Island Combo picker, with pool ($99)
+const unitId = (item) => item.id === ISLAND_ID && /with pool/i.test(item.name || "") ? ISLAND_ID + ":pool" : item.id;
 // Prices shown on the site now INCLUDE setup & takedown (Dec 2026). Each cart item therefore
 // already carries its own full setup fee; packages carry their published package fee.
 const PKG_SETUP_INCLUDED = {
-  "pkg-family-kingdom": 135, "pkg-adventure-kingdom": 160, "pkg-rush-party": 185,
-  "pkg-royal-fun": 220, "pkg-royal-kingdom": 345, "pkg-full-kingdom-takeover": 620,
+  "pkg-family-kingdom": 149, "pkg-adventure-kingdom": 174, "pkg-rush-party": 199,
+  "pkg-royal-fun": 272, "pkg-royal-kingdom": 397, "pkg-full-kingdom-takeover": 672,
 };
 function includedSetupFor(items) {
   return items.reduce((s, it) => {
     if (PKG_SETUP_INCLUDED[it.id] != null) return s + PKG_SETUP_INCLUDED[it.id];
     if (it.includedProducts) return s + setupFeeFor([it]).total;
-    return s + (SETUP_FEES[it.id] || 0);
+    return s + (SETUP_FEES[unitId(it)] || 0);
   }, 0);
 }
 // What the order really costs for setup (multi-item rule) minus what the item prices already
@@ -642,7 +644,7 @@ function setupFeeFor(items) {
   for (const item of items) {
     const pkg = item.includedProducts ? new Set(item.includedProducts) : PKG_INCLUDED_PRODUCTS[item.id];
     if (pkg) pkg.forEach((pid) => { if (SETUP_FEES[pid]) ids.add(pid); });
-    else if (SETUP_FEES[item.id]) ids.add(item.id);
+    else if (SETUP_FEES[unitId(item)]) ids.add(unitId(item));
   }
   // A unit covered by Rush 42 has no separate fee
   ids.forEach((pid) => { const c = PRODUCT_COVERS[pid]; if (c) c.forEach((x) => ids.delete(x)); });
@@ -1661,7 +1663,7 @@ function buildPackageCustomizer(card, pkgId, pkgName, cfg, priceEl, insertPoint)
       total += (opt.price - origOpt.price);
       const isIslandWet = slot.wet && opt.key === "crown-island-combo";
       if (isIslandWet) total += (opt.wetUpgrade || 50);
-      includedProducts.push(swapProductId(slot.key));
+      includedProducts.push(isIslandWet ? "product-crown-island-combo-with-pool" : swapProductId(slot.key));
       labels.push(opt.label + (isIslandWet ? " (wet / pool)" : ""));
       if (slot.key !== origKey) changes.push(origOpt.label + " → " + opt.label);
       else if (isIslandWet)     changes.push(opt.label + " upgraded to wet / pool");

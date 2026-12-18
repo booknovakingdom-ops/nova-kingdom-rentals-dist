@@ -2,7 +2,7 @@
   {
     "id": "family-kingdom",
     "name": "Family Kingdom",
-    "price": "$959",
+    "price": "$973",
     "badge": "Family Favourite",
     "image": "/images/packages/dino-dash-package.jpg",
     "included": [
@@ -25,13 +25,14 @@
       "Customize This Package — swap an included attraction for another eligible attraction.",
       "Final availability and setup suitability are confirmed manually before booking is finalized."
     ],
-    "setupFee": "$135",
-    "setupIncluded": true
+    "setupFee": "$149",
+    "setupIncluded": true,
+    "priceReview": "2026-12-18"
   },
   {
     "id": "adventure-kingdom",
     "name": "Adventure Kingdom",
-    "price": "$1,110",
+    "price": "$1,124",
     "badge": "Adventure Pick",
     "image": "/images/packages/quest-games-package.jpg",
     "included": [
@@ -54,13 +55,14 @@
       "Customize This Package — swap an included attraction for another eligible attraction.",
       "Final availability and setup suitability are confirmed manually before booking is finalized."
     ],
-    "setupFee": "$160",
-    "setupIncluded": true
+    "setupFee": "$174",
+    "setupIncluded": true,
+    "priceReview": "2026-12-18"
   },
   {
     "id": "rush-party",
     "name": "Rush Party",
-    "price": "$1,209",
+    "price": "$1,173",
     "badge": "Obstacle Course",
     "image": "/images/packages/royal-all-star-package.jpg",
     "included": [
@@ -83,13 +85,14 @@
       "Customize This Package — swap an included attraction for another eligible attraction.",
       "Final availability and setup suitability are confirmed manually before booking is finalized."
     ],
-    "setupFee": "$185",
-    "setupIncluded": true
+    "setupFee": "$199",
+    "setupIncluded": true,
+    "priceReview": "2026-12-18"
   },
   {
     "id": "royal-fun",
     "name": "Royal Fun",
-    "price": "$1,974",
+    "price": "$2,026",
     "badge": "Crowd Pleaser",
     "image": "/images/packages/island-royale-package.jpg",
     "included": [
@@ -118,13 +121,14 @@
       "Customize This Package — swap an included inflatable for another eligible inflatable (same number of attractions).",
       "Final availability and setup suitability are confirmed manually before booking is finalized."
     ],
-    "setupFee": "$220",
-    "setupIncluded": true
+    "setupFee": "$272",
+    "setupIncluded": true,
+    "priceReview": "2026-12-18"
   },
   {
     "id": "royal-kingdom",
     "name": "Royal Kingdom",
-    "price": "$2,714",
+    "price": "$2,666",
     "badge": "Premium",
     "image": "/images/packages/kingdom-deluxe-package.jpg",
     "included": [
@@ -153,13 +157,14 @@
       "Customize This Package — swap an included attraction for another eligible attraction.",
       "Final availability and setup suitability are confirmed manually before booking is finalized."
     ],
-    "setupFee": "$345",
-    "setupIncluded": true
+    "setupFee": "$397",
+    "setupIncluded": true,
+    "priceReview": "2026-12-18"
   },
   {
     "id": "full-kingdom-takeover",
     "name": "Full Kingdom Takeover",
-    "price": "$4,964",
+    "price": "$4,916",
     "badge": "Everything Included",
     "image": "/images/packages/ultimate-kingdom-package.jpg",
     "included": [
@@ -200,7 +205,8 @@
       "Includes the full available inflatable lineup — no substitutions needed.",
       "Final availability and setup suitability are confirmed manually before booking is finalized."
     ],
-    "setupFee": "$620",
-    "setupIncluded": true
+    "setupFee": "$672",
+    "setupIncluded": true,
+    "priceReview": "2026-12-18"
   }
 ]

@@ -25,22 +25,23 @@ E-transfer: No fee (booknovakingdom@gmail.com)
 Cheque: Schools/orgs only
 HST: REGISTERED (confirmed by Harkirat, Dec 9, 2026) — HST added on top of prices
 Setup & takedown: INCLUDED in all website prices below (owner decision Dec 15, 2026). Quote the all-in price and say "includes $X setup & takedown".
-  WEBSITE PRICES — setup & takedown included (these supersede the older "Unit Pricing" and "Event Packages" lists further down):
-  - 72 ft Obstacle Course $849 pre-book (regular $999) · Meltdown Challenge $1,249 (includes $149 setup & takedown) · Crown Play Palace $824 · Crown Rush 42 $674
-  - Crown Pirate Adventure $574 · Crown Safari $549 · Nova Reef Runner $549 · Nova Surf Slide dry $549 / wet $599
-  - Crown Island Combo with Pool $474 · Crown Cascade $454 · Crown Quest $444
-  - Crown Island Combo / Climber / Dino Combo / Ice Palace Combo / Dash $424 each
-  - Crown Axe Challenge / Kick Darts / Nova Hoops Challenge $234 each
+  WEBSITE PRICES — setup & takedown included (owner price review Dec 18, 2026; supersedes the older "Unit Pricing" and "Event Packages" lists further down):
+  - 72 ft Obstacle Course $848 (699 + 149) · Meltdown Challenge $1,249 (1,100 + 149) · Crown Play Palace $774 (649 + 125) · Crown Rush 42 $624 (499 + 125)
+  - Crown Pirate Adventure $598 (499 + 99) · Crown Safari $549 (449 + 100) · Nova Reef Runner $549 · Nova Surf Slide dry $549 / wet $599
+  - Crown Island Combo with Pool $474 (375 + 99) · Crown Cascade $454 (379 + 75) · Crown Quest $424 (349 + 75)
+  - Crown Island Combo / Climber / Dino Combo / Ice Palace Combo / Dash $424 each (349 + 75)
+  - Crown Axe Challenge / Kick Darts / Nova Hoops Challenge $248 each (199 + 49)
   - Inflatable Foam Pit: $424 first hour (up to 30 kids), then $349/hr · 31–80 kids $674 first hour, then $599/hr · 80+ kids from $875 first hour, then $800/hr
-  - Packages: Family Kingdom $959 · Adventure Kingdom $1,110 · Rush Party $1,209 · Royal Fun $1,974 · Royal Kingdom $2,714 · Full Kingdom Takeover $4,964
+  - Packages: Family Kingdom $973 · Adventure Kingdom $1,124 · Rush Party $1,173 · Royal Fun $2,026 · Royal Kingdom $2,666 · Full Kingdom Takeover $4,916
   - Multi-item: customer saves $25 on setup for each extra unit (highest fee counted in full) — the quote cart shows this as "Multi-item setup discount"
   Setup & takedown amounts included in those prices (per unit):
-  - 72 ft Obstacle Course $150 · Meltdown Challenge $149 · Crown Play Palace $125 · Crown Rush 42 $125
+  - 72 ft Obstacle Course $149 · Meltdown Challenge $149 · Crown Play Palace $125 · Crown Rush 42 $125
   - Crown Safari $100 · Nova Surf Slide $100 · Nova Reef Runner $100
-  - $75: Pirate Adventure, Island Combo with Pool, Cascade, Quest, Island Combo, Climber, Dino Combo, Ice Palace Combo, Dash, Inflatable Foam Pit
-  - $35: Axe Challenge, Kick Darts, Hoops Challenge
+  - $99: Pirate Adventure, Island Combo with Pool
+  - $75: Cascade, Quest, Island Combo, Climber, Dino Combo, Ice Palace Combo, Dash, Inflatable Foam Pit
+  - $49: Axe Challenge, Kick Darts, Hoops Challenge
   - Multi-unit: highest fee charged in full; each additional unit $25 less (never below $0)
-  - Packages: Family Kingdom $135 · Adventure Kingdom $160 · Rush Party $185 · Royal Fun $220 · Royal Kingdom $345 · Full Kingdom Takeover $620
+  - Packages (setup included in package price): Family Kingdom $149 · Adventure Kingdom $174 · Rush Party $199 · Royal Fun $272 · Royal Kingdom $397 · Full Kingdom Takeover $672
   - Tents: optional +$50 (10x10) / +$75 (10x20). Photo/360 booths & hosted foam parties: still included
 NSF fee: $35
 Overstay: $50 per 30 minutes
