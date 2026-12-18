@@ -291,9 +291,12 @@ function prefillAsk(box) {
     const chip = box.querySelector('[data-group="interestedIn"] .cf-chip[data-val="' + interest.replace(/"/g, "") + '"]');
     if (chip) chip.setAttribute("aria-pressed", "true");
   }
-  if (!ask) return;
+  const want = (q.get("want") || "").replace(/[<>]/g, "").slice(0, 120).trim();
+  if (!ask && !want) return;
   const notes = box.querySelector("#cf-notes");
-  if (notes && !notes.value) notes.value = "I'd like to ask about the " + ask + " add-on.";
+  if (notes && !notes.value) notes.value = want
+    ? "I'm looking for: " + want + ". Could you add it to your lineup before my event? (My event date is above.)"
+    : "I'd like to ask about the " + ask + " add-on.";
   const opt = box.querySelector("#cf-opt");
   if (opt && opt.hidden && notes && opt.contains(notes)) { const b = box.querySelector("#cf-more"); if (b) b.click(); }
 }
