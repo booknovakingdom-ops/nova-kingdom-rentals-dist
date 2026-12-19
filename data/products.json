@@ -1678,6 +1678,98 @@
     ]
   },
   {
+    "id": "party-speaker",
+    "slug": "party-speaker",
+    "name": "Party Speaker",
+    "tagline": "Music for Your Event — Mic Included",
+    "category": "Party Speaker",
+    "price": "$49",
+    "status": "Available Now",
+    "image": "/images/party-speaker.jpg",
+    "metaTitle": "Party Speaker Rental Nova Scotia | $49/day, Mic Included | Nova Kingdom Rentals",
+    "metaDescription": "Bluetooth party speaker rental in Nova Scotia — $49 per day with microphone included. 120 W, LED lights that sync with the music, up to 24-hour battery. Stereo pair of 2 for $98. Bridgewater and across Atlantic Canada.",
+    "shortDescription": "Party Speaker — $49 per day, microphone included. 120 W Bluetooth speaker with music-synced LED lights and up to 24 hours of battery. Rent two for $98 and pair them for stereo sound.",
+    "fullDescription": "Party Speaker — $49 per day, microphone included. A 120 W (270 W peak) Bluetooth party speaker with multicolour LED lights that sync with the music. Play from your phone over Bluetooth, a 3.5 mm AUX cable, a USB drive or a microSD card. The battery lasts up to 24 hours depending on volume and lighting, so it works at parks and backyards without an outlet.\n\nRent two for $98 per day and pair them wirelessly for left and right stereo sound. Microphone and guitar inputs (1/4-inch) are built in for speeches, announcements and karaoke. IPX5 splash-resistant.\n\nDelivery extra, or add it to any inflatable, package or event booking.",
+    "bestFor": [
+      "Birthday parties and backyard events",
+      "Speeches and announcements with the mic",
+      "School, community and corporate events",
+      "Music for inflatables, lawn games and foam parties"
+    ],
+    "features": [
+      "Microphone included",
+      "120 W continuous, 270 W peak",
+      "Music-synced multicolour LED lights",
+      "Up to 24-hour battery — no outlet needed",
+      "Stereo pair of 2 available ($98 per day)"
+    ],
+    "setupNotes": [
+      "Microphone included",
+      "Delivery extra, or add it to another booking",
+      "Final availability confirmed manually"
+    ],
+    "duration": "Per day",
+    "wetUse": false,
+    "specs": [
+      "Party Speaker: $49 per day (stereo pair of 2: $98 per day)",
+      "Microphone included",
+      "120 W continuous, 270 W peak",
+      "Bluetooth, 3.5 mm AUX, USB drive or microSD card",
+      "Stereo pairing: two speakers wirelessly linked for left and right sound",
+      "Microphone and guitar inputs: 1/4-inch (6.35 mm)",
+      "Multicolour LED lights that sync with the music",
+      "Battery: up to 24 hours, depending on volume and lighting",
+      "IPX5 splash-resistant",
+      "Delivery extra"
+    ]
+  },
+  {
+    "id": "large-party-speaker",
+    "slug": "large-party-speaker",
+    "name": "Large Party Speaker",
+    "tagline": "Big Sound on Wheels — Mic Included",
+    "category": "Party Speaker",
+    "price": "$79",
+    "status": "Available Now",
+    "image": "/images/large-party-speaker.jpg",
+    "metaTitle": "Large Party Speaker Rental Nova Scotia | $79/day, Mic Included | Nova Kingdom Rentals",
+    "metaDescription": "Large Bluetooth party speaker rental in Nova Scotia — $79 per day with microphone included. 240 W RMS, music-synced lights, up to 18-hour battery, wheels and telescopic handle. Bridgewater and across Atlantic Canada.",
+    "shortDescription": "Large Party Speaker — $79 per day, microphone included. 240 W RMS Bluetooth speaker on wheels with music-synced lights and up to 18 hours of battery.",
+    "fullDescription": "Large Party Speaker — $79 per day, microphone included. A 240 W RMS Bluetooth party speaker with multicolour lights that sync to the music. Play from your phone over Bluetooth 5.4, a USB flash drive or a 3.5 mm AUX cable. The battery lasts up to 18 hours per charge depending on volume and audio content, and the telescopic handle and wide wheels make it easy to move around a yard, park or hall.\n\nConnect two microphones, or one microphone and one guitar, for speeches, announcements and karaoke. IPX4 splash-resistant.\n\nDelivery extra, or add it to any inflatable, package or event booking.",
+    "bestFor": [
+      "Bigger backyard parties and community events",
+      "Speeches, announcements and karaoke",
+      "School, corporate and festival setups",
+      "Events that need more volume than our $49 Party Speaker"
+    ],
+    "features": [
+      "Microphone included",
+      "240 W RMS",
+      "Music-synced multicolour lights",
+      "Up to 18-hour battery — no outlet needed",
+      "Telescopic handle and wide wheels"
+    ],
+    "setupNotes": [
+      "Microphone included",
+      "Delivery extra, or add it to another booking",
+      "Final availability confirmed manually"
+    ],
+    "duration": "Per day",
+    "wetUse": false,
+    "specs": [
+      "Large Party Speaker: $79 per day",
+      "Microphone included",
+      "240 W RMS",
+      "Bluetooth 5.4, USB flash drive or 3.5 mm AUX cable",
+      "Inputs for two microphones, or one microphone and one guitar",
+      "Multicolour lights that sync to the music",
+      "Battery: up to 18 hours per charge, depending on volume and audio content",
+      "Telescopic handle and wide wheels",
+      "IPX4 splash-resistant",
+      "Delivery extra"
+    ]
+  },
+  {
     "id": "led-dance-floor",
     "slug": "led-dance-floor",
     "name": "LED Dance Floor",

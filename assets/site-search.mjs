@@ -53,6 +53,7 @@ const SYN = {
   garden: "lawn", outdoor: "lawn", wedding: "wedding tent chairs tables photo booth dance floor",
   carnival: "school game", fundraiser: "school community", picnic: "corporate lawn", staff: "corporate",
   lego: "block brick", legos: "block brick", blocks: "block", brick: "block", bricks: "block", monkey: "safari", giraffe: "safari", zebra: "safari", panda: "safari", hawaiian: "island surf", target: "axe darts", bullseye: "axe darts", dartboard: "darts", rope: "tug ring", net: "badminton spikeball", knight: "palace", medieval: "palace", fort: "palace",
+  speaker: "speaker", speakers: "speaker", music: "speaker", sound: "speaker", audio: "speaker", bluetooth: "speaker", mic: "speaker", microphone: "speaker", karaoke: "speaker", dj: "speaker", pa: "speaker", stereo: "speaker",
   construction: "rush climber", farm: "safari island", barnyard: "safari island", soft: "toddler",
   school: "school", schools: "school", festival: "festival", community: "community", corporate: "corporate",
 };
@@ -86,6 +87,8 @@ const LOOKS = {
   "10x20-pole-tent": "white pole canopy marquee",
   "generator": "power electricity gas",
   "led-dance-floor": "light up glowing infinity mirror rainbow prom disco",
+  "party-speaker": "speaker speakers bluetooth music sound audio mic microphone karaoke dj loud black blue lights small",
+  "large-party-speaker": "speaker speakers bluetooth music sound audio mic microphone karaoke dj loud louder big large wheels green lights",
   "Black Padded Folding Chairs": "black cushioned padded",
   "White Folding Chairs": "white plastic",
   "6 ft Rectangular Tables": "white plastic folding banquet",
@@ -193,7 +196,7 @@ async function buildIndex() {
       ["package party birthday bundle", (p.included || []).join(" "), p.badge].join(" "), 2)));
     (lawn || []).forEach((g) => out.push(entry(g.name, "/lawn-game-rentals", "Lawn game", /cornhole|connect/i.test(g.name) ? "$45" : "$30", g.image,
       "lawn game " + (g.description || "") + " " + look(g.name), 1)));
-    ((tc && tc.items) || []).filter((i) => !/tent|dance floor/i.test(i.name)).forEach((i) => out.push(entry(i.name, "/table-and-chair-rentals",
+    ((tc && tc.items) || []).filter((i) => !/tent|dance floor|speaker/i.test(i.name)).forEach((i) => out.push(entry(i.name, "/table-and-chair-rentals",
       "Tables & chairs", (i.price || "").split(" ·")[0], i.image, "chairs tables seating wedding event essentials " + look(i.name), 2)));
     PAGES.forEach((p) => out.push(entry(p[0], p[1], p[2], "", "", p[3], p[2] === "Category" ? 2 : 0)));
     INDEX = out;

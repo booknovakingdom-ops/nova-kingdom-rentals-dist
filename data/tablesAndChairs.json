@@ -56,6 +56,22 @@
       "availability": "available",
       "image": "/images/led-dance-floor.jpg",
       "note": "12 × 12 ft (144 sq. ft.) LED dance floor. Bring your celebration to life with our LED dance floor, featuring vibrant colour-changing lighting and stunning 3D visual effects. Create an immersive dancing experience that elevates the atmosphere of any event."
+    },
+    {
+      "id": "party-speaker",
+      "name": "Party Speaker (Mic Included)",
+      "price": "$49 per day · stereo pair of 2 for $98",
+      "availability": "available",
+      "image": "/images/party-speaker.jpg",
+      "note": "120 W Bluetooth party speaker with a microphone included and multicolour LED lights that sync with the music. Plays from Bluetooth, AUX, USB or microSD; up to 24 hours of battery, so no outlet is needed. Rent two and pair them for stereo sound. IPX5 splash-resistant."
+    },
+    {
+      "id": "large-party-speaker",
+      "name": "Large Party Speaker (Mic Included)",
+      "price": "$79 per day",
+      "availability": "available",
+      "image": "/images/large-party-speaker.jpg",
+      "note": "240 W RMS Bluetooth party speaker on wheels with a microphone included and multicolour lights that sync to the music. Bluetooth, USB or AUX; inputs for two mics (or a mic and a guitar); up to 18 hours of battery. IPX4 splash-resistant."
     }
   ],
   "addOnNote": "Tables and chairs are available as add-ons with inflatable rentals, foam parties, 360 Video Booth bookings, lawn games, and party packages.",

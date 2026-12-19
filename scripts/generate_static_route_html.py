@@ -850,7 +850,7 @@ EXPLORE_GROUPS = [
         ("/bouncy-castle-rentals", None), ("/obstacle-course-rentals", None), ("/water-slide-rentals", None),
         ("/interactive-game-rentals", None), ("/foam-party-rentals", None), ("/photo-booth-rentals", None),
         ("/rentals/led-dance-floor", "LED Dance Floor"), ("/tent-rentals", "Tent Rentals"),
-        ("/table-and-chair-rentals", None), ("/lawn-game-rentals", None), ("/rentals/generator", "Generator Rental"),
+        ("/table-and-chair-rentals", None), ("/lawn-game-rentals", None), ("/rentals/generator", "Generator Rental"), ("/rentals/party-speaker", "Party Speaker"), ("/rentals/large-party-speaker", "Large Party Speaker"),
         ("/party-packages", None),
     ]),
     ("Areas & events", [

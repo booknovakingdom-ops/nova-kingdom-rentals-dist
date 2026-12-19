@@ -16,6 +16,7 @@ const GROUPS = [
   { id: "tables", title: "Tables & Chairs", slugs: [], essentials: true },
   { id: "lawn", title: "Lawn Games", lawn: true },
   { id: "power", title: "Generator", slugs: ["generator"] },
+  { id: "speaker", title: "Party Speakers", slugs: ["party-speaker", "large-party-speaker"] },
   { id: "packages", title: "Party Packages", packages: true },
 ];
 
@@ -65,7 +66,7 @@ const CAT_URL = { future: "/future-add-ons",
   inflatables: "/bouncy-castle-rentals", obstacle: "/obstacle-course-rentals", water: "/water-slide-rentals",
   games: "/interactive-game-rentals", foam: "/foam-party-rentals", booths: "/photo-booth-rentals",
   dance: "/rentals/led-dance-floor", tents: "/tent-rentals", tables: "/table-and-chair-rentals",
-  lawn: "/lawn-game-rentals", power: "/rentals/generator", packages: "/party-packages",
+  lawn: "/lawn-game-rentals", power: "/rentals/generator", speaker: "/rentals/party-speaker", packages: "/party-packages",
 };
 const curCat = () => CAT_PAGES[location.pathname.replace(/^\/+|\/+$/g, "")] || null;
 const onPage = () => /^\/all-rentals\/?$/.test(location.pathname) || !!curCat();
@@ -160,6 +161,7 @@ const HOME_ROWS = [
   { g: "tables", title: "Tables & Chairs", tc: true },
   { g: "lawn", title: "Lawn Games", lawn: true },
   { g: "power", title: "Generator", slugs: ["generator"] },
+  { g: "speaker", title: "Party Speakers", slugs: ["party-speaker", "large-party-speaker"] },
   { g: "packages", title: "Party Packages", packages: true },
   { g: "future", title: "Future Lineup — Coming Soon", future: true },
 ];

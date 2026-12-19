@@ -43,6 +43,8 @@ Setup & takedown: INCLUDED in all website prices below (owner decision Dec 15, 2
   - Multi-unit: highest fee charged in full; each additional unit $25 less (never below $0)
   - Packages (setup included in package price): Family Kingdom $149 · Adventure Kingdom $174 · Rush Party $199 · Royal Fun $272 · Royal Kingdom $397 · Full Kingdom Takeover $672
   - Tents: optional +$50 (10x10) / +$75 (10x20). Photo/360 booths & hosted foam parties: still included
+  - Party Speaker (added Dec 19, 2026): $49 per day, microphone included, no setup fee. We own 2 — stereo pair $98/day. 120 W (270 W peak), Bluetooth/AUX/USB/microSD, mic + guitar 1/4" inputs, music-synced LED lights, up to 24 h battery, IPX5 splash-resistant. Listed under Event Essentials + cart add-on.
+  - Large Party Speaker (added Dec 19, 2026): $79 per day, microphone included, no setup fee. 240 W RMS, Bluetooth 5.4/USB/AUX, 2 mic inputs (or mic + guitar), music-synced lights, up to 18 h battery, wheels + telescopic handle, IPX4. Owner: don't mention quantity or stereo pairing for this one.
 NSF fee: $35
 Overstay: $50 per 30 minutes
 Silly string: $500 per unit

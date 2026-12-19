@@ -161,6 +161,10 @@ const EE_CHAIR_PRICE = 3;
 const EE_TABLE_PRICE = 8;
 const EE_WCHAIR_ID = "ee-white-chairs";
 const EE_WCHAIR_PRICE = 3;
+const SPEAKER_ID = "product-party-speaker";
+const SPEAKER_PRICE = 49; // per day, mic included; 2 available (stereo pair)
+const BIG_SPEAKER_ID = "product-large-party-speaker";
+const BIG_SPEAKER_PRICE = 79; // per day, mic included
 
 // Foam party packages (price = first hour; extra hours quoted at the "extra" rate)
 const FOAM_PACKAGES = [
@@ -330,6 +334,14 @@ const CART_ITEM_META = {
   [EE_TABLE_ID]: {
     image:    "/images/6ft-rectangular-tables.jpeg",
     subtitle: "6 ft rectangular tables — $8 each (by request)",
+  },
+  [BIG_SPEAKER_ID]: {
+    image:    "/images/large-party-speaker.jpg",
+    subtitle: "$79 per day · 240 W on wheels · microphone included",
+  },
+  [SPEAKER_ID]: {
+    image:    "/images/party-speaker.jpg",
+    subtitle: "$49 per day each · microphone included · 2 = stereo pair",
   },
   [EE_WCHAIR_ID]: {
     image:    "/images/white-folding-chairs.jpeg",
@@ -1028,10 +1040,12 @@ function makeLawnSection(items) {
 function makeEssentialsSection(items) {
   const sec = document.createElement("section");
   const title = document.createElement("p"); title.className = "nk-qs-title";
-  title.textContent = "Tables & chairs (optional add-ons)";
+  title.textContent = "Add-ons: speaker, tables & chairs (optional)";
   sec.appendChild(title);
 
   [
+    { id: SPEAKER_ID, label: "Party speaker (mic included)", unit: SPEAKER_PRICE, max: 2, note: "$49/day each · 2 = stereo pair" },
+    { id: BIG_SPEAKER_ID, label: "Large party speaker (mic included)", unit: BIG_SPEAKER_PRICE, max: 1, note: "$79/day · 240 W on wheels" },
     { id: EE_CHAIR_ID, label: "Black padded folding chairs", unit: EE_CHAIR_PRICE, max: 9999, note: "$3 each" },
     { id: EE_WCHAIR_ID, label: "White folding chairs", unit: EE_WCHAIR_PRICE, max: 60, note: "from $3 each · by request" },
     { id: EE_TABLE_ID, label: "6 ft rectangular tables",     unit: EE_TABLE_PRICE, max: 20, note: "$8 each · by request" },
@@ -1605,7 +1619,7 @@ function enhanceProductCards() {
     }
     const price = parsePrice(priceEl.textContent);
     if (!price) return;
-    injectAddBtn(card, id, name, price, id !== BOOTH_360_ID && id !== "product-led-dance-floor", card.querySelector(".button, a"), {});
+    injectAddBtn(card, id, name, price, id !== BOOTH_360_ID && id !== "product-led-dance-floor" && id !== SPEAKER_ID && id !== BIG_SPEAKER_ID, card.querySelector(".button, a"), {});
     if (id === "product-led-dance-floor") {
       const lb = card.querySelector('.nk-add-to-quote[data-nk-id="' + id + '"]');
       if (lb) { lb.dataset.nkLabel = "Request a Quote"; if (!lb.classList.contains("in-cart")) lb.textContent = "Request a Quote"; }
@@ -1841,7 +1855,7 @@ function enhanceProductDetail() {
   const price = parsePrice(priceEl.textContent);
   if (!price) return;
   const isLed = id === "product-led-dance-floor";
-  injectAddBtn(hero, id, name, price, id !== BOOTH_360_ID && !isLed,
+  injectAddBtn(hero, id, name, price, id !== BOOTH_360_ID && !isLed && id !== SPEAKER_ID && id !== BIG_SPEAKER_ID,
     hero.querySelector(".button-row, .button, a"), {});
   if (isLed) {
     const b = hero.querySelector('.nk-add-to-quote[data-nk-id="' + id + '"]');
@@ -2244,6 +2258,8 @@ function enhanceEssentialsGallery() {
     else if (src.indexOf("6ft-rectangular-tables") !== -1)      cfg = { type: "ee",   id: EE_TABLE_ID,  name: "6 ft rectangular tables",     unit: EE_TABLE_PRICE };
     else if (src.indexOf("10x10-pop-up-tent") !== -1)           cfg = { type: "tent", id: "product-10x10-pop-up-tent" };
     else if (src.indexOf("10x20-pole-tent") !== -1)             cfg = { type: "tent", id: "product-10x20-pole-tent" };
+    else if (src.indexOf("large-party-speaker") !== -1)        cfg = { type: "ee",   id: BIG_SPEAKER_ID, name: "Large party speaker (mic included)", unit: BIG_SPEAKER_PRICE };
+    else if (src.indexOf("party-speaker") !== -1)              cfg = { type: "ee",   id: SPEAKER_ID,   name: "Party speaker (mic included)", unit: SPEAKER_PRICE };
     else if (src.indexOf("led-dance-floor") !== -1)             cfg = { type: "item", id: "product-led-dance-floor", name: "LED Dance Floor", unit: 1099, label: "Request a Quote" };
     if (!cfg) return;
     if (card.querySelector(".nk-add-to-quote")) return;
