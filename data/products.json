@@ -1770,6 +1770,50 @@
     ]
   },
   {
+    "id": "red-carpet-stanchion-set",
+    "slug": "red-carpet-stanchion-set",
+    "name": "Red Carpet & Gold Stanchion Set",
+    "tagline": "A VIP Entrance for Your Event",
+    "category": "Red Carpet",
+    "price": "$75",
+    "status": "Available Now",
+    "image": "/images/red-carpet-stanchion-set.jpg",
+    "metaTitle": "Red Carpet & Stanchion Rental Nova Scotia | $75 | Nova Kingdom Rentals",
+    "metaDescription": "Red carpet and gold stanchion rental in Nova Scotia — $75. A 32.8 ft red runner, 8 gold posts and 6 red velvet ropes for a VIP entrance at weddings, proms, galas and birthdays. Indoor or outdoor. Bridgewater and across Atlantic Canada.",
+    "shortDescription": "Red Carpet & Gold Stanchion Set — $75 per event. A 32.8 ft red runner, 8 gold stanchions and 6 red velvet ropes for a VIP entrance, indoors or outdoors.",
+    "fullDescription": "Red Carpet & Gold Stanchion Set — $75 per event. Roll out a VIP entrance for weddings, proms, galas, grand openings, Hollywood-themed birthdays and photo moments.\n\nThe set includes one red carpet runner 32.8 ft (10 m) long, eight gold-finish stainless steel stanchions (37.2 in / 94.5 cm tall when assembled) and six red velvet ropes, each 4.9 ft (1.5 m) long. Set it up as an entrance with 4 posts and 3 ropes on each side; each side spans just under 14.8 ft (4.5 m) once the ropes are draped.\n\nWorks indoors or outdoors. Easy to set up yourself — setup is done by the customer. Delivery extra, or add it to any inflatable, package or event booking.",
+    "bestFor": [
+      "Wedding and prom entrances",
+      "Galas, award nights and grand openings",
+      "Hollywood and VIP-themed birthdays",
+      "Photo booth and dance floor backdrops"
+    ],
+    "features": [
+      "32.8 ft (10 m) red carpet runner",
+      "8 gold-finish stainless steel stanchions",
+      "6 red velvet ropes, 4.9 ft (1.5 m) each",
+      "Indoor or outdoor use",
+      "Customer sets up — easy to arrange"
+    ],
+    "setupNotes": [
+      "Customer sets up",
+      "Delivery extra, or add it to another booking",
+      "Final availability confirmed manually"
+    ],
+    "duration": "Per event",
+    "wetUse": false,
+    "specs": [
+      "Red Carpet & Gold Stanchion Set: $75 per event",
+      "Carpet: 1 red runner, 32.8 ft (10 m) long",
+      "Posts: 8 gold-finish stainless steel stanchions, 37.2 in (94.5 cm) tall when assembled",
+      "Ropes: 6 red velvet ropes, 4.9 ft (1.5 m) each",
+      "Entrance layout: 4 posts and 3 ropes per side; each side spans under 14.8 ft (4.5 m) with ropes draped",
+      "Indoor or outdoor",
+      "Setup by customer",
+      "Delivery extra"
+    ]
+  },
+  {
     "id": "led-dance-floor",
     "slug": "led-dance-floor",
     "name": "LED Dance Floor",

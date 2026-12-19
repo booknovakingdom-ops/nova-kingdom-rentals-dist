@@ -52,8 +52,9 @@ const SYN = {
   photobooth: "photo booth", christmas: "ice", xmas: "ice", surfing: "surf", elimination: "meltdown", popup: "10x10",
   garden: "lawn", outdoor: "lawn", wedding: "wedding tent chairs tables photo booth dance floor",
   carnival: "school game", fundraiser: "school community", picnic: "corporate lawn", staff: "corporate",
-  lego: "block brick", legos: "block brick", blocks: "block", brick: "block", bricks: "block", monkey: "safari", giraffe: "safari", zebra: "safari", panda: "safari", hawaiian: "island surf", target: "axe darts", bullseye: "axe darts", dartboard: "darts", rope: "tug ring", net: "badminton spikeball", knight: "palace", medieval: "palace", fort: "palace",
+  lego: "block brick", legos: "block brick", blocks: "block", brick: "block", bricks: "block", monkey: "safari", giraffe: "safari", zebra: "safari", panda: "safari", hawaiian: "island surf", target: "axe darts", bullseye: "axe darts", dartboard: "darts", rope: "tug ring carpet", net: "badminton spikeball", knight: "palace", medieval: "palace", fort: "palace",
   speaker: "speaker", speakers: "speaker", music: "speaker", sound: "speaker", audio: "speaker", bluetooth: "speaker", mic: "speaker", microphone: "speaker", karaoke: "speaker", dj: "speaker", pa: "speaker", stereo: "speaker",
+  carpet: "carpet", vip: "carpet", hollywood: "carpet", stanchion: "carpet", stanchions: "carpet", gala: "carpet", aisle: "carpet", oscars: "carpet", celebrity: "carpet", runway: "carpet",
   construction: "rush climber", farm: "safari island", barnyard: "safari island", soft: "toddler",
   school: "school", schools: "school", festival: "festival", community: "community", corporate: "corporate",
 };
@@ -88,6 +89,7 @@ const LOOKS = {
   "generator": "power electricity gas",
   "led-dance-floor": "light up glowing infinity mirror rainbow prom disco",
   "party-speaker": "speaker speakers bluetooth music sound audio mic microphone karaoke dj loud black blue lights small",
+  "red-carpet-stanchion-set": "red carpet runner vip hollywood stanchion stanchions posts gold rope ropes velvet entrance aisle prom gala oscars movie star celebrity",
   "large-party-speaker": "speaker speakers bluetooth music sound audio mic microphone karaoke dj loud louder big large wheels green lights",
   "Black Padded Folding Chairs": "black cushioned padded",
   "White Folding Chairs": "white plastic",
@@ -156,6 +158,7 @@ const SHOW_FIRST = {
   knight: ["crown-play-palace"], medieval: ["crown-play-palace"], fort: ["crown-play-palace"],
   monkey: ["crown-safari"], giraffe: ["crown-safari"], zebra: ["crown-safari"], panda: ["crown-safari"],
   lego: ["crown-rush-42", "crown-quest", "crown-cascade"], block: ["crown-rush-42", "crown-quest", "crown-cascade"], brick: ["crown-rush-42", "crown-quest", "crown-cascade"],
+  hollywood: ["red-carpet-stanchion-set"], vip: ["red-carpet-stanchion-set"], gala: ["red-carpet-stanchion-set"], carpet: ["red-carpet-stanchion-set"],
   slip: ["crown-cascade", "nova-surf-slide"], sports: ["nova-hoops-challenge", "crown-kick-darts"],
 };
 const TOWNS = new Set(["alberton", "alma", "amherst", "andover", "andrews", "annapolis", "antigonish", "antoine", "arichat", "armdale", "aylesford", "baddeck", "bank", "barrington", "basin", "bathurst", "beaver", "bedford", "beechville", "belfast", "beresford", "berwick", "bible", "blacks", "blockhouse", "borden", "bouctouche", "brackley", "bridgetown", "bridgewater", "bristol", "brookfield", "brooklyn", "caledonia", "campbellton", "canning", "canso", "cap", "caraquet", "carleton", "cavendish", "charlottetown", "chester", "chipman", "church", "clayton", "coldbrook", "cole", "cookville", "cornwall", "cove", "crapaud", "cross", "dalhousie", "dartmouth", "dieppe", "digby", "doaktown", "dominion", "eastern", "edmundston", "elmsdale", "enfield", "fairview", "fall", "falmouth", "florenceville", "fredericton", "gagetown", "george", "georgetown", "germany", "glace", "glasgow", "greenwood", "guysborough", "halifax", "hammonds", "hampton", "hantsport", "hanwell", "hartland", "hawkesbury", "head", "hebbville", "herring", "hill", "hillsborough", "hood", "hubbards", "hunter", "inflatable", "inverness", "islands", "italy", "john", "johns", "junction", "kedgwick", "kensington", "kentville", "kingston", "lahave", "lam", "lawrencetown", "liverpool", "lockeport", "louisbourg", "lunenburg", "mahone", "margarets", "martins", "maryland", "mcadam", "memramcook", "middleton", "milton", "minas", "mines", "minto", "miramichi", "miscouche", "moncton", "montague", "morell", "mouton", "mulgrave", "murray", "musquodoboit", "nackawic", "neguac", "norton", "nova", "oleary", "onard", "oromocto", "oxford", "park", "parrsboro", "passage", "pel", "perth", "peters", "petit", "petitcodiac", "petite", "pictou", "plains", "plaster", "pleasantville", "porters", "prospect", "pugwash", "que", "quentin", "quispamsis", "rentals", "rexton", "richibucto", "riverport", "riverview", "rivi", "rocher", "rock", "rockingham", "rogersville", "ross", "rothesay", "rustico", "saint", "salisbury", "sambro", "scotia", "sea", "shediac", "sheet", "shelburne", "shippagan", "shore", "souris", "springhill", "spryfield", "stellarton", "stephen", "stewiacke", "stratford", "summerside", "sussex", "sydney", "tantallon", "tatamagouche", "ticamp", "tignish", "timberlea", "tracadie", "trenton", "truro", "tusket", "tyne", "uniacke", "valley", "victoria", "waterford", "waverley", "wellington", "western", "westfield", "westville", "weymouth", "whycocomagh", "williams", "windsor", "wolfville", "wood", "woodstock", "yarmouth", "sackville", "nb", "pei", "pe", "nl", "newfoundland", "brunswick", "prince", "edward", "atlantic", "canada", "maritimes", "hrm", "johns"]);
@@ -196,7 +199,7 @@ async function buildIndex() {
       ["package party birthday bundle", (p.included || []).join(" "), p.badge].join(" "), 2)));
     (lawn || []).forEach((g) => out.push(entry(g.name, "/lawn-game-rentals", "Lawn game", /cornhole|connect/i.test(g.name) ? "$45" : "$30", g.image,
       "lawn game " + (g.description || "") + " " + look(g.name), 1)));
-    ((tc && tc.items) || []).filter((i) => !/tent|dance floor|speaker/i.test(i.name)).forEach((i) => out.push(entry(i.name, "/table-and-chair-rentals",
+    ((tc && tc.items) || []).filter((i) => !/tent|dance floor|speaker|carpet/i.test(i.name)).forEach((i) => out.push(entry(i.name, "/table-and-chair-rentals",
       "Tables & chairs", (i.price || "").split(" ·")[0], i.image, "chairs tables seating wedding event essentials " + look(i.name), 2)));
     PAGES.forEach((p) => out.push(entry(p[0], p[1], p[2], "", "", p[3], p[2] === "Category" ? 2 : 0)));
     INDEX = out;

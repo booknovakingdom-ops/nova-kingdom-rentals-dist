@@ -45,6 +45,7 @@ Setup & takedown: INCLUDED in all website prices below (owner decision Dec 15, 2
   - Tents: optional +$50 (10x10) / +$75 (10x20). Photo/360 booths & hosted foam parties: still included
   - Party Speaker (added Dec 19, 2026): $49 per day, microphone included, no setup fee. We own 2 — stereo pair $98/day. 120 W (270 W peak), Bluetooth/AUX/USB/microSD, mic + guitar 1/4" inputs, music-synced LED lights, up to 24 h battery, IPX5 splash-resistant. Listed under Event Essentials + cart add-on.
   - Large Party Speaker (added Dec 19, 2026): $79 per day, microphone included, no setup fee. 240 W RMS, Bluetooth 5.4/USB/AUX, 2 mic inputs (or mic + guitar), music-synced lights, up to 18 h battery, wheels + telescopic handle, IPX4. Owner: don't mention quantity or stereo pairing for this one.
+  - Red Carpet & Gold Stanchion Set (added Dec 19, 2026): $75 per event, customer sets up (no setup fee), indoor or outdoor. 1 red runner 32.8 ft (10 m), 8 gold stainless stanchions 37.2 in tall, 6 red velvet ropes 4.9 ft each; entrance layout 4 posts + 3 ropes per side (each side under 14.8 ft).
 NSF fee: $35
 Overstay: $50 per 30 minutes
 Silly string: $500 per unit
