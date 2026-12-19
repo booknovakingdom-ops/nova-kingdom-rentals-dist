@@ -25,12 +25,12 @@ const SYN = {
   axe: "axe", throwing: "axe", basketball: "hoops", hoop: "hoops", hoops: "hoops",
   climb: "climber", climbing: "climber", wall: "climber", climber: "climber",
   pirate: "pirate", pirates: "pirate", ship: "pirate", boat: "pirate",
-  princess: "palace castle", palace: "palace", queen: "palace", king: "kingdom",
+  princess: "ice palace", palace: "palace", queen: "palace", king: "kingdom",
   ice: "ice", frozen: "ice", snow: "ice", winter: "ice",
   safari: "safari", jungle: "safari", animal: "safari dino", animals: "safari dino", zoo: "safari",
   tropical: "island reef surf", beach: "island surf", island: "island", surf: "surf", reef: "reef",
   toddler: "toddler", toddlers: "toddler", baby: "toddler", little: "toddler climber",
-  wedding: "wedding", weddings: "wedding", birthday: "birthday", party: "package", parties: "package",
+  weddings: "wedding tent chairs tables photo booth dance floor", birthday: "birthday", party: "package", parties: "package",
   package: "package", packages: "package", bundle: "package", deal: "package", deals: "package",
   cornhole: "cornhole", beanbag: "cornhole", jenga: "jenga", connect: "connect", ladder: "ladder", lawn: "lawn", yard: "lawn",
   meltdown: "meltdown", wipeout: "meltdown", sweeper: "meltdown", spinning: "meltdown",
@@ -43,9 +43,16 @@ const SYN = {
   area: "areas", areas: "areas", town: "areas", towns: "areas", near: "areas", halifax: "areas", bridgewater: "areas",
   future: "future", upcoming: "future", new: "future", golf: "future", bull: "future", mascot: "future", mascots: "future",
   article: "articles", articles: "articles", guide: "articles", blog: "articles", tips: "articles",
-  car: "race obstacle", cars: "race obstacle", racecar: "race obstacle", truck: "obstacle", trucks: "obstacle", monster: "obstacle",
+  car: "rush obstacle", cars: "rush obstacle", racecar: "rush obstacle", truck: "obstacle", trucks: "obstacle", monster: "obstacle",
   train: "obstacle", fire: "obstacle", firetruck: "obstacle", police: "obstacle", tractor: "obstacle",
-  unicorn: "palace castle", mermaid: "island pool", dragon: "dino", superhero: "obstacle", spiderman: "obstacle", rocket: "obstacle",
+  unicorn: "palace ice", mermaid: "island surf", dragon: "dino", superhero: "quest dash", spiderman: "quest dash", rocket: "obstacle",
+  speedway: "rush obstacle", race: "rush obstacle", racing: "rush obstacle", "42": "rush", "42ft": "rush", "72ft": "72",
+  lion: "safari", lions: "safari", wild: "safari", treasure: "pirate", luau: "island", palm: "island", sprint: "dash",
+  rock: "climber", shooting: "hoops", sports: "hoops", sport: "hoops", hockey: "hoops", lumberjack: "axe", ax: "axe",
+  photobooth: "photo booth", christmas: "ice", xmas: "ice", surfing: "surf", elimination: "meltdown", popup: "10x10",
+  garden: "lawn", outdoor: "lawn", wedding: "wedding tent chairs tables photo booth dance floor",
+  carnival: "school game", fundraiser: "school community", picnic: "corporate lawn", staff: "corporate",
+  construction: "rush climber", farm: "safari island", barnyard: "safari island", soft: "toddler",
   school: "school", schools: "school", festival: "festival", community: "community", corporate: "corporate",
 };
 const STOP = new Set(["a", "an", "the", "for", "of", "and", "or", "to", "in", "rent", "rental", "rentals", "renting", "hire", "i", "want", "need", "my", "near", "me", "with", "do", "you", "have", "how", "is", "are", "nova", "kingdom", "scotia", "ns"]);
@@ -74,8 +81,33 @@ const PAGES = [
   ["About Nova Kingdom Rentals", "/about", "Page", "about insured bridgewater"],
 ];
 
+// multi-word phrases people type, mapped before single words
+const PHRASES = [
+  ["race car", "rush obstacle"], ["large bouncy castle", "play palace"], ["giant castle", "play palace"],
+  ["big slide", "surf"], ["tall slide", "surf"], ["giant slide", "surf"], ["18ft slide", "surf"], ["18 ft slide", "surf"],
+  ["slip and slide", "cascade water slide"], ["slip n slide", "cascade water slide"], ["pop up tent", "10x10"], ["pole tent", "10x20"],
+  ["party tent", "10x20"], ["big tent", "10x20"], ["light up dance floor", "led dance floor"], ["light up floor", "led dance floor"],
+  ["disco floor", "led dance floor"], ["corn hole", "cornhole"], ["bean bag toss", "cornhole"], ["connect four", "connect"], ["connect 4", "connect"],
+  ["tumbling blocks", "jenga"], ["axe throwing", "axe"], ["ax throwing", "axe"], ["soccer darts", "kick darts"], ["football darts", "kick darts"],
+  ["giant darts", "kick darts"], ["rock wall", "climber"], ["climbing wall", "climber"], ["mini obstacle", "dash"], ["foam cannon", "foam"],
+  ["bubble party", "foam"], ["mirror booth", "mirror"], ["spinning camera", "360"], ["all in one", "package"], ["combo deal", "package"],
+  ["field day", "school obstacle"], ["fun fair", "school game"], ["company picnic", "corporate lawn"], ["staff party", "corporate"],
+  ["under the sea", "island surf"], ["soft play", "toddler"], ["ice palace", "ice palace"], ["yard games", "lawn"],
+];
+// owner's "Wanted" table: what to show first when they search a theme we don't own yet
+const SHOW_FIRST = {
+  car: ["crown-rush-42", "72-ft-obstacle-course"], cars: ["crown-rush-42", "72-ft-obstacle-course"], racecar: ["crown-rush-42", "72-ft-obstacle-course"],
+  unicorn: ["crown-play-palace", "crown-ice-palace-combo"], princess: ["crown-ice-palace-combo", "crown-play-palace"],
+  superhero: ["crown-quest", "crown-dash"], construction: ["crown-rush-42", "crown-climber"], farm: ["crown-safari", "crown-island-combo"],
+  barnyard: ["crown-safari", "crown-island-combo"], mermaid: ["crown-island-combo", "nova-surf-slide"], hockey: ["nova-hoops-challenge", "crown-kick-darts"],
+  toddler: ["crown-play-palace", "crown-dino-combo"], soft: ["crown-play-palace", "crown-dino-combo"],
+  slip: ["crown-cascade", "nova-surf-slide"], sports: ["nova-hoops-challenge", "crown-kick-darts"],
+};
+const TOWNS = new Set(["alberton", "alma", "amherst", "andover", "andrews", "annapolis", "antigonish", "antoine", "arichat", "armdale", "aylesford", "baddeck", "bank", "barrington", "basin", "bathurst", "beaver", "bedford", "beechville", "belfast", "beresford", "berwick", "bible", "blacks", "blockhouse", "borden", "bouctouche", "brackley", "bridgetown", "bridgewater", "bristol", "brookfield", "brooklyn", "caledonia", "campbellton", "canning", "canso", "cap", "caraquet", "carleton", "cavendish", "charlottetown", "chester", "chipman", "church", "clayton", "coldbrook", "cole", "cookville", "cornwall", "cove", "crapaud", "cross", "dalhousie", "dartmouth", "dieppe", "digby", "doaktown", "dominion", "eastern", "edmundston", "elmsdale", "enfield", "fairview", "fall", "falmouth", "florenceville", "fredericton", "gagetown", "george", "georgetown", "germany", "glace", "glasgow", "greenwood", "guysborough", "halifax", "hammonds", "hampton", "hantsport", "hanwell", "hartland", "hawkesbury", "head", "hebbville", "herring", "hill", "hillsborough", "hood", "hubbards", "hunter", "inflatable", "inverness", "islands", "italy", "john", "johns", "junction", "kedgwick", "kensington", "kentville", "kingston", "lahave", "lam", "lawrencetown", "liverpool", "lockeport", "louisbourg", "lunenburg", "mahone", "margarets", "martins", "maryland", "mcadam", "memramcook", "middleton", "milton", "minas", "mines", "minto", "miramichi", "miscouche", "moncton", "montague", "morell", "mouton", "mulgrave", "murray", "musquodoboit", "nackawic", "neguac", "norton", "nova", "oleary", "onard", "oromocto", "oxford", "park", "parrsboro", "passage", "pel", "perth", "peters", "petit", "petitcodiac", "petite", "pictou", "plains", "plaster", "pleasantville", "porters", "prospect", "pugwash", "que", "quentin", "quispamsis", "rentals", "rexton", "richibucto", "riverport", "riverview", "rivi", "rocher", "rock", "rockingham", "rogersville", "ross", "rothesay", "rustico", "saint", "salisbury", "sambro", "scotia", "sea", "shediac", "sheet", "shelburne", "shippagan", "shore", "souris", "springhill", "spryfield", "stellarton", "stephen", "stewiacke", "stratford", "summerside", "sussex", "sydney", "tantallon", "tatamagouche", "ticamp", "tignish", "timberlea", "tracadie", "trenton", "truro", "tusket", "tyne", "uniacke", "valley", "victoria", "waterford", "waverley", "wellington", "western", "westfield", "westville", "weymouth", "whycocomagh", "williams", "windsor", "wolfville", "wood", "woodstock", "yarmouth", "sackville", "nb", "pei", "pe", "nl", "newfoundland", "brunswick", "prince", "edward", "atlantic", "canada", "maritimes", "hrm", "johns"]);
+
 // themes / items we don't carry yet → show the closest items AND "tell us your date, we might add it"
 const NOT_YET = new Set(["car", "cars", "racecar", "truck", "trucks", "monster", "train", "fire", "firetruck", "police", "tractor",
+  "construction", "farm", "barnyard", "hockey", "toddler", "soft", "princess",
   "unicorn", "mermaid", "dragon", "superhero", "spiderman", "rocket", "carnival", "concession", "popcorn", "cotton", "candy",
   "cone", "machine", "trackless", "petting", "pony", "magician", "clown", "dunk", "tank", "zorb", "sumo", "joust",
   "laser", "tag", "archery", "gaga", "trampoline", "carousel", "ferris", "rides", "ride"]);
@@ -123,18 +155,20 @@ async function buildIndex() {
 
 function editDistance(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
-  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  const d = [];
+  for (let i = 0; i <= a.length; i++) { d[i] = [i]; }
+  for (let j = 0; j <= b.length; j++) d[0][j] = j;
   for (let i = 1; i <= a.length; i++) {
-    const cur = [i];
-    let best = i;
+    let best = max + 1;
     for (let j = 1; j <= b.length; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      best = Math.min(best, cur[j]);
+      const c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      best = Math.min(best, d[i][j]);
     }
     if (best > max) return max + 1;
-    prev = cur;
   }
-  return prev[b.length];
+  return d[a.length][b.length];
 }
 
 // a query word → list of alternatives it may mean (itself, its synonyms, a typo correction)
@@ -151,8 +185,20 @@ function meanings(w) {
   return [...out];
 }
 
+function parse(q) {
+  let t = " " + norm(q) + " ";
+  PHRASES.forEach(([ph, to]) => { const n = " " + norm(ph) + " "; if (t.includes(n)) t = t.split(n).join(" " + to + " "); });
+  const town = [], qw = [];
+  t.split(" ").filter(Boolean).forEach((w) => {
+    if (STOP.has(w)) return;
+    if (TOWNS.has(w) && !SYN[w] && !(VOCAB && VOCAB.has(stem(w)))) { town.push(w); return; }
+    qw.push(w);
+  });
+  return { qw, town, raw: words(q) };
+}
+
 function search(q) {
-  const qw = words(q).filter((w) => !STOP.has(w));
+  const { qw, raw } = parse(q);
   if (!qw.length || !INDEX) return [];
   const last = qw.length - 1;
   const groups = qw.map((w, i) => ({ alts: meanings(w), raw: stem(w), prefix: i === last && w.length >= 2 }));
@@ -178,6 +224,14 @@ function search(q) {
     const info = (e.kind === "Page" || e.kind === "Guide") && intent ? 25 : 0;
     if (hit) scored.push({ e, score: score + e.boost + info + (hit === groups.length ? 20 : 0) });
   }
+  const pin = [];
+  const BIGW = new Set(["big", "large", "biggest", "huge", "largest", "giant"]);
+  const GENERAL = new Set(["castle", "bounce", "bouncy", "house", "inflatable", "inflatables", "obstacle", "course", "jumper", "bouncer", "unit", "one", "play", "palace"]);
+  if (raw.some((w) => BIGW.has(w)) && raw.every((w) => BIGW.has(w) || GENERAL.has(w) || STOP.has(w) || TOWNS.has(w)))
+    ["crown-play-palace", "72-ft-obstacle-course", "crown-rush-42"].forEach((x) => pin.push(x));
+  raw.forEach((w) => (SHOW_FIRST[w] || SHOW_FIRST[stem(w)] || []).forEach((slug) => { if (!pin.includes(slug)) pin.push(slug); }));
+  scored.forEach((x) => { const i = pin.findIndex((slug) => x.e.url === "/rentals/" + slug); if (i >= 0) x.score += 1000 - i; });
+  pin.forEach((slug, i) => { if (!scored.some((x) => x.e.url === "/rentals/" + slug)) { const e = INDEX.find((x) => x.url === "/rentals/" + slug); if (e) scored.push({ e, score: 1000 - i }); } });
   scored.sort((a, b) => b.score - a.score || a.e.name.localeCompare(b.e.name));
   const seen = new Set();
   return scored.filter((x) => { const k = x.e.name + x.e.url; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8).map((x) => x.e);
@@ -216,13 +270,16 @@ const CSS = `
 #nk-s-res a.nk-s-req small{color:#e9dfbd}
 #nk-s-res a.nk-s-req .pr{color:#f0d16a}
 #nk-s-res a.nk-s-req:hover{background:#22305a}
+#nk-s-res .nk-s-place{margin:2px 0 6px;padding:10px 12px;border-radius:12px;background:#eef6ff;color:#16203a;font-size:.9rem;font-weight:600;line-height:1.4}
+#nk-s-res a.nk-s-req2{border:2px dashed #e2b93b;margin:8px 0 2px;background:#fffbea}
+#nk-s-res a.nk-s-req2 .pr{color:#16203a}
 #nk-s-res .empty a{display:inline;padding:0;color:#2563a8;font-weight:700}
 #nk-s-tips{padding:8px 14px 14px;font-size:.85rem;color:#6b7180}
 #nk-s-tips button{border:1px solid #e7dfc8;background:#fff;border-radius:999px;padding:6px 12px;margin:4px 6px 0 0;font:inherit;font-size:.85rem;cursor:pointer;color:#16203a}
 `;
 const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>';
 const TIPS = ["Chairs", "Dinosaur", "Water slide", "Photo booth", "Obstacle course", "Tent", "Foam party", "Packages"];
-let ov, input, res, sel = -1, current = [], lastSent = "";
+let ov, input, res, sel = -1, current = [], lastSent = "", lastKind = "site search";
 
 function ensureUI() {
   if (ov) return;
@@ -250,7 +307,8 @@ function ensureUI() {
 }
 
 function notYet(q) {
-  const qw = words(q).filter((w) => !STOP.has(w));
+  const { qw, raw } = parse(q);
+  if (raw.some((w) => NOT_YET.has(w))) return true;
   if (!qw.length) return false;
   if (qw.some((w) => NOT_YET.has(w) || NOT_YET.has(stem(w)))) return true;
   // a word we don't know at all (no product, synonym or close spelling)
@@ -259,7 +317,12 @@ function notYet(q) {
 function requestCard(q) {
   const href = "/contact?want=" + encodeURIComponent(q) + "&interest=" + encodeURIComponent("Not sure yet");
   return '<a class="nk-s-req" href="' + esc(href) + '" data-req="1"><span class="ph" aria-hidden="true">✨</span><span><b>Don’t see a “' + esc(q) +
-    '” yet?</b><small>Tell us your event date — we might add it to our lineup before your event.</small></span><span class="pr">Request it →</span></a>';
+    '” yet?</b><small>Tell us your date and town — requests decide what we add next, and for big events booked well ahead we sometimes bring a requested piece in early.</small></span><span class="pr">Request it →</span></a>';
+}
+
+function requestRow(q) {
+  const href = "/contact?want=" + encodeURIComponent(q) + "&interest=" + encodeURIComponent("Not sure yet");
+  return '<a class="nk-s-req2" href="' + esc(href) + '" data-req="1"><span><b>Looking for something else?</b><small>Tell us your date and town — we review every request.</small></span><span class="pr">Request it →</span></a>';
 }
 
 function render(q) {
@@ -267,14 +330,19 @@ function render(q) {
   ov.querySelector("#nk-s-tips").hidden = !!q;
   if (!q) { res.innerHTML = ""; return; }
   const ask = notYet(q);
+  const { town } = parse(q);
+  lastKind = !current.length ? "zero-result" : ask ? "wanted" : "site search";
+  const placeWords = ["near", "me", "delivery", "deliver", "area", "areas", "local", "nearby", "town", "city", "province"];
+  const place = town.length || words(q).some((w) => placeWords.includes(w));
+  const townNote = place ? '<div class="nk-s-place">🚚 We deliver across all of Atlantic Canada. Delivery is quoted by address.</div>' : "";
   if (!current.length) {
     sel = -1;
-    res.innerHTML = requestCard(q) + '<div class="empty">Or browse <a href="/all-rentals">all rentals &amp; prices</a>.</div>';
+    res.innerHTML = requestCard(q) + townNote + '<div class="empty">Or browse <a href="/all-rentals">all rentals &amp; prices</a>.</div>';
     return;
   }
-  res.innerHTML = (ask ? requestCard(q) + '<div class="empty" style="padding:6px 12px 2px;font-weight:700">Closest in our lineup now:</div>' : "") + current.map((r, i) => '<a href="' + esc(r.url) + '" data-i="' + i + '" role="option" aria-selected="' + (i === 0) + '">' +
+  res.innerHTML = townNote + (ask ? requestCard(q) + '<div class="empty" style="padding:6px 12px 2px;font-weight:700">Closest in our lineup now:</div>' : "") + current.map((r, i) => '<a href="' + esc(r.url) + '" data-i="' + i + '" role="option" aria-selected="' + (i === 0) + '">' +
     (r.image ? '<img src="' + esc(r.image) + '" alt="" loading="lazy">' : '<span class="ph" aria-hidden="true">' + (r.kind === "Guide" ? "📖" : r.kind === "Category" ? "🗂️" : "➜") + "</span>") +
-    "<span><b>" + esc(r.name) + "</b><small>" + esc(r.kind) + "</small></span>" + (r.price ? '<span class="pr">' + esc(r.price) + "</span>" : "") + "</a>").join("");
+    "<span><b>" + esc(r.name) + "</b><small>" + esc(r.kind) + "</small></span>" + (r.price ? '<span class="pr">' + esc(r.price) + "</span>" : "") + "</a>").join("") + (ask ? "" : requestRow(q));
 }
 function move(d) {
   if (!current.length) return;
@@ -291,8 +359,8 @@ async function run() {
 function track(q) {
   if (!q || q === lastSent) return;
   lastSent = q;
-  try { if (typeof window.fbq === "function") window.fbq("track", "Search", { search_string: q, content_category: "site search" }); } catch (e) {}
-  try { if (typeof window.gtag === "function") window.gtag("event", "search", { search_term: q }); } catch (e) {}
+  try { if (typeof window.fbq === "function") window.fbq("track", "Search", { search_string: q, content_category: lastKind }); } catch (e) {}
+  try { if (typeof window.gtag === "function") window.gtag("event", "search", { search_term: q, result_type: lastKind }); } catch (e) {}
 }
 function go(url) { track(input.value.trim()); close(); window.location.href = url; }
 function open(prefill) {
