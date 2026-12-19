@@ -186,9 +186,13 @@ function search(q) {
 // ── UI ───────────────────────────────────────────────────────────
 const CSS = `
 .nk-s-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(240,209,106,.55);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;height:40px;min-width:40px;padding:0 12px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
-.nk-s-btn svg{width:18px;height:18px}
+.nk-s-btn svg{width:18px;height:18px;flex:0 0 18px}
 .site-header .nk-s-btn{margin-left:8px}
-@media(max-width:899px){.site-header .nk-s-btn{position:absolute;right:76px;top:50%;transform:translateY(-50%);padding:0;width:44px;height:44px;margin:0}.site-header .nk-s-btn span{display:none}.site-header .header-inner{position:relative}}
+@media(max-width:899px){.site-header .header-inner{display:flex;align-items:center;gap:10px}
+.site-header .nk-s-btn{flex:1 1 auto;min-width:0;margin:0;height:46px;justify-content:flex-start;padding:0 14px;background:#fff;color:#5b6273;border:2px solid #f0d16a;font-weight:600;font-size:.95rem;overflow:hidden}
+.site-header .nk-s-btn svg{color:#16203a;flex:0 0 auto}.site-header .nk-s-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-header .nk-s-btn .d{display:none}}
+@media(min-width:900px){.site-header .nk-s-btn .m{display:none}}
 #nk-s-bar{margin:0 auto;padding:12px 12px 0;background:#fff}#nk-s-bar button{max-width:1156px;margin:0 auto}
 #nk-s-bar button{width:100%;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #f0d16a;border-radius:14px;min-height:52px;padding:0 16px;color:#5b6273;font:inherit;font-size:1rem;cursor:text;box-shadow:0 4px 14px rgba(10,16,32,.08);text-align:left}
 #nk-s-bar svg{width:20px;height:20px;color:#16203a;flex:0 0 auto}
@@ -313,24 +317,13 @@ function sync() {
   if (inner && !inner.querySelector(".nk-s-btn")) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "nk-s-btn"; b.setAttribute("aria-label", "Search rentals");
-    b.innerHTML = ICON + "<span>Search</span>";
+    b.innerHTML = ICON + '<span class="d">Search</span><span class="m">Search rentals — chairs, dino…</span>';
     b.addEventListener("click", () => open());
     const cta = inner.querySelector(".header-cta");
     if (cta) cta.insertAdjacentElement("beforebegin", b); else inner.appendChild(b);
   }
-  const home = location.pathname === "/" || location.pathname === "";
-  const rows = document.getElementById("nk-home-rows");
   const bar = document.getElementById("nk-s-bar");
-  if (!home) { if (bar) bar.remove(); return; }
-  const strip = document.getElementById("nk-topquote");
-  if ((strip || rows) && !bar) {
-    const el = document.createElement("div");
-    el.id = "nk-s-bar";
-    el.innerHTML = '<button type="button" aria-label="Search rentals">' + ICON + "<span>Search rentals — try “chairs”, “dinosaur” or “water slide”</span></button>";
-    el.querySelector("button").addEventListener("click", () => open());
-    // sits just above the Get a Quote / Call strip; placed once, never moved (the strip script owns its own spot)
-    if (strip) strip.insertAdjacentElement("beforebegin", el); else rows.insertAdjacentElement("beforebegin", el);
-  }
+  if (bar) bar.remove();
 }
 
 function boot() {
