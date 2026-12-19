@@ -1,14 +1,9 @@
 {
- "deployed": true,
+ "deployed": null,
  "failed": [],
- "pending": 4,
- "status": "ok",
- "submitted": [
-  "https://novakingdomrentals.com/",
-  "https://novakingdomrentals.com/rentals",
-  "https://novakingdomrentals.com/rentals/red-carpet-stanchion-set",
-  "https://novakingdomrentals.com/tables-and-chairs"
- ],
- "time": "2026-12-19T02:26:49Z",
+ "pending": 0,
+ "status": "nothing-to-submit",
+ "submitted": [],
+ "time": "2026-12-19T15:30:33Z",
  "unverified": []
 }

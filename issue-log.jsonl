@@ -364,3 +364,7 @@
 {"date": "2026-12-18", "event": "new", "id": "gsc-noindex|/rentals/72-ft-obstacle-course", "status": "open"}
 {"date": "2026-12-18", "event": "status", "id": "declining-page|/party-rentals-glace-bay-ns", "new": "technically-resolved", "old": "needs-approval"}
 {"date": "2026-12-18", "event": "deployed", "id": "declining-page|/party-rentals-glace-bay-ns"}
+{"date": "2026-12-19", "event": "new", "id": "declining-page|/party-rentals-north-sydney-ns", "status": "needs-approval"}
+{"date": "2026-12-19", "event": "new", "id": "declining-page|/party-rentals-pictou-ns", "status": "needs-approval"}
+{"date": "2026-12-19", "event": "status", "id": "gsc-not-indexed|/360-video-booth-rental-hubbards-ns", "new": "technically-resolved", "old": "needs-approval"}
+{"date": "2026-12-19", "event": "status", "id": "sitemap-out-of-date|sitemap.xml", "new": "technically-resolved", "old": "open"}
