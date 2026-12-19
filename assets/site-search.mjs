@@ -25,7 +25,7 @@ const SYN = {
   axe: "axe", throwing: "axe", basketball: "hoops", hoop: "hoops", hoops: "hoops",
   climb: "climber", climbing: "climber", wall: "climber", climber: "climber",
   pirate: "pirate", pirates: "pirate", ship: "pirate", boat: "pirate",
-  princess: "ice palace", palace: "palace", queen: "palace", king: "kingdom",
+  princess: "ice palace", princesses: "ice palace", queen: "ice palace", pink: "ice palace", girl: "ice palace", girls: "ice palace", palace: "palace", king: "kingdom",
   ice: "ice", frozen: "ice", snow: "ice", winter: "ice",
   safari: "safari", jungle: "safari", animal: "safari dino", animals: "safari dino", zoo: "safari",
   tropical: "island reef surf", beach: "island surf", island: "island", surf: "surf", reef: "reef",
@@ -52,9 +52,58 @@ const SYN = {
   photobooth: "photo booth", christmas: "ice", xmas: "ice", surfing: "surf", elimination: "meltdown", popup: "10x10",
   garden: "lawn", outdoor: "lawn", wedding: "wedding tent chairs tables photo booth dance floor",
   carnival: "school game", fundraiser: "school community", picnic: "corporate lawn", staff: "corporate",
+  lego: "block brick", legos: "block brick", blocks: "block", brick: "block", bricks: "block", monkey: "safari", giraffe: "safari", zebra: "safari", panda: "safari", hawaiian: "island surf", target: "axe darts", bullseye: "axe darts", dartboard: "darts", rope: "tug ring", net: "badminton spikeball", knight: "palace", medieval: "palace", fort: "palace",
   construction: "rush climber", farm: "safari island", barnyard: "safari island", soft: "toddler",
   school: "school", schools: "school", festival: "festival", community: "community", corporate: "corporate",
 };
+// what each item LOOKS like in its photo (colours, theme, characters) — search-only words, never shown on the page
+const LOOKS = {
+  "72-ft-obstacle-course": "tropical palm tree rainbow neon colourful colorful long longest giant huge",
+  "meltdown-challenge": "green yellow black stripes hazard arena ring spinning sweeper arm duck jump",
+  "crown-play-palace": "castle towers turrets cartoon characters stars red yellow blue green royal medieval kingdom knight king prince fort",
+  "crown-rush-42": "building blocks block bricks brick toy rainbow colourful colorful red orange green purple blue tunnel",
+  "crown-pirate-adventure": "ship boat captain treasure brown wooden wood sea ocean sail mast",
+  "crown-safari": "jungle monkey giraffe zebra panda bunny rabbit flowers animals zoo purple green tunnel",
+  "nova-surf-slide": "palm tree tropical beach surfboard sunset hawaiian luau rainbow pink green orange blue waves",
+  "nova-reef-runner": "rainbow neon pink orange blue green maze tunnel tubes rings",
+  "crown-island-combo-with-pool": "palm tree tropical beach purple blue double slide splash",
+  "crown-cascade": "building blocks block bricks brick toy rainbow colourful colorful red yellow green blue purple splash",
+  "crown-quest": "building blocks block bricks brick toy rainbow colourful colorful maze tunnel",
+  "crown-island-combo": "palm tree tropical beach purple blue double slide",
+  "crown-climber": "yellow red green rock wall climbing wall",
+  "crown-dino-combo": "trex dinosaur green yellow jungle palm roar prehistoric",
+  "crown-ice-palace-combo": "pink blue castle princess snow ice winter frozen sparkle girl",
+  "crown-dash": "rainbow arches tunnel red yellow green blue primary colours colourful colorful maze",
+  "360-video-booth": "spinning platform ring light slow motion video selfie",
+  "mirror-photo-booth": "mirror selfie glam rainbow led lights frame",
+  "gold-camera-photo-booth-enclosure": "gold camera white cube enclosure glowing lights",
+  "crown-axe-challenge": "target bullseye log brown lumberjack",
+  "crown-kick-darts": "soccer ball dartboard target football black",
+  "nova-hoops-challenge": "basketball hoop shooting arcade red yellow blue",
+  "kids-foam-party": "foam cannon machine bubbles yellow",
+  "inflatable-foam-pit": "foam bubbles pit pool yellow blue",
+  "10x10-pop-up-tent": "white canopy pop up shade gazebo",
+  "10x20-pole-tent": "white pole canopy marquee",
+  "generator": "power electricity gas",
+  "led-dance-floor": "light up glowing infinity mirror rainbow prom disco",
+  "Black Padded Folding Chairs": "black cushioned padded",
+  "White Folding Chairs": "white plastic",
+  "6 ft Rectangular Tables": "white plastic folding banquet",
+  "White Resin Folding Chairs": "white wedding garden resin",
+  "Cornhole": "wooden wood boards bean bags red blue",
+  "Giant Connect 4": "giant blue red yellow four in a row",
+  "Giant Jenga": "wooden wood blocks tower stacking tumbling",
+  "Ladder Toss": "ladder golf bolas balls",
+  "Ring Toss": "rope rings wooden wood pegs",
+  "Badminton": "net rackets racquets shuttlecock birdie",
+  "Tug of War": "rope team",
+  "Bocce Ball": "balls red green lawn bowling",
+  "Spikeball": "net ball roundnet yellow",
+  "Giant Tic Tac Toe": "x o wooden wood noughts crosses",
+  "Croquet": "mallets balls wickets",
+  "Birch Wood Washer Toss": "wooden wood boxes washers red blue",
+};
+const look = (k) => LOOKS[k] || "";
 const STOP = new Set(["a", "an", "the", "for", "of", "and", "or", "to", "in", "rent", "rental", "rentals", "renting", "hire", "i", "want", "need", "my", "near", "me", "with", "do", "you", "have", "how", "is", "are", "nova", "kingdom", "scotia", "ns"]);
 
 const PAGES = [
@@ -101,13 +150,16 @@ const SHOW_FIRST = {
   superhero: ["crown-quest", "crown-dash"], construction: ["crown-rush-42", "crown-climber"], farm: ["crown-safari", "crown-island-combo"],
   barnyard: ["crown-safari", "crown-island-combo"], mermaid: ["crown-island-combo", "nova-surf-slide"], hockey: ["nova-hoops-challenge", "crown-kick-darts"],
   toddler: ["crown-play-palace", "crown-dino-combo"], soft: ["crown-play-palace", "crown-dino-combo"],
+  knight: ["crown-play-palace"], medieval: ["crown-play-palace"], fort: ["crown-play-palace"],
+  monkey: ["crown-safari"], giraffe: ["crown-safari"], zebra: ["crown-safari"], panda: ["crown-safari"],
+  lego: ["crown-rush-42", "crown-quest", "crown-cascade"], block: ["crown-rush-42", "crown-quest", "crown-cascade"], brick: ["crown-rush-42", "crown-quest", "crown-cascade"],
   slip: ["crown-cascade", "nova-surf-slide"], sports: ["nova-hoops-challenge", "crown-kick-darts"],
 };
 const TOWNS = new Set(["alberton", "alma", "amherst", "andover", "andrews", "annapolis", "antigonish", "antoine", "arichat", "armdale", "aylesford", "baddeck", "bank", "barrington", "basin", "bathurst", "beaver", "bedford", "beechville", "belfast", "beresford", "berwick", "bible", "blacks", "blockhouse", "borden", "bouctouche", "brackley", "bridgetown", "bridgewater", "bristol", "brookfield", "brooklyn", "caledonia", "campbellton", "canning", "canso", "cap", "caraquet", "carleton", "cavendish", "charlottetown", "chester", "chipman", "church", "clayton", "coldbrook", "cole", "cookville", "cornwall", "cove", "crapaud", "cross", "dalhousie", "dartmouth", "dieppe", "digby", "doaktown", "dominion", "eastern", "edmundston", "elmsdale", "enfield", "fairview", "fall", "falmouth", "florenceville", "fredericton", "gagetown", "george", "georgetown", "germany", "glace", "glasgow", "greenwood", "guysborough", "halifax", "hammonds", "hampton", "hantsport", "hanwell", "hartland", "hawkesbury", "head", "hebbville", "herring", "hill", "hillsborough", "hood", "hubbards", "hunter", "inflatable", "inverness", "islands", "italy", "john", "johns", "junction", "kedgwick", "kensington", "kentville", "kingston", "lahave", "lam", "lawrencetown", "liverpool", "lockeport", "louisbourg", "lunenburg", "mahone", "margarets", "martins", "maryland", "mcadam", "memramcook", "middleton", "milton", "minas", "mines", "minto", "miramichi", "miscouche", "moncton", "montague", "morell", "mouton", "mulgrave", "murray", "musquodoboit", "nackawic", "neguac", "norton", "nova", "oleary", "onard", "oromocto", "oxford", "park", "parrsboro", "passage", "pel", "perth", "peters", "petit", "petitcodiac", "petite", "pictou", "plains", "plaster", "pleasantville", "porters", "prospect", "pugwash", "que", "quentin", "quispamsis", "rentals", "rexton", "richibucto", "riverport", "riverview", "rivi", "rocher", "rock", "rockingham", "rogersville", "ross", "rothesay", "rustico", "saint", "salisbury", "sambro", "scotia", "sea", "shediac", "sheet", "shelburne", "shippagan", "shore", "souris", "springhill", "spryfield", "stellarton", "stephen", "stewiacke", "stratford", "summerside", "sussex", "sydney", "tantallon", "tatamagouche", "ticamp", "tignish", "timberlea", "tracadie", "trenton", "truro", "tusket", "tyne", "uniacke", "valley", "victoria", "waterford", "waverley", "wellington", "western", "westfield", "westville", "weymouth", "whycocomagh", "williams", "windsor", "wolfville", "wood", "woodstock", "yarmouth", "sackville", "nb", "pei", "pe", "nl", "newfoundland", "brunswick", "prince", "edward", "atlantic", "canada", "maritimes", "hrm", "johns"]);
 
 // themes / items we don't carry yet → show the closest items AND "tell us your date, we might add it"
 const NOT_YET = new Set(["car", "cars", "racecar", "truck", "trucks", "monster", "train", "fire", "firetruck", "police", "tractor",
-  "construction", "farm", "barnyard", "hockey", "toddler", "soft", "princess",
+  "construction", "farm", "barnyard", "hockey", "toddler", "soft",
   "unicorn", "mermaid", "dragon", "superhero", "spiderman", "rocket", "carnival", "concession", "popcorn", "cotton", "candy",
   "cone", "machine", "trackless", "petting", "pony", "magician", "clown", "dunk", "tank", "zorb", "sumo", "joust",
   "laser", "tag", "archery", "gaga", "trampoline", "carousel", "ferris", "rides", "ride"]);
@@ -135,14 +187,14 @@ async function buildIndex() {
     (products || []).forEach((p) => {
       const soon = /coming soon/i.test(p.status || "");
       out.push(entry(p.name, "/rentals/" + p.slug, (p.category || "Rental") + (soon ? " · coming soon" : ""), (p.price || "").split(" (")[0],
-        p.image, [p.category, p.tagline, p.shortDescription, (p.bestFor || []).join(" "), (p.features || []).join(" ")].join(" "), 3));
+        p.image, [p.category, p.tagline, p.shortDescription, (p.bestFor || []).join(" "), (p.features || []).join(" "), look(p.slug)].join(" "), 3));
     });
     (packages || []).forEach((p) => out.push(entry(p.name + " Package", "/packages", "Party package", p.price, p.image,
       ["package party birthday bundle", (p.included || []).join(" "), p.badge].join(" "), 2)));
     (lawn || []).forEach((g) => out.push(entry(g.name, "/lawn-game-rentals", "Lawn game", /cornhole|connect/i.test(g.name) ? "$45" : "$30", g.image,
-      "lawn game " + (g.description || ""), 1)));
+      "lawn game " + (g.description || "") + " " + look(g.name), 1)));
     ((tc && tc.items) || []).filter((i) => !/tent|dance floor/i.test(i.name)).forEach((i) => out.push(entry(i.name, "/table-and-chair-rentals",
-      "Tables & chairs", (i.price || "").split(" ·")[0], i.image, "chairs tables seating wedding event essentials", 2)));
+      "Tables & chairs", (i.price || "").split(" ·")[0], i.image, "chairs tables seating wedding event essentials " + look(i.name), 2)));
     PAGES.forEach((p) => out.push(entry(p[0], p[1], p[2], "", "", p[3], p[2] === "Category" ? 2 : 0)));
     INDEX = out;
     VOCAB = new Set();
