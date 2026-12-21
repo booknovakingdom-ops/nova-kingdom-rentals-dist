@@ -435,3 +435,4 @@
 {"date": "2026-12-20", "event": "new", "id": "live-page-data|/data/seo/tables-and-chairs.json", "status": "open"}
 {"date": "2026-12-20", "event": "new", "id": "live-page-data|/data/seo/tent-rentals.json", "status": "open"}
 {"date": "2026-12-20", "event": "new", "id": "live-page-data|/data/seo/photo-video-booths.json", "status": "open"}
+{"date": "2026-12-21", "event": "deployed", "id": "sitemap-out-of-date|sitemap.xml"}
