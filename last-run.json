@@ -1,12 +1,9 @@
 {
- "deployed": true,
+ "deployed": null,
  "failed": [],
- "pending": 2,
- "status": "ok",
- "submitted": [
-  "https://novakingdomrentals.com/articles",
-  "https://novakingdomrentals.com/table-and-chair-rental-cost-halifax"
- ],
- "time": "2026-12-21T15:21:47Z",
+ "pending": 0,
+ "status": "nothing-to-submit",
+ "submitted": [],
+ "time": "2026-12-21T19:51:36Z",
  "unverified": []
 }
