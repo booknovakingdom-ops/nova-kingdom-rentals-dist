@@ -512,3 +512,70 @@
 {"date": "2026-12-21", "event": "status", "id": "live-robots|/robots.txt", "new": "google-confirmed", "old": "technically-resolved"}
 {"date": "2026-12-21", "event": "status", "id": "live-sitemap|/sitemap.xml", "new": "google-confirmed", "old": "technically-resolved"}
 {"date": "2026-12-21", "event": "status", "id": "sitemap-out-of-date|sitemap.xml", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-robots|/robots.txt", "new": "open", "old": "google-confirmed"}
+{"date": "2026-12-22", "event": "status", "id": "live-sitemap|/sitemap.xml", "new": "open", "old": "google-confirmed"}
+{"date": "2026-12-22", "event": "status", "id": "indexnow-key|IndexNow key file", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/all-rentals", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/packages", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/contact", "new": "open", "old": "google-confirmed"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/faq", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/request-a-rental", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/foam-party", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/tables-and-chairs", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/tent-rentals", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/photo-video-booths", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/service-areas", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/10x10-pop-up-tent", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/10x20-pole-tent", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/360-video-booth", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/72-ft-obstacle-course", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-axe-challenge", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-cascade", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-climber", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-dash", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-dino-combo", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-ice-palace-combo", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-island-combo", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-island-combo-with-pool", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-kick-darts", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-pirate-adventure", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-play-palace", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-quest", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-rush-42", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/crown-safari", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/generator", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/gold-camera-photo-booth-enclosure", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/inflatable-foam-pit", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/kids-foam-party", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/large-party-speaker", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/led-dance-floor", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/meltdown-challenge", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/mirror-photo-booth", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/nova-hoops-challenge", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/nova-reef-runner", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/nova-surf-slide", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/party-speaker", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-http-error|/rentals/red-carpet-stanchion-set", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/360-video-booth-rental-fredericton-nb", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/chair-rentals-amherst-sackville-area-nb", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/photo-booth-rental-amherst-ns", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/table-and-chair-rentals-berwick-ns", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/lawn-game-rentals-edmundston-nb", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/future-attractions-inverness-ns", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/water-slide-rentals-antigonish-ns", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/water-slide-rentals-o-leary-pei", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/kids-foam-party-annapolis-royal-ns", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/led-dance-floor-rental-fredericton-nb", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/party-rentals-new-waterford-ns", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/table-rentals-middleton-ns", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/led-dance-floor-rental-norton-nb", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/bouncy-castle-rentals-st-stephen-nb", "status": "open"}
+{"date": "2026-12-22", "event": "new", "id": "live-http-error|/bouncy-castle-rentals-berwick-ns", "status": "open"}
+{"date": "2026-12-22", "event": "status", "id": "live-page-data|/data/seo/all-rentals.json", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-page-data|/data/seo/request-a-rental.json", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-page-data|/data/seo/foam-party.json", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-page-data|/data/seo/tables-and-chairs.json", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-page-data|/data/seo/tent-rentals.json", "new": "open", "old": "technically-resolved"}
+{"date": "2026-12-22", "event": "status", "id": "live-page-data|/data/seo/photo-video-booths.json", "new": "open", "old": "technically-resolved"}
