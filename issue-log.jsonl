@@ -798,3 +798,16 @@
 {"date": "2026-12-25", "event": "status", "id": "live-sitemap|/sitemap.xml", "new": "technically-resolved", "old": "open"}
 {"date": "2026-12-25", "event": "status", "id": "no-og-image|/future-add-ons", "new": "google-confirmed", "old": "technically-resolved"}
 {"date": "2026-12-25", "event": "status", "id": "no-structured-data|/future-add-ons", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-26", "event": "status", "id": "sitemap-out-of-date|sitemap.xml", "new": "open", "old": "google-confirmed"}
+{"date": "2026-12-26", "event": "new", "id": "gsc-not-indexed|/rentals/crown-pirate-adventure", "status": "needs-approval"}
+{"date": "2026-12-26", "event": "new", "id": "gsc-structured-data|/rentals/inflatable-foam-pit", "status": "open"}
+{"date": "2026-12-26", "event": "new", "id": "gsc-not-indexed|/rentals/large-party-speaker", "status": "needs-approval"}
+{"date": "2026-12-26", "event": "new", "id": "gsc-noindex|/rentals/nova-reef-runner", "status": "open"}
+{"date": "2026-12-26", "event": "new", "id": "gsc-not-indexed|/rentals/party-speaker", "status": "needs-approval"}
+{"date": "2026-12-26", "event": "new", "id": "gsc-not-indexed|/rentals/red-carpet-stanchion-set", "status": "needs-approval"}
+{"date": "2026-12-26", "event": "new", "id": "gsc-not-indexed|/tables-and-chairs", "status": "needs-approval"}
+{"date": "2026-12-26", "event": "new", "id": "declining-page|/table-and-chair-rentals-truro-ns", "status": "needs-approval"}
+{"date": "2026-12-26", "event": "status", "id": "declining-page|/photo-booth-rental-campbellton-nb", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-26", "event": "status", "id": "live-http-error|/", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-26", "event": "status", "id": "live-http-error|/rentals/crown-play-palace", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-26", "event": "status", "id": "live-http-error|/rentals/kids-foam-party", "new": "google-confirmed", "old": "technically-resolved"}
