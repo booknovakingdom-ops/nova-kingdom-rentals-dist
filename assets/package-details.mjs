@@ -260,7 +260,7 @@ function enhancePackageCards() {
           const up = document.createElement("p");
           up.className = "nk-pkg-obst";
           up.style.cssText = "margin:0 0 10px;font-weight:700;font-size:.92em";
-          up.innerHTML = 'Want a headline attraction? Add the <a href="/rentals/72-ft-obstacle-course">72 ft Obstacle Course</a>, our biggest inflatable.';
+          up.innerHTML = 'Want a headline attraction? Add the <a href="/rentals/72-ft-obstacle-course">Nova Electric Tropic</a>, our biggest inflatable.';
           fee.insertAdjacentElement("afterend", up);
         }
       }
