@@ -811,3 +811,23 @@
 {"date": "2026-12-26", "event": "status", "id": "live-http-error|/", "new": "google-confirmed", "old": "technically-resolved"}
 {"date": "2026-12-26", "event": "status", "id": "live-http-error|/rentals/crown-play-palace", "new": "google-confirmed", "old": "technically-resolved"}
 {"date": "2026-12-26", "event": "status", "id": "live-http-error|/rentals/kids-foam-party", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/party-rentals-stewiacke-ns", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/school-event-inflatable-guide", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/school-event-rentals-windsor-ns", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/school-event-rentals-wolfville-ns", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/table-and-chair-rentals-cole-harbour-ns", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/table-and-chair-rentals-dartmouth-ns", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/table-and-chair-rentals-dieppe-nb", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/table-and-chair-rentals-edmundston-nb", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/table-and-chair-rentals-glace-bay-ns", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/table-and-chair-rentals-kentville-ns", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/table-and-chair-rentals-liverpool-ns", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/table-and-chair-rentals-lockeport-ns", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/table-and-chair-rentals-middleton-ns", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/table-and-chair-rentals-milton-ns", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "gsc-not-indexed|/table-and-chair-rentals-moncton-nb", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "new", "id": "declining-page|/party-rentals-sackville-ns", "status": "needs-approval"}
+{"date": "2026-12-27", "event": "status", "id": "declining-page|/party-rentals-pictou-ns", "new": "needs-approval", "old": "technically-resolved"}
+{"date": "2026-12-27", "event": "status", "id": "gsc-not-indexed|/photo-booth-rental-antigonish-ns", "new": "technically-resolved", "old": "needs-approval"}
+{"date": "2026-12-27", "event": "status", "id": "live-robots|/robots.txt", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-27", "event": "status", "id": "live-sitemap|/sitemap.xml", "new": "google-confirmed", "old": "technically-resolved"}
