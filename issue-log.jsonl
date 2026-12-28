@@ -831,3 +831,19 @@
 {"date": "2026-12-27", "event": "status", "id": "gsc-not-indexed|/photo-booth-rental-antigonish-ns", "new": "technically-resolved", "old": "needs-approval"}
 {"date": "2026-12-27", "event": "status", "id": "live-robots|/robots.txt", "new": "google-confirmed", "old": "technically-resolved"}
 {"date": "2026-12-27", "event": "status", "id": "live-sitemap|/sitemap.xml", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-28", "event": "new", "id": "gsc-not-indexed|/360-video-booth-rental-alberton-pei", "status": "needs-approval"}
+{"date": "2026-12-28", "event": "new", "id": "gsc-not-indexed|/360-video-booth-rental-coldbrook-ns", "status": "needs-approval"}
+{"date": "2026-12-28", "event": "new", "id": "gsc-not-indexed|/360-video-booth-rental-new-ross-ns", "status": "needs-approval"}
+{"date": "2026-12-28", "event": "new", "id": "gsc-not-indexed|/360-video-booth-rental-pictou-ns", "status": "needs-approval"}
+{"date": "2026-12-28", "event": "new", "id": "gsc-not-indexed|/bouncy-castle-rentals-digby-ns", "status": "needs-approval"}
+{"date": "2026-12-28", "event": "new", "id": "gsc-not-indexed|/chair-rentals-annapolis-royal-ns", "status": "needs-approval"}
+{"date": "2026-12-28", "event": "new", "id": "gsc-not-indexed|/party-rentals-louisbourg-ns", "status": "needs-approval"}
+{"date": "2026-12-28", "event": "new", "id": "declining-page|/water-slide-rentals-nova-scotia", "status": "needs-approval"}
+{"date": "2026-12-28", "event": "status", "id": "gsc-noindex|/party-rentals-louisbourg-ns", "new": "technically-resolved", "old": "open"}
+{"date": "2026-12-28", "event": "status", "id": "gsc-not-indexed|/bouncy-castle-rentals-windsor-ns", "new": "technically-resolved", "old": "needs-approval"}
+{"date": "2026-12-28", "event": "status", "id": "gsc-not-indexed|/rentals/red-carpet-stanchion-set", "new": "technically-resolved", "old": "needs-approval"}
+{"date": "2026-12-28", "event": "status", "id": "gsc-not-indexed|/rentals/red-carpet-stanchion-set", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-28", "event": "status", "id": "live-http-error|/rentals", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-28", "event": "status", "id": "live-http-error|/rentals/360-video-booth", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-28", "event": "status", "id": "live-http-error|/rentals/crown-rush-42", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-28", "event": "status", "id": "live-http-error|/rentals/red-carpet-stanchion-set", "new": "google-confirmed", "old": "technically-resolved"}

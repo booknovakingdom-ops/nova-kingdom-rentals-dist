@@ -1,12 +1,9 @@
 {
- "deployed": true,
+ "deployed": null,
  "failed": [],
- "pending": 2,
- "status": "ok",
- "submitted": [
-  "https://novakingdomrentals.com/articles",
-  "https://novakingdomrentals.com/photo-booth-rental-cost-halifax"
- ],
- "time": "2026-12-28T17:16:58Z",
+ "pending": 0,
+ "status": "nothing-to-submit",
+ "submitted": [],
+ "time": "2026-12-28T20:54:44Z",
  "unverified": []
 }
