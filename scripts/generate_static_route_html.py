@@ -780,9 +780,15 @@ def render_seo_page_fallback(
         city_items = "".join(
             f'<li><a href="{h(l["href"])}">{h(l["label"])}</a></li>' for l in page["cityLinks"] if l.get("href")
         )
-        parts.append(
-            f'<nav class="seo-city-links" aria-label="Delivery areas"><h2>Delivery Areas</h2><ul>{city_items}</ul></nav>'
-        )
+        if page.get("cityLinksTitle") == "Towns we serve":
+            # main pages: fold the long town list behind one button (links stay crawlable)
+            parts.append(
+                f'<nav class="seo-city-links seo-city-fold" aria-label="Delivery areas"><details><summary>🚚 See towns we deliver to</summary><ul>{city_items}</ul></details></nav>'
+            )
+        else:
+            parts.append(
+                f'<nav class="seo-city-links" aria-label="Delivery areas"><h2>Delivery Areas</h2><ul>{city_items}</ul></nav>'
+            )
     gallery = []
     for img in page.get("images", []):
         if not img.get("src"):
