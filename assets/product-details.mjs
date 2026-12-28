@@ -96,7 +96,7 @@ function syncFeeLine(slug) {
   meta.insertAdjacentElement("afterend", el);
 }
 
-// "✓ Includes $75 setup & takedown" under the price on every product card (rentals list, homepage, etc.)
+// "✓ Includes $150 setup & takedown" under the price on every product card (rentals list, homepage, etc.)
 function syncCards() {
   if (!products) return;
   document.querySelectorAll(".product-card").forEach((card) => {
@@ -142,7 +142,7 @@ function sync() {
 
 function load() {
   if (products || loading) return; loading = true;
-  fetch("/data/products.json").then((r) => r.json()).then((j) => {
+  fetch("/data/products.json?v=20261228sl").then((r) => r.json()).then((j) => {
     products = Array.isArray(j) ? j : (j.products || []); sync();
   }).catch(() => { loading = false; });
 }

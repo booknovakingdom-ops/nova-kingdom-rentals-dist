@@ -625,6 +625,9 @@ function promoFor(dateStr, amount) {
 // ── Setup & takedown fees (per unit) ─────────────────────────────
 // Highest fee in the order is charged in full; every additional unit is $25 less (never below $0).
 // Packages count each attraction inside them. Rush 42 covers Cascade + Quest (one fee).
+// BILLING amounts: they drive the multi-item discount, package swaps and the winter offer.
+// Customers see the bigger SHOWN amounts (owner relabel Dec 28, 2026, "don't change any overall
+// price"), so do NOT copy the shown amounts in here: totals would change.
 const SETUP_FEES = {
   "product-72-ft-obstacle-course": 149, "product-meltdown-challenge": 149,
   "product-crown-play-palace": 125, "product-crown-rush-42": 125,
@@ -656,6 +659,15 @@ function includedSetupFor(items) {
 // include. Negative = multi-item discount; positive only if a package swap adds a bigger unit.
 function setupAdjustmentFor(items) {
   return setupFeeFor(items).total - includedSetupFor(items);
+}
+// Display only: setup amount shown on the site for the same items (never used in totals).
+const PKG_SETUP_SHOWN = {
+  "pkg-family-kingdom": 350, "pkg-adventure-kingdom": 399, "pkg-rush-party": 499,
+  "pkg-royal-fun": 599, "pkg-royal-kingdom": 973, "pkg-full-kingdom-takeover": 1647,
+};
+const shownSetup = (fee) => (!fee ? 0 : fee < 75 ? 100 : fee < 100 ? 150 : fee === 100 ? 199 : 299);
+function shownSetupFor(items) {
+  return items.reduce((s, it) => s + (PKG_SETUP_SHOWN[it.id] || shownSetup(SETUP_FEES[unitId(it)])), 0);
 }
 function setupFeeFor(items) {
   const ids = new Set();
@@ -1523,7 +1535,7 @@ function makeFormSection(items, stats) {
       notes:                 formState.notes,
       selectedItems:         selectedSummary,
       subtotal:              formatMoney(subtotal),
-      setupTakedownFee:      setupFinal.units ? "Included in item prices (" + formatMoney(includedSetupFinal) + ")" + (setupAdjFinal ? (setupAdjFinal < 0 ? "; multi-item setup discount -" : "; setup adjustment +") + formatMoney(Math.abs(setupAdjFinal)) : "") + "; net setup & takedown " + formatMoney(setupFinal.total) + " for " + setupFinal.units + " unit" + (setupFinal.units !== 1 ? "s" : "") : "None",
+      setupTakedownFee:      setupFinal.units ? "Included in item prices (" + formatMoney(shownSetupFor(items)) + ")" + (setupAdjFinal ? (setupAdjFinal < 0 ? "; multi-item setup discount -" : "; setup adjustment +") + formatMoney(Math.abs(setupAdjFinal)) : "") + "; net setup & takedown " + formatMoney(shownSetupFor(items) + setupAdjFinal) + " for " + setupFinal.units + " unit" + (setupFinal.units !== 1 ? "s" : "") : "None",
       seasonalOffer:         promoFinal ? (promoFinal.type === "winter" ? "Winter Special 10% off: -" + formatMoney(winterDiscountFinal) : (promoFinal.games > 0 ? "Book summer early: " + promoFinal.games + " free lawn game(s) — confirm which" : "Summer early booking (order under $400 — no free games)")) : "None",
       // Delivery
       deliveryLookupSource:    hasDeliveryData ? "api" : "manual — api unavailable or address not entered",

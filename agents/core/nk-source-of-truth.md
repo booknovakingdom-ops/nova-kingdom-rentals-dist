@@ -34,14 +34,13 @@ Setup & takedown: INCLUDED in all website prices below (owner decision Dec 15, 2
   - Inflatable Foam Pit: $424 first hour (up to 30 kids), then $349/hr · 31–80 kids $674 first hour, then $599/hr · 80+ kids from $875 first hour, then $800/hr
   - Packages: Family Kingdom $973 · Adventure Kingdom $1,124 · Rush Party $1,173 · Royal Fun $2,026 · Royal Kingdom $2,666 · Full Kingdom Takeover $4,916
   - Multi-item: customer saves $25 on setup for each extra unit (highest fee counted in full) — the quote cart shows this as "Multi-item setup discount"
-  Setup & takedown amounts included in those prices (per unit):
-  - 72 ft Obstacle Course $149 · Meltdown Challenge $149 · Crown Play Palace $125 · Crown Rush 42 $125
-  - Crown Safari $100 · Nova Surf Slide $100 · Nova Reef Runner $100
-  - $99: Pirate Adventure, Island Combo with Pool
-  - $75: Cascade, Quest, Island Combo, Climber, Dino Combo, Ice Palace Combo, Dash, Inflatable Foam Pit
-  - $49: Axe Challenge, Kick Darts, Hoops Challenge
+  Setup & takedown amounts included in those prices (per unit). Owner relabel Dec 28, 2026: bigger setup amounts shown, item and package PRICES UNCHANGED (rental part is simply smaller):
+  - $299: Nova Electric Tropic (72 ft), Meltdown Challenge, Crown Play Palace, Crown Rush 42 (was $149 / $125)
+  - $199: Crown Safari, Nova Surf Slide, Nova Reef Runner (was $100)
+  - $150: Pirate Adventure, Island Combo with Pool, Cascade, Quest, Island Combo, Climber, Dino Combo, Ice Palace Combo, Dash, Inflatable Foam Pit (was $75 / $99)
+  - $100: Axe Challenge, Kick Darts, Hoops Challenge (was $49)
   - Multi-unit: highest fee charged in full; each additional unit $25 less (never below $0)
-  - Packages (setup included in package price): Family Kingdom $149 · Adventure Kingdom $174 · Rush Party $199 · Royal Fun $272 · Royal Kingdom $397 · Full Kingdom Takeover $672
+  - Packages (setup included in package price): Family Kingdom $350 · Adventure Kingdom $399 · Rush Party $499 · Royal Fun $599 · Royal Kingdom $973 · Full Kingdom Takeover $1,647
   - Tents: optional +$50 (10x10) / +$75 (10x20). Photo/360 booths & hosted foam parties: still included
   - Party Speaker (added Dec 19, 2026): $49 per day, microphone included, no setup fee. We own 2 — stereo pair $98/day. 120 W (270 W peak), Bluetooth/AUX/USB/microSD, mic + guitar 1/4" inputs, music-synced LED lights, up to 24 h battery, IPX5 splash-resistant. Listed under Event Essentials + cart add-on.
   - Large Party Speaker (added Dec 19, 2026): $79 per day, microphone included, no setup fee. 240 W RMS, Bluetooth 5.4/USB/AUX, 2 mic inputs (or mic + guitar), music-synced lights, up to 18 h battery, wheels + telescopic handle, IPX4. Owner: don't mention quantity or stereo pairing for this one.

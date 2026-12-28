@@ -28,19 +28,19 @@ def money(p):
 CATEGORIES = [
     {"slug": "bouncy-castle-rentals", "h1": "Bounce House & Combo Rentals",
      "slugs": ["crown-island-combo", "crown-dino-combo", "crown-ice-palace-combo", "crown-island-combo-with-pool", "crown-pirate-adventure", "crown-play-palace"],
-     "what": "bounce houses and bounce-and-slide combos", "fee": "Setup and takedown is $75 to $125 per inflatable, and each extra item is $25 less."},
+     "what": "bounce houses and bounce-and-slide combos", "fee": "Setup and takedown is $150 to $299 per inflatable, and each extra item is $25 less."},
     {"slug": "obstacle-course-rentals", "h1": "Obstacle Course Rentals",
      "slugs": ["crown-dash", "crown-quest", "crown-safari", "nova-reef-runner", "crown-rush-42", "72-ft-obstacle-course"],
-     "what": "inflatable obstacle courses", "fee": "Setup and takedown is $75 to $150 per item, and each extra item is $25 less."},
+     "what": "inflatable obstacle courses", "fee": "Setup and takedown is $150 to $299 per item, and each extra item is $25 less."},
     {"slug": "interactive-game-rentals", "h1": "Interactive Game Rentals",
      "slugs": ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge", "crown-climber", "meltdown-challenge"],
-     "what": "interactive inflatable games", "fee": "Setup and takedown is $35 per game ($75 for Crown Climber, $150 for Meltdown Challenge), and each extra item is $25 less."},
+     "what": "interactive inflatable games", "fee": "Setup and takedown is $100 per game ($150 for Crown Climber, $299 for Meltdown Challenge), and each extra item is $25 less."},
     {"slug": "water-slide-rentals", "h1": "Water Slide Rentals",
      "slugs": ["crown-cascade", "nova-surf-slide"],
-     "what": "inflatable water slides", "fee": "Setup and takedown is $75 to $100 per slide, and each extra item is $25 less."},
+     "what": "inflatable water slides", "fee": "Setup and takedown is $150 to $199 per slide, and each extra item is $25 less."},
     {"slug": "foam-party-rentals", "h1": "Foam Party Rentals",
      "slugs": ["kids-foam-party", "inflatable-foam-pit"],
-     "what": "foam parties and the inflatable foam pit", "fee": "Hosted foam parties include setup by our team; the Inflatable Foam Pit has a $75 setup and takedown fee."},
+     "what": "foam parties and the inflatable foam pit", "fee": "Hosted foam parties include setup by our team; the Inflatable Foam Pit has a $150 setup and takedown fee."},
     {"slug": "photo-booth-rentals", "h1": "Photo & Video Booth Rentals",
      "slugs": ["360-video-booth", "mirror-photo-booth"],
      "what": "360 video booth and mirror photo booth rentals", "fee": "An operator or attendant, setup and takedown are included with both booths."},
@@ -116,10 +116,10 @@ def main():
     faq = [
         {"question": "How much are bouncy castle and inflatable rentals?",
          "answer": "Bounce houses and combos: " + line(["crown-island-combo", "crown-dino-combo", "crown-ice-palace-combo", "crown-island-combo-with-pool", "crown-pirate-adventure", "crown-play-palace"]) +
-                   ". Setup and takedown is $75 to $125 per inflatable, with $25 less for each extra item."},
+                   ". Setup and takedown is $150 to $299 per inflatable, with $25 less for each extra item."},
         {"question": "How much are obstacle course and water slide rentals?",
          "answer": "Obstacle courses: " + line(["crown-dash", "crown-quest", "crown-safari", "nova-reef-runner", "crown-rush-42", "72-ft-obstacle-course"]) +
-                   ". Water slides: " + line(["crown-cascade", "nova-surf-slide"]) + ". Setup and takedown is $75 to $150 per item."},
+                   ". Water slides: " + line(["crown-cascade", "nova-surf-slide"]) + ". Setup and takedown is $150 to $299 per item."},
         {"question": "How much are games, foam parties and photo booths?",
          "answer": "Interactive games: " + line(["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge", "crown-climber", "meltdown-challenge"]) +
                    ". Foam parties: " + line(["kids-foam-party", "inflatable-foam-pit"]) +

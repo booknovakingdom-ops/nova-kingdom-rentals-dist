@@ -135,7 +135,7 @@ function build(cat) {
     if (g.essentials) { cards += tc.map(galleryCard).join(""); sub = "Chairs and tables are priced each; delivery is quoted with your order."; }
     if (g.lawn) { cards = data.lawn.map(lawnCard).join(""); sub = "Individual games from $30 (Cornhole and Giant Connect 4 $45), or packages: 5 games $175, 10 games $250, all 12 games $280."; }
     if (g.packages) { cards = data.packages.map(packageCard).join(""); sub = "Bundle and save — each package lists its setup & takedown fee."; }
-    if (g.id === "inflatables") sub = "Setup & takedown $75–$125 per inflatable; each extra item is $25 less.";
+    if (g.id === "inflatables") sub = "Setup & takedown $150–$299 per inflatable; each extra item is $25 less.";
     if (g.id === "tents") sub = "Optional setup & takedown +$50 (10x10) or +$75 (10x20).";
     if (!cards) return;
     const gridClass = g.lawn ? "lawn-games-grid" : g.packages ? "package-grid" : "nk-all-grid";
@@ -373,7 +373,7 @@ function wireFilter(sec) {
 function load() {
   if (data || loading) return; loading = true;
   const get = (u) => fetch(u).then((r) => r.json());
-  Promise.all([get("/data/products.json"), get("/data/packages.json"), get("/data/tablesAndChairs.json"), get("/data/lawnGames.json")])
+  Promise.all([get("/data/products.json?v=20261228sl"), get("/data/packages.json?v=20261228sl"), get("/data/tablesAndChairs.json"), get("/data/lawnGames.json")])
     .then(([products, packages, tc, lawn]) => {
       data = { products: Array.isArray(products) ? products : products.products || [], packages, tc: tc.items || [], lawn: Array.isArray(lawn) ? lawn : lawn.games || [] };
       sync(); homeSync();
