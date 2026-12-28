@@ -66,7 +66,7 @@ const CAT_PAGES = {
 const CAT_URL = { future: "/future-add-ons",
   inflatables: "/bouncy-castle-rentals", obstacle: "/obstacle-course-rentals", water: "/water-slide-rentals",
   games: "/interactive-game-rentals", foam: "/foam-party-rentals", booths: "/photo-booth-rentals",
-  dance: "/rentals/led-dance-floor", tents: "/tent-rentals", tables: "/table-and-chair-rentals",
+  essentials: "/tables-and-chairs", dance: "/rentals/led-dance-floor", tents: "/tent-rentals", tables: "/table-and-chair-rentals",
   lawn: "/lawn-game-rentals", power: "/rentals/generator", speaker: "/rentals/party-speaker", carpet: "/rentals/red-carpet-stanchion-set", packages: "/party-packages",
 };
 const curCat = () => CAT_PAGES[location.pathname.replace(/^\/+|\/+$/g, "")] || null;
@@ -157,13 +157,10 @@ const HOME_ROWS = [
   { g: "games", title: "Interactive Games", slugs: ["meltdown-challenge", "crown-axe-challenge", "crown-kick-darts", "crown-climber", "nova-hoops-challenge"] },
   { g: "foam", title: "Foam Parties", slugs: ["kids-foam-party", "inflatable-foam-pit"] },
   { g: "booths", title: "Photo & Video Booths", slugs: ["360-video-booth", "mirror-photo-booth", "gold-camera-photo-booth-enclosure"] },
-  { g: "dance", title: "LED Dance Floor", slugs: ["led-dance-floor"] },
-  { g: "tents", title: "Tents", slugs: ["10x10-pop-up-tent", "10x20-pole-tent"] },
-  { g: "tables", title: "Tables & Chairs", tc: true },
+  // Event Essentials: chairs & tables first, then tents, then the LED dance floor (owner request Dec 28)
+  { g: "essentials", title: "Event Essentials", tc: true, slugs: ["10x10-pop-up-tent", "10x20-pole-tent", "led-dance-floor", "party-speaker", "large-party-speaker", "red-carpet-stanchion-set"] },
   { g: "lawn", title: "Lawn Games", lawn: true },
   { g: "power", title: "Generator", slugs: ["generator"] },
-  { g: "speaker", title: "Party Speakers", slugs: ["party-speaker", "large-party-speaker"] },
-  { g: "carpet", title: "Red Carpet & Stanchions", slugs: ["red-carpet-stanchion-set"] },
   { g: "packages", title: "Party Packages", packages: true },
   { g: "future", title: "Future Lineup — Coming Soon", future: true },
 ];
@@ -186,6 +183,7 @@ const FUTURE = [
 ];
 const EXTRA_LINKS = [
   ["All Rentals & Prices", "/all-rentals"],
+  ["Tents", "/tent-rentals"], ["LED Dance Floor", "/rentals/led-dance-floor"], ["Tables & Chairs", "/table-and-chair-rentals"], ["Party Speakers", "/rentals/party-speaker"], ["Red Carpet & Stanchions", "/rentals/red-carpet-stanchion-set"],
   ["Concession Rentals (ask us)", "/contact"], ["Service Areas", "/service-areas"],
 ];
 const HOME_CSS = `
@@ -251,7 +249,11 @@ function rowCards(r, bySlug) {
   if (r.future) return FUTURE.map((f) => simpleCard(f[0], f[2] ? "$" + f[2].toLocaleString("en-CA") : "Price coming soon", f[1], "/future-add-ons", f[3] || (f[2] ? "Advance booking price" : "Coming soon")));
   if (r.lawn) return data.lawn.map((g) => simpleCard(g.name, /cornhole|connect/i.test(g.name) ? "$45" : "$30", g.image, "/lawn-game-rentals"));
   let out = (r.slugs || []).map((x) => bySlug[x]).filter(Boolean).map((p) => simpleCard(p.name, p.price.split(" (")[0], p.image, "/rentals/" + p.slug, /coming soon/i.test(p.status || "") ? "Coming soon" : ""));
-  if (r.tc) out = out.concat(data.tc.filter((i) => !/tent|dance floor/i.test(i.name)).map((i) => simpleCard(i.name, i.price.split(" ·")[0], i.image, "/table-and-chair-rentals")));
+  if (r.tc) {
+    const tc = data.tc.filter((i) => !/tent|dance floor|speaker|carpet/i.test(i.name));
+    const chairs = tc.filter((i) => /chair/i.test(i.name)), rest = tc.filter((i) => !/chair/i.test(i.name));
+    out = chairs.concat(rest).map((i) => simpleCard(i.name, i.price.split(" ·")[0], i.image, "/table-and-chair-rentals")).concat(out);
+  }
   return out;
 }
 
