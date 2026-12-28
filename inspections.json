@@ -478,7 +478,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-19T20:23:05Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=67IL_x4lUG-mJL6_bFL22A&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=SwP6ssASaM8cPfYYvq68Qw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -616,13 +616,15 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-15T14:00:00Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=mFwef4F18zQ3ZPJtDzohFA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=CngayTdbYFLqHHXl8ELibA&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [],
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
   "url": "https://novakingdomrentals.com/360-video-booth-rental-hubbards-ns",
   "userCanonical": "https://novakingdomrentals.com/360-video-booth-rental-hubbards-ns",
   "verdict": "PASS"
@@ -1510,13 +1512,13 @@
   "verdict": "PASS"
  },
  "https://novakingdomrentals.com/all-rentals": {
-  "coverageState": "Discovered - currently not indexed",
-  "crawledAs": "CRAWLING_USER_AGENT_UNSPECIFIED",
+  "coverageState": "URL is unknown to Google",
+  "crawledAs": null,
   "googleCanonical": null,
   "indexingState": "INDEXING_STATE_UNSPECIFIED",
   "inspected": "2026-12-28",
   "lastCrawlTime": null,
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=9bmRZadKElBtEknPdu8fsQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=zEXLXoVRgurh7bNok-yQOg&utm_medium=link&utm_source=api",
   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
   "problems": [
    "gsc-not-indexed"
@@ -1524,9 +1526,7 @@
   "richResultsIssues": [],
   "richResultsVerdict": null,
   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/all-rentals",
   "userCanonical": null,
   "verdict": "NEUTRAL"
@@ -1760,13 +1760,15 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-30T14:38:12Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=PVdMsYihR7tCJPZL3QrPmw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=TOdWyywMCyI07CkS37BnSQ&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [],
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
   "url": "https://novakingdomrentals.com/bouncy-castle-rentals-bathurst-nb",
   "userCanonical": "https://novakingdomrentals.com/bouncy-castle-rentals-bathurst-nb",
   "verdict": "PASS"
@@ -1800,7 +1802,7 @@
   "indexingState": "INDEXING_STATE_UNSPECIFIED",
   "inspected": "2026-12-28",
   "lastCrawlTime": null,
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=UiB7TUNeS4RHg9kfc_8QHg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=7OIk7C2VwbqJPW5aOc_EAA&utm_medium=link&utm_source=api",
   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
   "problems": [
    "gsc-not-indexed"
@@ -2520,7 +2522,7 @@
   "indexingState": "INDEXING_STATE_UNSPECIFIED",
   "inspected": "2026-12-28",
   "lastCrawlTime": null,
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=xHwQzyRoUTh0rYNem8OkGQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=u5bbe7SgwY8Yup3ElDo2dQ&utm_medium=link&utm_source=api",
   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
   "problems": [
    "gsc-not-indexed"
@@ -2990,7 +2992,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-24T11:52:22Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=DMmpTpdnvVbGHKcMD2-_Sw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=VxgYMZ-fmV_7ij-c8RZUVg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -3356,7 +3358,7 @@
   "indexingState": "BLOCKED_BY_META_TAG",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T20:47:30Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=y31zYenSCy9BTJCuHYcnZg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=AHxLDyY8fJc7n0WnOWVd8g&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [
    "gsc-noindex"
@@ -3364,9 +3366,7 @@
   "richResultsIssues": [],
   "richResultsVerdict": null,
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/chair-rentals-alberton-pei",
   "userCanonical": "https://novakingdomrentals.com/chair-rentals-alberton-pei",
   "verdict": "NEUTRAL"
@@ -3400,7 +3400,7 @@
   "indexingState": "BLOCKED_BY_META_TAG",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T20:44:30Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=LZB0xNGOVQ4ODG2ggOn9lQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=4lIPLKUIBJ_85cu4VtthGw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [
    "gsc-noindex"
@@ -3624,7 +3624,7 @@
   "indexingState": "BLOCKED_BY_META_TAG",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T21:12:09Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=Jmvfe2uCtcIxfGdoUn_dtg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=DCxkF3xJYafcotFRSOUndg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [
    "gsc-noindex"
@@ -3632,7 +3632,9 @@
   "richResultsIssues": [],
   "richResultsVerdict": null,
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [],
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
   "url": "https://novakingdomrentals.com/chair-rentals-campbellton-nb",
   "userCanonical": "https://novakingdomrentals.com/chair-rentals-campbellton-nb",
   "verdict": "NEUTRAL"
@@ -3912,7 +3914,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T21:00:01Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=f3KUzDD1y-NTsJQ1Aja5pw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=zCUC2uiyh7AEX-WoUHj93A&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -5056,13 +5058,15 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-21T11:00:47Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=52f3Id8djvktaRsM5qXcBQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=xGj47m1kNXgawUptJrdiiw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [],
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
   "url": "https://novakingdomrentals.com/contact",
   "userCanonical": "https://novakingdomrentals.com/contact",
   "verdict": "PASS"
@@ -5114,7 +5118,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-28T04:29:50Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=M5ixBjEcR1oXTB663-VNmg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=8ufvOA2GoqFP6Lx92LbgrQ&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -5602,7 +5606,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-06T04:44:19Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=na-xNYdvKfiDjurTM-mu6Q&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=K6002pWdhZnqoMCskyWkGQ&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -6770,7 +6774,7 @@
   "indexingState": "INDEXING_STATE_UNSPECIFIED",
   "inspected": "2026-12-28",
   "lastCrawlTime": null,
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=vaNqimrTQs4pau_bkoWYTA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=vrdxN9FiOV2yuhkSG5NUnA&utm_medium=link&utm_source=api",
   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
   "problems": [
    "gsc-not-indexed"
@@ -7004,7 +7008,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T20:43:40Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=7WgUQSyBNaiSygvl2mYTmQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=hf7zAPoeO06VENn77uksjQ&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -7560,15 +7564,13 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-22T18:49:49Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=dMi_9n-xQvYqU_YG1MQwKA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=m-31egUmKVZtOl4pQY2L5A&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/future-attractions-chipman-nb",
   "userCanonical": "https://novakingdomrentals.com/future-attractions-chipman-nb",
   "verdict": "PASS"
@@ -7734,7 +7736,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-17T07:24:35Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=_riPRUtDqvajeZdm-wpLSQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=LW3aYWLOhnsT-KJ-e6P7fw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -8398,13 +8400,15 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-25T15:30:18Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=ZR_xqmBTv4_N-wS8s2CXOA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=VVDY9xIch2fF-Xoorffj4Q&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [],
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
   "url": "https://novakingdomrentals.com/future-attractions-inverness-ns",
   "userCanonical": "https://novakingdomrentals.com/future-attractions-inverness-ns",
   "verdict": "PASS"
@@ -9418,7 +9422,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T21:12:06Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=mu4lkJahb8mnvzRtv6AJSw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=ST22CasPaiRj3gGDl3Lz6Q&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -9692,7 +9696,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T21:26:42Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=JwIOb6Ehkw8guhBbRo_F6w&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=LUlcRr6rYkE8Rsehl5F4qg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -11576,7 +11580,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-06T03:52:43Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=P6TcSngUmgnFfPod5HGC3w&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=Tle6E74uvLxpPJX0Btq23A&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -12334,7 +12338,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-04T21:43:47Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=KvL7RnGun_xXRmZUIWTT3Q&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=9LDDtAEue3Sv2uFkLDiqtg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -12376,7 +12380,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-04T21:13:51Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=-QjYzYD8DuQ9Tn5wML0RZw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=_-LN5CLiSKaxFZindMdxHw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -14338,7 +14342,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-09T08:31:02Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=O5WSncguA8vj9NPwyk9Wlg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=rmRatDNpG9Ob-dFAjzvzOQ&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -16400,13 +16404,15 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-11T09:09:08Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=tDXeckDH4j78Jai96bEHbA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=evDcQ3MD92os0lF_4NchHQ&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [],
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
   "url": "https://novakingdomrentals.com/led-dance-floor-rental-digby-ns",
   "userCanonical": "https://novakingdomrentals.com/led-dance-floor-rental-digby-ns",
   "verdict": "PASS"
@@ -16636,15 +16642,13 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-15T09:57:54Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=ofZ9av50WrV_Y75USEXvEw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=814EUb5BVsM7XuodOS2QeQ&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/led-dance-floor-rental-fredericton-nb",
   "userCanonical": "https://novakingdomrentals.com/led-dance-floor-rental-fredericton-nb",
   "verdict": "PASS"
@@ -17706,7 +17710,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-11T07:28:51Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=RRwYhrBpCQpQV65TTaDUoQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=Z8adO3BYatF7nKs7Ljb1WA&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -18606,7 +18610,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-11T14:40:50Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=XWDtMCtZz0v7tM9DponRkw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=s89RWsjWyeoKVzzVMfFH_Q&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -19204,7 +19208,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-13T09:45:25Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=uNIV3Y0-KCMQfKBQYzdg1Q&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=M-PKJ0ITbf3G5oekNviUAg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -19764,7 +19768,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-17T02:31:06Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=t7u2MXZaYkm-5FxQ-_3GvQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=XMeEpj8x_Nhduy6he7Ndxg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -20158,7 +20162,7 @@
   "indexingState": "BLOCKED_BY_META_TAG",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T22:06:57Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=7BuOZ3RQvW5VGOXl9PWRkA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=AlYJEV9ByYhnCz4Lb9S4hQ&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [
    "gsc-noindex"
@@ -20166,9 +20170,7 @@
   "richResultsIssues": [],
   "richResultsVerdict": null,
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/party-rentals-crapaud-pei",
   "userCanonical": "https://novakingdomrentals.com/404",
   "verdict": "NEUTRAL"
@@ -20922,7 +20924,7 @@
   "indexingState": "BLOCKED_BY_META_TAG",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T20:07:53Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=4XfYlEA4V268b-CT0BTC0g&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=DNRjhI34ep-purcFePSovw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [
    "gsc-noindex"
@@ -21026,7 +21028,7 @@
   "indexingState": "BLOCKED_BY_META_TAG",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T21:42:38Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=LZEvW2iH8PtzhDUpTvECHA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=8bHry5Rh8lMGqsgSnA9yNg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [
    "gsc-noindex"
@@ -21420,15 +21422,13 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-15T05:54:51Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=s-Jy9p8Ozuw5NQIGpNNUYQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=QVdIQ-ajUHKJ9-aVQD8yHw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/party-rentals-neguac-nb",
   "userCanonical": "https://novakingdomrentals.com/party-rentals-neguac-nb",
   "verdict": "PASS"
@@ -21526,7 +21526,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T22:08:33Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=LvcMkLsT2T_7faCt14VBzA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=EqMW8ZFHz7TzBX0tlXYGYQ&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -23100,7 +23100,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-05T07:49:54Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=S8mpH6AMhrEw_UCbZatkOA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=T0Ka3U1owlFBJ_1J57X0Gg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -23140,7 +23140,7 @@
   "indexingState": "INDEXING_STATE_UNSPECIFIED",
   "inspected": "2026-12-28",
   "lastCrawlTime": null,
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=nSKq878Fhbfe0ZEp48oo7A&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=vfgYtOe3RT-39JK2LVWodw&utm_medium=link&utm_source=api",
   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
   "problems": [
    "gsc-not-indexed"
@@ -23182,7 +23182,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-19T23:19:46Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=rRFoPunndLWzguNieGC74w&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=gEehSdc5nNSlltcpXWyIbw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -23884,7 +23884,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-16T12:09:50Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=JpxZHWymOBm9pT0XNJOHWw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=W4o3UCsYw8oSMAXIiyInmA&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24542,7 +24542,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-24T00:06:58Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=SA_g4y00Gc4nLxmR5E2SzQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=wa56ajp22-Q3yTvjYLiz7g&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24562,7 +24562,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-10-30T05:58:42Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=Ttx_x5hdE2teF5VbjPdsQA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=pIHtZxJFj0uLXBPdHMlNhg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24582,7 +24582,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-23T02:03:01Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=FO-V6vVSVKky9soKgNjpvw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=bFZD-3FbVEgKvFpF5uDW7g&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24602,7 +24602,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-17T07:54:13Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=1ZFGf9G0pcVThpNeQMhnUg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=i5kGrQVFPgfwaCw2OHMmZA&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24622,15 +24622,13 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T21:50:23Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=j_8iO4MwV6nZVUk6K2gcdg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=SaO3CUN9u-7H74mqkBJoJw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/rentals/10x20-pole-tent",
   "userCanonical": "https://novakingdomrentals.com/rentals/10x20-pole-tent",
   "verdict": "PASS"
@@ -24642,7 +24640,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-27T20:35:49Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=ffMYnC6DahznQBj18EkUPw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=wGNFWxFbMY14t5kF0IZpqA&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24660,7 +24658,7 @@
   "indexingState": "BLOCKED_BY_META_TAG",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T02:13:07Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=AepltK9tzP3wRmui6wDN3g&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=ZoAQ_NrdBSk5uL2VerOlMA&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [
    "gsc-noindex"
@@ -24668,7 +24666,9 @@
   "richResultsIssues": [],
   "richResultsVerdict": null,
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [],
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
   "url": "https://novakingdomrentals.com/rentals/72-ft-obstacle-course",
   "userCanonical": "https://novakingdomrentals.com/404",
   "verdict": "NEUTRAL"
@@ -24680,7 +24680,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-17T20:27:18Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=xZU1l3EK23sCN1hAu5MdBA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=J5-0IQbe58RPQkh7sAQoPQ&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24700,7 +24700,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-12T21:15:46Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=9QhNQMwk-n9JWhbpu5MQdA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=guQvixhYEA27JF7QoeZS9g&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24720,7 +24720,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-21T19:24:10Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=Z8ZD_2lZ2aNde_oXH76s3Q&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=2jGPscshArtcclyYsTvHwg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24738,7 +24738,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-05T17:10:55Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=6Z9cSoYpVaUpxCkX8mLyXw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=8cb600DGA2bESET2pb2J9g&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24758,7 +24758,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-15T06:58:51Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=5w3PhZbR1VXvZmZ37ThQNA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=J2JQZCEH47-4N_fr83Bxyw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24778,7 +24778,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-24T06:34:44Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=ap9ipSYpV6ZDVISapxJCkA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=jwI3LJ9UYDm3SfL2KdfJow&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24798,7 +24798,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-22T13:51:39Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=-zLcym0UQPO1Vlfu9WsrrQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=9dG9OI2tWfD4479thV1U0Q&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24818,7 +24818,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-17T05:58:44Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=pHxxHsKoOQlvkxzJu2JlJA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=yZ07ogDyN7c-voPfgQWszw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24838,27 +24838,25 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-11T14:09:33Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=bjE3MBvni6ovRY3Xa5tAig&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=OdsGe5YYMtmeF0aIJwLnNQ&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/rentals/crown-kick-darts",
   "userCanonical": "https://novakingdomrentals.com/rentals/crown-kick-darts",
   "verdict": "PASS"
  },
  "https://novakingdomrentals.com/rentals/crown-pirate-adventure": {
-  "coverageState": "Discovered - currently not indexed",
-  "crawledAs": "CRAWLING_USER_AGENT_UNSPECIFIED",
+  "coverageState": "URL is unknown to Google",
+  "crawledAs": null,
   "googleCanonical": null,
   "indexingState": "INDEXING_STATE_UNSPECIFIED",
   "inspected": "2026-12-28",
   "lastCrawlTime": null,
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=A1JqELDFo9r2pYN-dmO4zg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=SwdojVFYraWNAMSTzhpcqw&utm_medium=link&utm_source=api",
   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
   "problems": [
    "gsc-not-indexed"
@@ -24866,9 +24864,7 @@
   "richResultsIssues": [],
   "richResultsVerdict": null,
   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/rentals/crown-pirate-adventure",
   "userCanonical": null,
   "verdict": "NEUTRAL"
@@ -24900,7 +24896,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-12T21:07:32Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=YXJ2ECvZcW6tFLgaISevEw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=ChHO4732hA3zDMkhXuSIRg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24918,7 +24914,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-27T19:43:21Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=QcWgFId2B0ZolQvtKwvSBw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=WbpOk_xF3AkXHZZ4bB4gug&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -24938,13 +24934,15 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-05T17:56:32Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=tXYrso98NWWfgb81i_EONQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=iturexamNlceCh9dFu3bRg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [],
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
   "url": "https://novakingdomrentals.com/rentals/crown-safari",
   "userCanonical": "https://novakingdomrentals.com/rentals/crown-safari",
   "verdict": "PASS"
@@ -24956,13 +24954,15 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-05T18:03:41Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=qlgbulDxtYEmOvvvzc77Jg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=hiPrITK1L4EPgSlPmO1qtA&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [],
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
   "url": "https://novakingdomrentals.com/rentals/generator",
   "userCanonical": "https://novakingdomrentals.com/rentals/generator",
   "verdict": "PASS"
@@ -24974,13 +24974,15 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-15T04:47:32Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=XwPcy3KdhK8vs7Oa5nJIsA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=a-O1LkWAsHnl6XsR33BE3A&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [],
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
   "url": "https://novakingdomrentals.com/rentals/gold-camera-photo-booth-enclosure",
   "userCanonical": "https://novakingdomrentals.com/rentals/gold-camera-photo-booth-enclosure",
   "verdict": "PASS"
@@ -24992,7 +24994,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T08:52:26Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=lgjeINaM18YAlrATdgUejQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=yo_Gnzs_BG4bDPFxoLA0wg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [
    "gsc-structured-data"
@@ -25003,9 +25005,7 @@
   ],
   "richResultsVerdict": "FAIL",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/rentals/inflatable-foam-pit",
   "userCanonical": "https://novakingdomrentals.com/rentals/inflatable-foam-pit",
   "verdict": "PASS"
@@ -25035,7 +25035,7 @@
   "indexingState": "INDEXING_STATE_UNSPECIFIED",
   "inspected": "2026-12-28",
   "lastCrawlTime": null,
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=o9-OPKYnb8yVNBPpX8FNXQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=m1Bk-he7Mn-tfsY4cF66AA&utm_medium=link&utm_source=api",
   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
   "problems": [
    "gsc-not-indexed"
@@ -25057,13 +25057,15 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-13T00:26:24Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=ssBtTUclfGoaQyWJpwZG0A&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=DiElDCCWChsv8KHH1Xb4NQ&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [],
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
   "url": "https://novakingdomrentals.com/rentals/led-dance-floor",
   "userCanonical": "https://novakingdomrentals.com/rentals/led-dance-floor",
   "verdict": "PASS"
@@ -25075,7 +25077,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-26T10:21:39Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=zAzXwor6RnCPXSN_zXHxWg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=-7kTdWVGUYrHTpsq5xYscw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -25095,7 +25097,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-19T06:04:17Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=8I00G9MNLxbQbBCudUsoWQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=pZdN7_KnNjFYlh4KdKItZg&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -25115,15 +25117,13 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-11T13:44:08Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=MtjzO2VblS1k-9ssK6jHsQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=MM8mp-Z-LaSy-c2ilTi3pw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/rentals/nova-hoops-challenge",
   "userCanonical": "https://novakingdomrentals.com/rentals/nova-hoops-challenge",
   "verdict": "PASS"
@@ -25135,7 +25135,7 @@
   "indexingState": "BLOCKED_BY_META_TAG",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T21:47:50Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=IwT4CRP2fWIZsOj6q0vsvg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=JQSuzDKhsnlQNSFdPveqVw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [
    "gsc-noindex"
@@ -25157,7 +25157,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-11T13:19:00Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=prBuzc20o-Hz46tlM7KBHA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=69l0Mze_0c6yM5XFBZVL_Q&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -25177,7 +25177,7 @@
   "indexingState": "INDEXING_STATE_UNSPECIFIED",
   "inspected": "2026-12-28",
   "lastCrawlTime": null,
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=Bicnrv72O4qYntpQjT0qFg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=fWFCkjARj4LGvxEGhr_6cw&utm_medium=link&utm_source=api",
   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
   "problems": [
    "gsc-not-indexed"
@@ -25199,7 +25199,7 @@
   "indexingState": "INDEXING_STATE_UNSPECIFIED",
   "inspected": "2026-12-28",
   "lastCrawlTime": null,
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=Mp0eEJhHGaOoIM97IbLLmg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=fP66j6vXUenXVG4pmF4wng&utm_medium=link&utm_source=api",
   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
   "problems": [
    "gsc-not-indexed"
@@ -25221,7 +25221,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-17T02:57:55Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=nMQum-Hi_9g0tpUqFD2gxQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=b6bg7dj4dwEAYzKu14umyA&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -25381,15 +25381,13 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-22T20:17:43Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=BNKOPD5IZSsgheRLOISB4Q&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=cj2NylIkul-8_qsCwSJ42A&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/service-areas",
   "userCanonical": "https://novakingdomrentals.com/service-areas",
   "verdict": "PASS"
@@ -25615,7 +25613,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-08T18:45:03Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=zDIiftKq7Y50dCGaErD2SA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=BspdJ54ugiyMWOdoz6G9-Q&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -26105,7 +26103,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-09T07:06:54Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=Ox4oU9fZRP_1fw99Kc8rkw&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=BVBFQoyjPSiXzOGuLqEB4g&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -26429,15 +26427,13 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T21:10:51Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=lmskj-qsnRtU6SuyGagMoA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=28aX4WhZbRCcYhUeh0nUVA&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/table-rentals-berwick-ns",
   "userCanonical": "https://novakingdomrentals.com/table-rentals-berwick-ns",
   "verdict": "PASS"
@@ -26449,7 +26445,7 @@
   "indexingState": "INDEXING_STATE_UNSPECIFIED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-08-17T01:10:59Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=9t8OuepI7yDFLr0dfON1RA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=qMgFRiqbUvMo-6yuaLz36Q&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [
    "gsc-not-indexed"
@@ -26471,7 +26467,7 @@
   "indexingState": "BLOCKED_BY_META_TAG",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-16T21:44:44Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=V8o-ZO1is5Pdi75EjnUqRQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=BC3vIA2Fm6MoLeT6np9wiQ&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [
    "gsc-noindex"
@@ -26493,7 +26489,7 @@
   "indexingState": "INDEXING_STATE_UNSPECIFIED",
   "inspected": "2026-12-28",
   "lastCrawlTime": null,
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=k-9okWxUgyIU4Ys9ODNXCQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=YDqBd8gw0CnRZyPjgQA7Fg&utm_medium=link&utm_source=api",
   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
   "problems": [
    "gsc-not-indexed"
@@ -26515,13 +26511,15 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-23T22:22:31Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=CorVmAi2Bb6doi4New8BWg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=UIJcnIfhqxGhFGtS7kv8og&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [],
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
   "url": "https://novakingdomrentals.com/tent-rentals",
   "userCanonical": "https://novakingdomrentals.com/tent-rentals",
   "verdict": "PASS"
@@ -26533,15 +26531,13 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-14T05:49:51Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=tWghmyP1XPyCuQGN3TXxBQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=DRSvjGXA52uNzRwjmqY69A&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/tent-rentals-kentville-ns",
   "userCanonical": "https://novakingdomrentals.com/tent-rentals-kentville-ns",
   "verdict": "PASS"
@@ -26553,7 +26549,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-12-07T06:02:18Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=TprDanJFDhf_RVqoOhYprA&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=F0JZ4otQQr84_dt2JLOoqw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -26573,15 +26569,13 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-15T21:57:50Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=K8W62T_itlryJR6cJtq2Tg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=MizbZAH0TI24V3F_2gyo9w&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
   "richResultsVerdict": "PASS",
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [
-   "https://novakingdomrentals.com/sitemap.xml"
-  ],
+  "sitemaps": [],
   "url": "https://novakingdomrentals.com/water-slide-rentals-antigonish-ns",
   "userCanonical": "https://novakingdomrentals.com/water-slide-rentals-antigonish-ns",
   "verdict": "PASS"
@@ -26593,7 +26587,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-11-14T05:28:24Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=Fjqy7wPPpRTzV4yvfVsOLg&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=qjgYE_6FsuimtW56m5YK4A&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [],
   "richResultsIssues": [],
@@ -26613,7 +26607,7 @@
   "indexingState": "INDEXING_ALLOWED",
   "inspected": "2026-12-28",
   "lastCrawlTime": "2026-10-12T13:03:08Z",
-  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=o47jQLOfiNu7XWPJ04WSkQ&utm_medium=link&utm_source=api",
+  "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:novakingdomrentals.com&id=rEB71c1E9dDLvbrTMEZQRw&utm_medium=link&utm_source=api",
   "pageFetchState": "SUCCESSFUL",
   "problems": [
    "gsc-not-indexed"
@@ -26621,7 +26615,9 @@
   "richResultsIssues": [],
   "richResultsVerdict": null,
   "robotsTxtState": "ALLOWED",
-  "sitemaps": [],
+  "sitemaps": [
+   "https://novakingdomrentals.com/sitemap.xml"
+  ],
   "url": "https://novakingdomrentals.com/water-slide-rentals-o-leary-pei",
   "userCanonical": "https://novakingdomrentals.com/water-slide-rentals-o-leary-pei",
   "verdict": "NEUTRAL"
