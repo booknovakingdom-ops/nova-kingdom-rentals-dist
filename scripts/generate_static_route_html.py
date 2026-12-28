@@ -759,6 +759,56 @@ def other_town_links(page: dict[str, Any]) -> list[tuple[str, str]]:
     return _TOWN_RING.get(page.get("slug", ""), [])
 
 
+def refresh_auto_tables(pages, products, packages) -> None:
+    """Guide tables marked {"auto": "products"|"packages", "slugs"/"names": [...]} always show the
+    current name and price from the data files, so a price change never leaves an old price behind."""
+    by_slug = {p["slug"]: p for p in products}
+    by_name = {p["name"]: p for p in packages}
+    for page in pages:
+        for sec in page.get("sections", []):
+            t = sec.get("table") or {}
+            if t.get("auto") == "products":
+                for row, slug in zip(t["rows"], t["slugs"]):
+                    row[0], row[1] = by_slug[slug]["name"], by_slug[slug]["price"]
+            elif t.get("auto") == "packages":
+                for row, name in zip(t["rows"], t["names"]):
+                    row[0], row[1] = name, by_name[name]["price"]
+
+
+def render_guide_sections(page: dict[str, Any]) -> str:
+    """Long-form guide sections (same content the app renders from page.sections)."""
+    out = []
+    for s in page.get("sections", []):
+        out.append(f'<h2>{h(s["heading"])}</h2>' + "".join(f"<p>{h(p)}</p>" for p in s.get("body", [])))
+        t = s.get("table")
+        if t:
+            out.append('<div class="seo-guide-table"><table><thead><tr>' + "".join(f'<th scope="col">{h(c)}</th>' for c in t["head"])
+                       + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{h(c)}</td>" for c in r) + "</tr>" for r in t["rows"])
+                       + "</tbody></table></div>")
+        if s.get("list"):
+            out.append(render_list(s["list"]))
+        if s.get("links"):
+            out.append('<p class="seo-guide-links">' + " ".join(f'<a href="{h(l["href"])}">{h(l["label"])}</a>' for l in s["links"]) + "</p>")
+    if out and page.get("updated"):
+        out.insert(0, f'<p class="seo-guide-updated">Updated {h(page["updated"])}</p>')
+    return "".join(out)
+
+
+def article_schema(page: dict[str, Any], image: str) -> dict[str, Any]:
+    """Article schema for planning guides (author/publisher = the business)."""
+    url = route_url(f"/{page['slug']}")
+    data = {
+        "@context": "https://schema.org", "@type": "Article", "headline": page["h1"][:110],
+        "description": page["metaDescription"], "image": image if image.startswith("http") else BASE_URL + image,
+        "author": {"@type": "Organization", "name": "Nova Kingdom Rentals", "url": BASE_URL + "/"},
+        "publisher": {"@id": f"{BASE_URL}/#localbusiness"}, "mainEntityOfPage": url, "inLanguage": "en-CA",
+        "dateModified": page["dateModified"],
+    }
+    if page.get("datePublished"):
+        data["datePublished"] = page["datePublished"]
+    return data
+
+
 def render_seo_page_fallback(
     page: dict[str, Any],
     product_by_id: dict[str, dict[str, Any]],
@@ -767,6 +817,7 @@ def render_seo_page_fallback(
     parts = [f"<p>{h(page['intro'])}</p>"]
     if page.get("serviceAreaText"):
         parts.append(f"<p>{h(page['serviceAreaText'])}</p>")
+    parts.append(render_guide_sections(page))
     towns = other_town_links(page)
     if towns:
         parts.append("<h2>Also available in other towns</h2><ul>" + "".join(
@@ -838,8 +889,8 @@ LOOKING_ELSE_BLOCK = (
     "<h2>Looking for Something Else?</h2>"
     "<p>Planning something different? If you don’t see what you need, tell us what you’re looking for. "
     "Nova Kingdom Rentals is always reviewing new event rental items for future inventory.</p>"
-    "<p>Tents, extra tables and chairs, photo booths, mini golf, carnival games, generators, and other event "
-    "add-ons may be available by request or added soon.</p>"
+    "<p>We already rent tents, tables and chairs, photo booths, generators, speakers and an LED dance floor. Mini golf, "
+    "carnival games and other event add-ons may be available by request or added soon.</p>"
     '<p><a href="/request-a-rental">Ask About Other Rentals</a></p>'
     "<p><small>Requests do not guarantee availability. Final availability, pricing, delivery, and setup "
     "requirements are confirmed manually.</small></p>"
@@ -860,6 +911,7 @@ EXPLORE_GROUPS = [
         ("/party-packages", None),
     ]),
     ("Areas & events", [
+        ("/party-rentals-nova-scotia", None), ("/party-rentals-new-brunswick", None), ("/party-rentals-pei", None),
         ("/inflatable-rentals-atlantic-canada", None), ("/event-rentals-atlantic-canada", None),
         ("/community-event-rentals-nova-scotia", None), ("/festival-inflatable-rentals-atlantic-canada", None),
         ("/school-event-rentals-atlantic-canada", None), ("/school-event-inflatable-rentals-nova-scotia", None),
@@ -873,6 +925,8 @@ EXPLORE_GROUPS = [
     ("Planning guides", [
         ("/articles", "Articles & Event Planning Guides"),
         ("/bouncy-castle-rental-cost-nova-scotia", "How Much Does It Cost to Rent a Bouncy Castle in Nova Scotia?"),
+        ("/rent-or-buy-bouncy-castle", None),
+        ("/table-and-chair-rental-cost-halifax", "How Much Do Table and Chair Rentals Cost in Halifax?"),
         ("/wedding-tent-rental-cost-nova-scotia", "How Much Does a Wedding Tent Rental Cost in Nova Scotia?"),
         ("/how-delivery-charges-work-party-rentals-nova-scotia", "How Delivery Charges Work for Party Rentals in Nova Scotia"),
         ("/why-party-rental-companies-charge-setup-and-takedown-fees", "Why Do Party Rental Companies Charge Setup and Takedown Fees?"),
@@ -1050,12 +1104,16 @@ def route_metadata(
                 break
         schema = [breadcrumb_schema(path, page["h1"])]
         # Add service schema for location/event pages
-        schema.append(service_schema(page, site_info))
+        is_article = page.get("regionType") == "guide" and page.get("dateModified")
+        if not is_article:
+            schema.append(service_schema(page, site_info))
         page_faq = faq_schema(page.get("faq", []))
         if page_faq:
             schema.append(page_faq)
         default_image = BOOTH_IMAGE if page["slug"] in BOOTH_SLUGS else RENTALS_IMAGE
         gallery_image = next((img["src"] for img in page.get("images", []) if img.get("src")), None)
+        if is_article:
+            schema.append(article_schema(page, (first_product.get("image") if first_product else None) or gallery_image or default_image))
         route_entry: dict[str, Any] = {
             "title": page["metaTitle"],
             "description": page["metaDescription"],
@@ -1186,6 +1244,7 @@ def main() -> None:
     packages = load_json("data/packages.json")
     faqs = load_json("data/faqs.json")
     seo_pages = load_json("data/seoPages.json")
+    refresh_auto_tables(seo_pages, products, packages)
     lawn_games = load_json("data/lawnGames.json")
     homepage = load_json("data/homepage.json")
     tables_chairs = load_json("data/tablesAndChairs.json")

@@ -5022,12 +5022,131 @@
    },
    {
     "question": "What is the overhead clearance required?",
-    "answer": "Most inflatables require 12–15 feet of overhead clearance. The Crown Rush 42 water slide requires up to 12 feet at its highest point. Always account for trees, wires, and canopy structures when measuring available height."
+    "answer": "It depends on the unit. The Crown Dino Combo is about 10 ft tall, most units are 10 to 15 ft, the Crown Pirate Adventure is 16 ft and the Crown Ice Palace Combo is 18 ft. Allow about 2 ft more than the unit's height, and stay well away from power lines and branches."
    }
   ],
   "ctaHeading": "Ready to book? Check space requirements for your rental",
   "ctaText": "Tell us your event date, address, and setup space dimensions. We will confirm which inflatables fit and handle everything from delivery to takedown.",
-  "heroText": "One of the most common questions before renting a bouncy castle is whether it will fit."
+  "heroText": "One of the most common questions before renting a bouncy castle is whether it will fit.",
+  "sections": [
+   {
+    "heading": "Space needed for each inflatable",
+    "body": [
+     "The clear area below is the unit size plus about 2.5 ft on every side. If your yard is close to these numbers, send us a photo and we'll confirm before you book."
+    ],
+    "table": {
+     "head": [
+      "Rental",
+      "Price",
+      "Unit size (L × W × H)",
+      "Clear area to plan for"
+     ],
+     "auto": "products",
+     "slugs": [
+      "crown-dino-combo",
+      "crown-dash",
+      "crown-climber",
+      "crown-ice-palace-combo",
+      "crown-island-combo",
+      "crown-play-palace",
+      "crown-pirate-adventure",
+      "crown-safari",
+      "crown-rush-42",
+      "72-ft-obstacle-course"
+     ],
+     "rows": [
+      [
+       "Crown Dino Combo",
+       "$424",
+       "13 × 13 × 10 ft",
+       "18 × 18 ft"
+      ],
+      [
+       "Crown Dash",
+       "$424",
+       "13 × 15 × 10 ft",
+       "18 × 20 ft"
+      ],
+      [
+       "Crown Climber",
+       "$424",
+       "16.4 × 13.1 × 13.1 ft",
+       "21 × 18 ft"
+      ],
+      [
+       "Crown Ice Palace Combo",
+       "$424",
+       "20 × 17 × 18 ft",
+       "25 × 22 ft"
+      ],
+      [
+       "Crown Island Combo",
+       "$424",
+       "26 × 14 × 14.5 ft",
+       "31 × 19 ft"
+      ],
+      [
+       "Crown Play Palace",
+       "$774",
+       "24 × 10 × 10 ft",
+       "29 × 15 ft"
+      ],
+      [
+       "Crown Pirate Adventure",
+       "$598",
+       "30 × 13 × 16 ft",
+       "35 × 18 ft"
+      ],
+      [
+       "Crown Safari",
+       "$549",
+       "33 × 12 × 14 ft",
+       "38 × 17 ft"
+      ],
+      [
+       "Crown Rush 42",
+       "$624",
+       "42 × 8.2 × 12 ft",
+       "47 × 13 ft"
+      ],
+      [
+       "Nova Electric Tropic",
+       "$848",
+       "72 × 10 × 18 ft",
+       "77 × 15 ft"
+      ]
+     ]
+    }
+   },
+   {
+    "heading": "How to measure your yard in five minutes",
+    "list": [
+     "Measure the flattest part of the yard, length and width.",
+     "Look straight up. Branches, power lines and eaves all count.",
+     "Check the path from the driveway. Our bouncy castles weigh over 100 kg each, so gates, stairs and steep slopes matter.",
+     "Note where the nearest outlet is, and the hose if you want a water unit.",
+     "Mark anything buried, such as septic lines, irrigation or invisible fences, because stakes go into the ground."
+    ]
+   },
+   {
+    "heading": "Small yard or indoor venue?",
+    "body": [
+     "The Crown Dino Combo and Crown Dash take the least room. For a school gym or community hall, measure the ceiling height first, then tell us the floor type so we can plan the anchoring."
+    ],
+    "links": [
+     {
+      "label": "See all bouncy castles",
+      "href": "/bouncy-castle-rentals"
+     },
+     {
+      "label": "Send your measurements",
+      "href": "/contact"
+     }
+    ]
+   }
+  ],
+  "updated": "December 28, 2026",
+  "dateModified": "2026-12-28"
  },
  {
   "slug": "wet-vs-dry-inflatable-guide",
@@ -5047,7 +5166,7 @@
   "faq": [
    {
     "question": "What is the difference between a wet and dry inflatable?",
-    "answer": "Wet inflatables are designed to run with water — they include water slides, splash pools, and combo units with wet zones. Dry inflatables are used without water and include bounce houses, obstacle courses, small climbing inflatables, and interactive games. Nova Kingdom Rentals wet-use units are the Crown Island Combo, Crown Rush 42, and Crown Cascade."
+    "answer": "Wet inflatables run with water from a hose and include water slides and splash pools. Dry inflatables are used without water and include bouncy castles, obstacle courses and games. Our wet units are the Crown Island Combo with Pool, Crown Cascade and Crown Rush 42."
    },
    {
     "question": "Do wet inflatables require a water connection?",
@@ -5055,16 +5174,124 @@
    },
    {
     "question": "Can dry inflatables be used in hot weather?",
-    "answer": "Yes. Dry inflatables can be used in all weather conditions within our operating guidelines. In hot weather, dry bounce inflatables are still popular — the Crown Dino Combo, Crown Quest obstacle course, Crown Climber (great for younger kids), and Crown Axe Challenge are all dry units suitable for warm-weather events."
+    "answer": "Yes. Dry inflatables are popular in warm weather, including the Crown Dino Combo, Crown Quest and Crown Climber. Like all inflatables, they can't be used in rain, lightning or winds above 38 km/h."
    },
    {
     "question": "Which wet inflatable is best for young kids?",
-    "answer": "The Crown Island Combo is the best wet inflatable for younger kids. It has a splash pool, slide, and bounce area, with a seat height of 4ft 3in — accessible for children 3 and up. The Crown Cascade and Crown Rush 42 are better suited to older kids and teens."
+    "answer": "The Crown Island Combo with Pool ($474) is our pick for younger kids. It has a bounce area, a slide and a splash pool. The Crown Cascade and Crown Rush 42 suit older kids and teens better."
    }
   ],
   "ctaHeading": "Not sure which inflatable fits your event?",
   "ctaText": "Send your event details — date, address, number of guests, and age range. We will recommend the right inflatable or package and confirm availability.",
-  "heroText": "Not every inflatable is water-ready, and not every event calls for a water slide."
+  "heroText": "Not every inflatable is water-ready, and not every event calls for a water slide.",
+  "sections": [
+   {
+    "heading": "Our wet and dry inflatables",
+    "table": {
+     "head": [
+      "Rental",
+      "Price",
+      "Wet or dry"
+     ],
+     "auto": "products",
+     "slugs": [
+      "crown-island-combo-with-pool",
+      "crown-cascade",
+      "crown-rush-42",
+      "nova-surf-slide",
+      "crown-island-combo",
+      "crown-dino-combo",
+      "crown-ice-palace-combo",
+      "crown-pirate-adventure",
+      "crown-quest",
+      "crown-safari"
+     ],
+     "rows": [
+      [
+       "Crown Island Combo with Pool",
+       "$474",
+       "Wet, with splash pool"
+      ],
+      [
+       "Crown Cascade",
+       "$454",
+       "Wet"
+      ],
+      [
+       "Crown Rush 42",
+       "$624",
+       "Wet"
+      ],
+      [
+       "Nova Surf Slide",
+       "From $549",
+       "Wet or dry"
+      ],
+      [
+       "Crown Island Combo",
+       "$424",
+       "Dry"
+      ],
+      [
+       "Crown Dino Combo",
+       "$424",
+       "Dry"
+      ],
+      [
+       "Crown Ice Palace Combo",
+       "$424",
+       "Dry"
+      ],
+      [
+       "Crown Pirate Adventure",
+       "$598",
+       "Dry"
+      ],
+      [
+       "Crown Quest",
+       "$424",
+       "Dry"
+      ],
+      [
+       "Crown Safari",
+       "$549",
+       "Dry"
+      ]
+     ]
+    },
+    "links": [
+     {
+      "label": "Water slide rentals",
+      "href": "/water-slide-rentals"
+     }
+    ]
+   },
+   {
+    "heading": "Choose wet if",
+    "list": [
+     "It's a hot July or August day and guests can bring swimsuits and towels.",
+     "You have a hose that reaches, and grass that can take the water.",
+     "There's a safe place for the water to drain, away from the house and any cords."
+    ]
+   },
+   {
+    "heading": "Choose dry if",
+    "list": [
+     "Your date is in spring or fall, or the evening will be cool.",
+     "The event is indoors, on pavement, or at a venue with no water.",
+     "Guests are in school clothes or dressed up.",
+     "You have toddlers and older kids together and want simpler supervision."
+    ]
+   },
+   {
+    "heading": "Weather rules are the same for both",
+    "body": [
+     "Wet units are made for hose water, not for storms. No inflatable can be used in rain, lightning or winds above 38 km/h. Turn the water off at least one hour before pickup."
+    ]
+   }
+  ],
+  "updated": "December 28, 2026",
+  "dateModified": "2026-12-28"
  },
  {
   "slug": "birthday-party-inflatable-guide",
@@ -5084,11 +5311,11 @@
   "faq": [
    {
     "question": "What is the best inflatable for a younger kids birthday party?",
-    "answer": "The Crown Dino Combo ($424) is our top pick for younger kids — it features a dinosaur theme, bounce area, and slide, and is perfectly scaled for children 2–8 years old. The Crown Island Combo is also great for younger kids, adding a splash pool for summer parties — contact us for pricing."
+    "answer": "The Crown Dino Combo ($424) is our top pick for younger kids. It has a dinosaur theme, a bounce area and a slide. The Crown Island Combo ($424) is also a good choice, and the version with a splash pool is $474 for hot days."
    },
    {
     "question": "What is the best inflatable for older kids and teen birthdays?",
-    "answer": "Teens love interactive challenges. The Crown Axe Challenge ($248) and Crown Kick Darts ($248) all work great for older kids and teens. The Crown Rush 42 ($624) is our biggest unit and ideal for a standout teen birthday event."
+    "answer": "Teens like a challenge. The Crown Axe Challenge ($248, ages 12 and up) and Crown Kick Darts ($248) work well, and the Crown Rush 42 ($624) is a 42 ft obstacle course with a water slide for a bigger party."
    },
    {
     "question": "How far in advance should I book a birthday party rental?",
@@ -5101,7 +5328,105 @@
   ],
   "ctaHeading": "Book your birthday party inflatable rental",
   "ctaText": "Tell us your event date, address, number of guests, and age range. We will recommend the best inflatable or package and confirm availability for your birthday.",
-  "heroText": "A bouncy castle or inflatable rental is one of the best additions to a birthday party — kids remember it, parents love it, and it keeps everyone entertained."
+  "heroText": "A bouncy castle or inflatable rental is one of the best additions to a birthday party — kids remember it, parents love it, and it keeps everyone entertained.",
+  "sections": [
+   {
+    "heading": "Which inflatable suits which age?",
+    "body": [
+     "Pick by the age of most of your guests, not only the birthday child."
+    ],
+    "table": {
+     "head": [
+      "Rental",
+      "Price",
+      "Good for"
+     ],
+     "auto": "products",
+     "slugs": [
+      "crown-dino-combo",
+      "crown-climber",
+      "crown-island-combo",
+      "crown-island-combo-with-pool",
+      "crown-pirate-adventure",
+      "crown-kick-darts",
+      "crown-axe-challenge",
+      "crown-rush-42"
+     ],
+     "rows": [
+      [
+       "Crown Dino Combo",
+       "$424",
+       "Younger kids who love dinosaurs"
+      ],
+      [
+       "Crown Climber",
+       "$424",
+       "Younger kids and smaller climbers"
+      ],
+      [
+       "Crown Island Combo",
+       "$424",
+       "Family parties, dry use"
+      ],
+      [
+       "Crown Island Combo with Pool",
+       "$474",
+       "Hot summer birthdays"
+      ],
+      [
+       "Crown Pirate Adventure",
+       "$598",
+       "Mixed ages, 6 to 8 kids at a time"
+      ],
+      [
+       "Crown Kick Darts",
+       "$248",
+       "Sporty kids and teens"
+      ],
+      [
+       "Crown Axe Challenge",
+       "$248",
+       "Ages 12 and up"
+      ],
+      [
+       "Crown Rush 42",
+       "$624",
+       "Teens and big groups"
+      ]
+     ]
+    }
+   },
+   {
+    "heading": "What a backyard birthday can cost",
+    "body": [
+     "Here is a real example for 15 guests: a Crown Dino Combo ($424), two 6 ft tables (from $8 each) and 15 chairs ($3 each) comes to $485. Delivery and HST are added on your quote.",
+     "If you want two inflatables and a game, the Family Kingdom package at $973 is worth comparing."
+    ],
+    "links": [
+     {
+      "label": "Compare packages",
+      "href": "/packages"
+     },
+     {
+      "label": "Table and chair prices",
+      "href": "/table-and-chair-rentals"
+     }
+    ]
+   },
+   {
+    "heading": "Birthday planning checklist",
+    "list": [
+     "Measure the flat space, and look up for branches and wires.",
+     "Find a standard outlet close to the setup spot. The blower stays plugged in the whole time.",
+     "For water units, have a hose that reaches. Water goes off at least one hour before pickup.",
+     "Choose one adult, 19 or older, to supervise the inflatable at all times.",
+     "Keep food, drinks, shoes and Silly String off the inflatable. Silly String damage costs $500 per unit.",
+     "Private parties run up to 4 hours, so plan cake and presents around that."
+    ]
+   }
+  ],
+  "updated": "December 28, 2026",
+  "dateModified": "2026-12-28"
  },
  {
   "slug": "school-event-inflatable-guide",
@@ -5138,7 +5463,85 @@
   ],
   "ctaHeading": "Plan your school event rental",
   "ctaText": "Tell us your school event date, location, number of students, and grade levels. We will recommend the right equipment combination and provide a certificate of insurance on request.",
-  "heroText": "School fun days and field days need equipment that can handle large groups, repeated use, and mixed age ranges."
+  "heroText": "School fun days and field days need equipment that can handle large groups, repeated use, and mixed age ranges.",
+  "sections": [
+   {
+    "heading": "A simple way to plan rotations",
+    "body": [
+     "Count turns, not inflatables. If a unit takes 8 kids at a time and each turn lasts 5 minutes, it handles about 96 turns an hour. Three stations running together keep lines short and let classes rotate.",
+     "Mix the types: one bounce or slide unit, one obstacle course, and one skill game such as Kick Darts."
+    ]
+   },
+   {
+    "heading": "Good picks for schools",
+    "table": {
+     "head": [
+      "Rental",
+      "Price",
+      "Why schools like it"
+     ],
+     "auto": "products",
+     "slugs": [
+      "crown-quest",
+      "crown-pirate-adventure",
+      "crown-safari",
+      "crown-kick-darts",
+      "crown-axe-challenge",
+      "kids-foam-party"
+     ],
+     "rows": [
+      [
+       "Crown Quest",
+       "$424",
+       "Kids run through one after another, so lines move"
+      ],
+      [
+       "Crown Pirate Adventure",
+       "$598",
+       "6 to 8 kids at a time"
+      ],
+      [
+       "Crown Safari",
+       "$549",
+       "Big, colourful centrepiece"
+      ],
+      [
+       "Crown Kick Darts",
+       "$248",
+       "Works for every grade"
+      ],
+      [
+       "Crown Axe Challenge",
+       "$248",
+       "For students 12 and up"
+      ],
+      [
+       "Kids Foam Party",
+       "From $299",
+       "End-of-year outdoor fun"
+      ]
+     ]
+    },
+    "links": [
+     {
+      "label": "School event rentals",
+      "href": "/school-event-rentals-atlantic-canada"
+     }
+    ]
+   },
+   {
+    "heading": "What to have ready for your quote",
+    "list": [
+     "Date, rain date, and start and finish times. School events run up to 3 hours.",
+     "Number of students and grades.",
+     "Field, pavement or gym, and where the outlets are.",
+     "Who will supervise each inflatable. Attendants can be added at $45 per hour each.",
+     "Whether your school board needs a certificate of insurance. We provide one on request."
+    ]
+   }
+  ],
+  "updated": "December 28, 2026",
+  "dateModified": "2026-12-28"
  },
  {
   "slug": "festival-inflatable-planning-guide",
@@ -5175,7 +5578,89 @@
   ],
   "ctaHeading": "Request a festival inflatable quote",
   "ctaText": "Share your festival dates, expected attendance, location, and which units interest you. We will provide a full quote including travel, setup, and any multi-day requirements.",
-  "heroText": "Festivals and fairs require equipment that holds up to heavy use, draws crowds, and runs cleanly across long event windows."
+  "heroText": "Festivals and fairs require equipment that holds up to heavy use, draws crowds, and runs cleanly across long event windows.",
+  "sections": [
+   {
+    "heading": "Attractions that draw a crowd",
+    "table": {
+     "head": [
+      "Rental",
+      "Price",
+      "Why it works at a festival"
+     ],
+     "auto": "products",
+     "slugs": [
+      "72-ft-obstacle-course",
+      "crown-rush-42",
+      "crown-play-palace",
+      "meltdown-challenge",
+      "crown-axe-challenge",
+      "360-video-booth"
+     ],
+     "rows": [
+      [
+       "Nova Electric Tropic",
+       "$848",
+       "72 ft long, visible across the grounds"
+      ],
+      [
+       "Crown Rush 42",
+       "$624",
+       "42 ft course and water slide"
+      ],
+      [
+       "Crown Play Palace",
+       "$774",
+       "24 ft play palace"
+      ],
+      [
+       "Meltdown Challenge",
+       "$1,249",
+       "Up to 6 players, fun to watch"
+      ],
+      [
+       "Crown Axe Challenge",
+       "$248",
+       "Quick turns for ages 12 and up"
+      ],
+      [
+       "360 Video Booth",
+       "From $450",
+       "Guests share the clips"
+      ]
+     ]
+    }
+   },
+   {
+    "heading": "Plan the site early",
+    "list": [
+     "Give each unit its own flat space, plus room for a line. Our space guide lists every size.",
+     "Keep inflatables away from vehicle routes, power lines and stage cables.",
+     "Decide on power. A generator is $150 and includes the first tank of gas.",
+     "For water units, you need a water supply and somewhere for it to drain.",
+     "Arrange truck access before the public arrives and after they leave."
+    ],
+    "links": [
+     {
+      "label": "Space guide",
+      "href": "/bouncy-castle-space-guide"
+     },
+     {
+      "label": "Generator rental",
+      "href": "/rentals/generator"
+     }
+    ]
+   },
+   {
+    "heading": "Staffing, wind and multi-day events",
+    "body": [
+     "Every inflatable needs a supervising adult, 19 or older. Attendants can be added at $45 per hour each. Use stops above 38 km/h winds and in rain or lightning, so check the wind through the day.",
+     "Standard event rentals run up to 3 hours. Longer days and multi-day festivals are quoted separately, so send your full schedule with your request."
+    ]
+   }
+  ],
+  "updated": "December 28, 2026",
+  "dateModified": "2026-12-28"
  },
  {
   "slug": "community-event-inflatable-guide",
@@ -5212,7 +5697,93 @@
   ],
   "ctaHeading": "Get a quote for your community event",
   "ctaText": "Submit your event date, location, expected attendance, and any equipment questions. We will recommend the right combination and provide insurance documentation if required.",
-  "heroText": "From neighbourhood block parties to municipal fundraisers and community association events, Nova Kingdom Rentals provides commercial-grade inflatables with full setup and takedown."
+  "heroText": "From neighbourhood block parties to municipal fundraisers and community association events, Nova Kingdom Rentals provides commercial-grade inflatables with full setup and takedown.",
+  "sections": [
+   {
+    "heading": "Something for every age",
+    "table": {
+     "head": [
+      "Rental",
+      "Price",
+      "Who it's for"
+     ],
+     "auto": "products",
+     "slugs": [
+      "crown-dino-combo",
+      "crown-safari",
+      "crown-quest",
+      "crown-kick-darts",
+      "360-video-booth",
+      "generator"
+     ],
+     "rows": [
+      [
+       "Crown Dino Combo",
+       "$424",
+       "Younger kids"
+      ],
+      [
+       "Crown Safari",
+       "$549",
+       "Families, and a colourful centrepiece"
+      ],
+      [
+       "Crown Quest",
+       "$424",
+       "Older kids and teens"
+      ],
+      [
+       "Crown Kick Darts",
+       "$248",
+       "Teens and adults"
+      ],
+      [
+       "360 Video Booth",
+       "From $450",
+       "Everyone, and great for sharing online"
+      ],
+      [
+       "Generator Rental",
+       "$150",
+       "Parks and fields without power"
+      ]
+     ]
+    }
+   },
+   {
+    "heading": "One order, one delivery",
+    "body": [
+     "Along with inflatables we rent tents, tables, chairs, lawn games, speakers with a microphone, and a red carpet set. Putting them on one order means one delivery and one contact on the day."
+    ],
+    "links": [
+     {
+      "label": "Event Essentials",
+      "href": "/tables-and-chairs"
+     },
+     {
+      "label": "Lawn games",
+      "href": "/lawn-game-rentals"
+     },
+     {
+      "label": "Packages",
+      "href": "/packages"
+     }
+    ]
+   },
+   {
+    "heading": "Organizer checklist",
+    "list": [
+     "Check whether your town or park needs a permit.",
+     "Ask the venue if it wants a certificate of insurance. We provide one on request.",
+     "Plan about one outlet per inflatable, or add a generator.",
+     "Assign an adult, 19 or older, to every inflatable.",
+     "Name one person who can stop the inflatables if wind goes above 38 km/h or rain starts.",
+     "Community events run up to 3 hours. Ask us if you need longer."
+    ]
+   }
+  ],
+  "updated": "December 28, 2026",
+  "dateModified": "2026-12-28"
  },
  {
   "slug": "360-video-booth-event-ideas",
@@ -5251,7 +5822,85 @@
   ],
   "ctaHeading": "Add the 360 Video Booth to your next event",
   "ctaText": "Tell us your event date, type, and location. We will confirm availability, pricing, and travel cost for your 360 Video Booth rental in Nova Scotia.",
-  "heroText": "The 360 Video Booth creates slow-motion video content from every angle — and it works at almost any event type."
+  "heroText": "The 360 Video Booth creates slow-motion video content from every angle — and it works at almost any event type.",
+  "sections": [
+   {
+    "heading": "Ideas by event",
+    "list": [
+     "Weddings: open the booth after dinner, and invite each table up in turn.",
+     "Proms and graduations: put it beside a red carpet entrance so everyone gets a clip dressed up.",
+     "Birthdays: set a theme, such as sunglasses, hats or confetti colours.",
+     "Company parties: add your logo to the video overlay.",
+     "Fundraisers: offer clips as a thank-you to donors.",
+     "Festivals: place it under cover near the main entrance."
+    ]
+   },
+   {
+    "heading": "What pairs well with it",
+    "table": {
+     "head": [
+      "Rental",
+      "Price",
+      "How to use it"
+     ],
+     "auto": "products",
+     "slugs": [
+      "360-video-booth",
+      "red-carpet-stanchion-set",
+      "led-dance-floor",
+      "party-speaker",
+      "mirror-photo-booth"
+     ],
+     "rows": [
+      [
+       "360 Video Booth",
+       "From $450",
+       "The booth, with an operator"
+      ],
+      [
+       "Red Carpet & Gold Stanchion Set",
+       "$75",
+       "A walk-up entrance to the booth"
+      ],
+      [
+       "LED Dance Floor",
+       "From $1,099",
+       "Dance floor beside the booth"
+      ],
+      [
+       "Party Speaker",
+       "$49",
+       "Music at the booth"
+      ],
+      [
+       "Mirror Photo Booth",
+       "From $500",
+       "Printed photos as a keepsake"
+      ]
+     ]
+    }
+   },
+   {
+    "heading": "What the space needs",
+    "list": [
+     "A flat, level, dry spot with room for guests to wait.",
+     "A standard household outlet nearby.",
+     "Cover from rain and wind if you're outdoors. Indoors is best."
+    ],
+    "links": [
+     {
+      "label": "360 Video Booth details",
+      "href": "/rentals/360-video-booth"
+     },
+     {
+      "label": "Photo booths",
+      "href": "/photo-booth-rentals"
+     }
+    ]
+   }
+  ],
+  "updated": "December 28, 2026",
+  "dateModified": "2026-12-28"
  },
  {
   "slug": "how-to-book-inflatable-rental",
@@ -5283,12 +5932,92 @@
    },
    {
     "question": "What is the deposit and cancellation policy?",
-    "answer": "Deposit and cancellation policy details are provided at the time of booking confirmation. Full policy terms are outlined in the rental agreement you will receive before confirming. Contact us at booknovakingdom@gmail.com or 902-990-0005 for questions about specific terms."
+    "answer": "A 50% non-refundable deposit and a signed rental agreement reserve your date, and the balance is due before delivery. Payments are non-refundable. Eligible weather interruptions can move to a future date or stay as a booking credit for up to 12 months."
    }
   ],
   "ctaHeading": "Ready to book your rental?",
   "ctaText": "Submit your event details — date, address, rental choice, and number of guests. We will confirm availability, travel cost, and booking terms within one business day.",
-  "heroText": "Booking an inflatable rental with Nova Kingdom Rentals is straightforward."
+  "heroText": "Booking an inflatable rental with Nova Kingdom Rentals is straightforward.",
+  "sections": [
+   {
+    "heading": "Booking in five steps",
+    "list": [
+     "Send your event date, address, number of guests and the items you like.",
+     "We confirm availability, delivery cost and that the space works for the setup.",
+     "You get an itemized quote: rental, setup and takedown, delivery and HST.",
+     "A 50% non-refundable deposit and a signed rental agreement reserve your date.",
+     "The balance is due before delivery. Our team sets up, checks everything and returns to take it down."
+    ],
+    "links": [
+     {
+      "label": "Start a booking request",
+      "href": "/contact"
+     }
+    ]
+   },
+   {
+    "heading": "What's in the price, and what's extra",
+    "table": {
+     "head": [
+      "Item",
+      "How it's charged"
+     ],
+     "rows": [
+      [
+       "Inflatable or game",
+       "Fixed price, setup and takedown included"
+      ],
+      [
+       "Extra inflatable or game",
+       "$25 off setup for each one after the first"
+      ],
+      [
+       "Delivery",
+       "Quoted by your address"
+      ],
+      [
+       "HST",
+       "Added to the total"
+      ],
+      [
+       "Event attendant, if needed",
+       "$45 per hour each"
+      ],
+      [
+       "Generator, if there's no power",
+       "$150, first tank of gas included"
+      ]
+     ]
+    },
+    "links": [
+     {
+      "label": "How delivery is priced",
+      "href": "/how-delivery-charges-work-party-rentals-nova-scotia"
+     },
+     {
+      "label": "Why there's a setup fee",
+      "href": "/why-party-rental-companies-charge-setup-and-takedown-fees"
+     }
+    ]
+   },
+   {
+    "heading": "Before we arrive",
+    "list": [
+     "Clear the area of toys, furniture and pet waste, and cut the grass a day or two before.",
+     "Leave a clear path from the driveway.",
+     "Keep an outlet free for each blower.",
+     "Have an adult, 19 or older, there to take over supervision."
+    ]
+   },
+   {
+    "heading": "If the weather changes your plans",
+    "body": [
+     "We don't run inflatables in rain, lightning or winds above 38 km/h. Payments are non-refundable, but an eligible weather interruption can move to a future date or stay as a credit for up to 12 months."
+    ]
+   }
+  ],
+  "updated": "December 28, 2026",
+  "dateModified": "2026-12-28"
  },
  {
   "slug": "bouncy-castle-rentals-windsor-ns",
@@ -137350,5 +138079,1785 @@
     "href": "/packages"
    }
   ]
+ },
+ {
+  "slug": "party-rentals-nova-scotia",
+  "regionType": "province",
+  "title": "Party & Bouncy Castle Rentals in Nova Scotia",
+  "metaTitle": "Party Rentals Nova Scotia | Bouncy Castles & More",
+  "metaDescription": "Bouncy castles from $424 with setup included, water slides, foam parties, tents, tables and photo booths, delivered across Nova Scotia from Bridgewater.",
+  "h1": "Party & Bouncy Castle Rentals in Nova Scotia",
+  "intro": "Nova Kingdom Rentals rents bouncy castles, obstacle courses, water slides, foam parties, photo booths, tents, tables, chairs and lawn games across Nova Scotia. Most bouncy castle combos are $424 including setup and takedown. We are based in Bridgewater, fully insured, and deliver from Yarmouth to Cape Breton, with delivery quoted by address.",
+  "heroText": "Nova Kingdom Rentals rents bouncy castles, obstacle courses, water slides, foam parties, photo booths, tents, tables, chairs and lawn games across Nova Scotia.",
+  "serviceAreaText": "Based in Bridgewater on the South Shore. We deliver across Nova Scotia, including Halifax, the Annapolis Valley, Truro, the North Shore and Cape Breton.",
+  "bestFor": [
+   "Backyard birthday parties",
+   "School fun days",
+   "Community festivals",
+   "Weddings",
+   "Corporate events",
+   "Church and club events"
+  ],
+  "featuredProductIds": [
+   "crown-island-combo",
+   "crown-rush-42",
+   "360-video-booth",
+   "kids-foam-party"
+  ],
+  "updated": "December 28, 2026",
+  "dateModified": "2026-12-28",
+  "sections": [
+   {
+    "heading": "What party rentals cost in Nova Scotia",
+    "body": [
+     "These are our real prices in Canadian dollars. Inflatable and game prices include setup and takedown by our team. Delivery is quoted by address and HST is extra."
+    ],
+    "table": {
+     "head": [
+      "Rental",
+      "Price",
+      "What it is"
+     ],
+     "auto": "products",
+     "slugs": [
+      "crown-dino-combo",
+      "crown-island-combo",
+      "crown-island-combo-with-pool",
+      "crown-pirate-adventure",
+      "crown-safari",
+      "crown-rush-42",
+      "crown-play-palace",
+      "crown-axe-challenge",
+      "360-video-booth",
+      "kids-foam-party",
+      "10x20-pole-tent",
+      "led-dance-floor"
+     ],
+     "rows": [
+      [
+       "Crown Dino Combo",
+       "$424",
+       "Bounce + slide, younger kids"
+      ],
+      [
+       "Crown Island Combo",
+       "$424",
+       "Bounce + slide, dry use"
+      ],
+      [
+       "Crown Island Combo with Pool",
+       "$474",
+       "Bounce + slide + splash pool"
+      ],
+      [
+       "Crown Pirate Adventure",
+       "$598",
+       "Pirate ship bounce + slide"
+      ],
+      [
+       "Crown Safari",
+       "$549",
+       "33 ft safari-themed inflatable"
+      ],
+      [
+       "Crown Rush 42",
+       "$624",
+       "42 ft obstacle course + water slide"
+      ],
+      [
+       "Crown Play Palace",
+       "$774",
+       "24 ft play palace"
+      ],
+      [
+       "Crown Axe Challenge",
+       "$248",
+       "Inflatable axe game, ages 12+"
+      ],
+      [
+       "360 Video Booth",
+       "From $450",
+       "2 hours, operator included"
+      ],
+      [
+       "Kids Foam Party",
+       "From $299",
+       "Foam party, first hour"
+      ],
+      [
+       "10x20 Pole Tent",
+       "$275 rental (+$75 setup)",
+       "Seating or dining cover"
+      ],
+      [
+       "LED Dance Floor",
+       "From $1,099",
+       "12 × 12 ft, delivery and setup quoted"
+      ]
+     ]
+    },
+    "links": [
+     {
+      "label": "See all rentals and prices",
+      "href": "/all-rentals"
+     }
+    ]
+   },
+   {
+    "heading": "Packages that make the trip worthwhile",
+    "body": [
+     "Booking two or three items together means one delivery instead of several, and each extra item takes $25 off its setup. For anything beyond the South Shore, a package is usually the better value."
+    ],
+    "table": {
+     "head": [
+      "Package",
+      "Price",
+      "What's included"
+     ],
+     "auto": "packages",
+     "names": [
+      "Family Kingdom",
+      "Adventure Kingdom",
+      "Rush Party",
+      "Royal Fun",
+      "Royal Kingdom",
+      "Full Kingdom Takeover"
+     ],
+     "rows": [
+      [
+       "Family Kingdom",
+       "$973",
+       "Crown Dino Combo, Crown Island Combo, Football Darts"
+      ],
+      [
+       "Adventure Kingdom",
+       "$1,124",
+       "Crown Dash, Crown Safari, Crown Axe Challenge"
+      ],
+      [
+       "Rush Party",
+       "$1,173",
+       "Crown Rush 42, Crown Island Combo, Football Darts"
+      ],
+      [
+       "Royal Fun",
+       "$2,026",
+       "Crown Pirate Adventure, Crown Safari, Crown Ice Palace Combo, Crown Axe Challenge, Football Darts, 5 Lawn Games"
+      ],
+      [
+       "Royal Kingdom",
+       "$2,666",
+       "Crown Rush 42, Crown Play Palace, Crown Pirate Adventure, Crown Dino Combo, Football Darts, Crown Axe Challenge"
+      ],
+      [
+       "Full Kingdom Takeover",
+       "$4,916",
+       "Crown Rush 42, Crown Play Palace, Crown Safari, Crown Pirate Adventure, Crown Ice Palace Combo, Crown Island Combo, Crown Dash, Crown Climber, Crown Dino Combo, Crown Axe Challenge, Football Darts, 5 Lawn Games"
+      ]
+     ]
+    },
+    "links": [
+     {
+      "label": "Compare packages",
+      "href": "/packages"
+     }
+    ]
+   },
+   {
+    "heading": "Where we deliver in Nova Scotia",
+    "list": [
+     "South Shore: Bridgewater, Lunenburg, Mahone Bay, Chester, Liverpool and Shelburne. Closest to our base, so delivery costs least here.",
+     "Halifax area: Halifax, Dartmouth, Bedford, Sackville, Cole Harbour and Fall River.",
+     "Annapolis Valley and western Nova Scotia: Windsor, Wolfville, Kentville, Middleton, Digby and Yarmouth.",
+     "Central and northern Nova Scotia: Truro, Amherst, New Glasgow, Pictou and Antigonish.",
+     "Cape Breton: Port Hawkesbury, Baddeck, Sydney, Glace Bay and Cheticamp."
+    ]
+   },
+   {
+    "heading": "How to book",
+    "list": [
+     "Send your event date, address, number of guests and the items you like.",
+     "We confirm availability, delivery cost and that the space works for the setup.",
+     "You get an itemized quote: rental, setup and takedown, delivery and HST.",
+     "A 50% non-refundable deposit and a signed rental agreement reserve your date.",
+     "The balance is due before delivery. Our team sets up, checks everything and returns to take it down."
+    ],
+    "links": [
+     {
+      "label": "Request a quote",
+      "href": "/contact"
+     },
+     {
+      "label": "How delivery is priced",
+      "href": "/how-delivery-charges-work-party-rentals-nova-scotia"
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "question": "How much does it cost to rent a bouncy castle in Nova Scotia?",
+    "answer": "Most Nova Kingdom Rentals bouncy castle combos are $424 including setup and takedown. Larger units run up to $848. Delivery is quoted by address and HST is extra."
+   },
+   {
+    "question": "Who delivers bouncy castles across Nova Scotia?",
+    "answer": "Nova Kingdom Rentals, based in Bridgewater, delivers bouncy castles and party rentals across Nova Scotia, including Halifax, the South Shore, the Annapolis Valley, Truro and Cape Breton. Delivery is quoted by address."
+   },
+   {
+    "question": "Is setup included?",
+    "answer": "Yes. Setup and takedown by our team is included in the price of every inflatable and inflatable game. Tents have an optional setup fee, and tables and chairs are quoted with delivery."
+   },
+   {
+    "question": "What happens if the weather is bad?",
+    "answer": "Inflatables can't be used in rain, lightning or winds above 38 km/h. Eligible weather interruptions can be moved to a future date or kept as a booking credit for up to 12 months."
+   },
+   {
+    "question": "How early should I book?",
+    "answer": "As early as you can. Summer weekends, school fun days and graduation season fill up first. A 50% non-refundable deposit and a signed rental agreement reserve your date."
+   }
+  ],
+  "links": [
+   {
+    "label": "Bouncy castles",
+    "href": "/bouncy-castle-rentals"
+   },
+   {
+    "label": "Water slides",
+    "href": "/water-slide-rentals"
+   },
+   {
+    "label": "Obstacle courses",
+    "href": "/obstacle-course-rentals"
+   },
+   {
+    "label": "Tents",
+    "href": "/tent-rentals"
+   },
+   {
+    "label": "Tables and chairs",
+    "href": "/table-and-chair-rentals"
+   },
+   {
+    "label": "Foam parties",
+    "href": "/foam-party-rentals"
+   },
+   {
+    "label": "Photo booths",
+    "href": "/photo-booth-rentals"
+   },
+   {
+    "label": "Lawn games",
+    "href": "/lawn-game-rentals"
+   },
+   {
+    "label": "Party rentals in New Brunswick",
+    "href": "/party-rentals-new-brunswick"
+   },
+   {
+    "label": "Party rentals in PEI",
+    "href": "/party-rentals-pei"
+   }
+  ],
+  "cityLinksTitle": "Nova Scotia towns we deliver to",
+  "cityLinks": [
+   {
+    "label": "Amherst",
+    "href": "/party-rentals-amherst-ns"
+   },
+   {
+    "label": "Annapolis Royal",
+    "href": "/party-rentals-annapolis-royal-ns"
+   },
+   {
+    "label": "Antigonish",
+    "href": "/party-rentals-antigonish-ns"
+   },
+   {
+    "label": "Arichat",
+    "href": "/party-rentals-arichat-ns"
+   },
+   {
+    "label": "Armdale",
+    "href": "/party-rentals-armdale-ns"
+   },
+   {
+    "label": "Aylesford",
+    "href": "/party-rentals-aylesford-ns"
+   },
+   {
+    "label": "Baddeck",
+    "href": "/party-rentals-baddeck-ns"
+   },
+   {
+    "label": "Barrington",
+    "href": "/party-rentals-barrington-ns"
+   },
+   {
+    "label": "Beaver Bank",
+    "href": "/party-rentals-beaver-bank-ns"
+   },
+   {
+    "label": "Bedford",
+    "href": "/party-rentals-bedford-ns"
+   },
+   {
+    "label": "Beechville",
+    "href": "/party-rentals-beechville-ns"
+   },
+   {
+    "label": "Berwick",
+    "href": "/party-rentals-berwick-ns"
+   },
+   {
+    "label": "Bible Hill",
+    "href": "/party-rentals-bible-hill-ns"
+   },
+   {
+    "label": "Blockhouse",
+    "href": "/party-rentals-blockhouse-ns"
+   },
+   {
+    "label": "Bridgetown",
+    "href": "/party-rentals-bridgetown-ns"
+   },
+   {
+    "label": "Bridgewater",
+    "href": "/party-rentals-bridgewater-ns"
+   },
+   {
+    "label": "Brookfield",
+    "href": "/party-rentals-brookfield-ns"
+   },
+   {
+    "label": "Brooklyn",
+    "href": "/party-rentals-brooklyn-ns"
+   },
+   {
+    "label": "Caledonia",
+    "href": "/party-rentals-caledonia-ns"
+   },
+   {
+    "label": "Canning",
+    "href": "/party-rentals-canning-ns"
+   },
+   {
+    "label": "Canso",
+    "href": "/party-rentals-canso-ns"
+   },
+   {
+    "label": "Chester",
+    "href": "/party-rentals-chester-ns"
+   },
+   {
+    "label": "Chester Basin",
+    "href": "/party-rentals-chester-basin-ns"
+   },
+   {
+    "label": "Cheticamp",
+    "href": "/party-rentals-cheticamp-ns"
+   },
+   {
+    "label": "Church Point",
+    "href": "/party-rentals-church-point-ns"
+   },
+   {
+    "label": "Clayton Park",
+    "href": "/party-rentals-clayton-park-ns"
+   },
+   {
+    "label": "Cole Harbour",
+    "href": "/party-rentals-cole-harbour-ns"
+   },
+   {
+    "label": "Cookville",
+    "href": "/party-rentals-cookville-ns"
+   },
+   {
+    "label": "Dartmouth",
+    "href": "/party-rentals-dartmouth-ns"
+   },
+   {
+    "label": "Digby",
+    "href": "/party-rentals-digby-ns"
+   },
+   {
+    "label": "Dominion",
+    "href": "/party-rentals-dominion-ns"
+   },
+   {
+    "label": "Eastern Passage",
+    "href": "/party-rentals-eastern-passage-ns"
+   },
+   {
+    "label": "Elmsdale",
+    "href": "/party-rentals-elmsdale-ns"
+   },
+   {
+    "label": "Enfield",
+    "href": "/party-rentals-enfield-ns"
+   },
+   {
+    "label": "Fairview",
+    "href": "/party-rentals-fairview-ns"
+   },
+   {
+    "label": "Fall River",
+    "href": "/party-rentals-fall-river-ns"
+   },
+   {
+    "label": "Falmouth",
+    "href": "/party-rentals-falmouth-ns"
+   },
+   {
+    "label": "Glace Bay",
+    "href": "/party-rentals-glace-bay-ns"
+   },
+   {
+    "label": "Guysborough",
+    "href": "/party-rentals-guysborough-ns"
+   },
+   {
+    "label": "Halifax",
+    "href": "/party-rentals-halifax-ns"
+   },
+   {
+    "label": "Hantsport",
+    "href": "/party-rentals-hantsport-ns"
+   },
+   {
+    "label": "Head of St. Margarets Bay",
+    "href": "/party-rentals-head-of-st-margarets-bay-ns"
+   },
+   {
+    "label": "Hebbville",
+    "href": "/party-rentals-hebbville-ns"
+   },
+   {
+    "label": "Herring Cove",
+    "href": "/party-rentals-herring-cove-ns"
+   },
+   {
+    "label": "Inverness",
+    "href": "/party-rentals-inverness-ns"
+   },
+   {
+    "label": "Italy Cross",
+    "href": "/party-rentals-italy-cross-ns"
+   },
+   {
+    "label": "Kentville",
+    "href": "/party-rentals-kentville-ns"
+   },
+   {
+    "label": "Kingston",
+    "href": "/party-rentals-kingston-ns"
+   },
+   {
+    "label": "LaHave",
+    "href": "/party-rentals-lahave-ns"
+   },
+   {
+    "label": "Lawrencetown",
+    "href": "/party-rentals-lawrencetown-ns"
+   },
+   {
+    "label": "Liverpool",
+    "href": "/party-rentals-liverpool-ns"
+   },
+   {
+    "label": "Lockeport",
+    "href": "/party-rentals-lockeport-ns"
+   },
+   {
+    "label": "Louisbourg",
+    "href": "/party-rentals-louisbourg-ns"
+   },
+   {
+    "label": "Lower Sackville",
+    "href": "/party-rentals-lower-sackville-ns"
+   },
+   {
+    "label": "Lunenburg",
+    "href": "/party-rentals-lunenburg-ns"
+   },
+   {
+    "label": "Mahone Bay",
+    "href": "/party-rentals-mahone-bay-ns"
+   },
+   {
+    "label": "Middleton",
+    "href": "/party-rentals-middleton-ns"
+   },
+   {
+    "label": "Milton",
+    "href": "/party-rentals-milton-ns"
+   },
+   {
+    "label": "Mount Uniacke",
+    "href": "/party-rentals-mount-uniacke-ns"
+   },
+   {
+    "label": "Mulgrave",
+    "href": "/party-rentals-mulgrave-ns"
+   },
+   {
+    "label": "Musquodoboit Harbour",
+    "href": "/party-rentals-musquodoboit-harbour-ns"
+   },
+   {
+    "label": "New Germany",
+    "href": "/party-rentals-new-germany-ns"
+   },
+   {
+    "label": "New Glasgow",
+    "href": "/party-rentals-new-glasgow-ns"
+   },
+   {
+    "label": "New Minas",
+    "href": "/party-rentals-new-minas-ns"
+   },
+   {
+    "label": "New Waterford",
+    "href": "/party-rentals-new-waterford-ns"
+   },
+   {
+    "label": "North Sydney",
+    "href": "/party-rentals-north-sydney-ns"
+   },
+   {
+    "label": "Oxford",
+    "href": "/party-rentals-oxford-ns"
+   },
+   {
+    "label": "Parrsboro",
+    "href": "/party-rentals-parrsboro-ns"
+   },
+   {
+    "label": "Petite Riviere",
+    "href": "/party-rentals-petite-riviere-ns"
+   },
+   {
+    "label": "Pictou",
+    "href": "/party-rentals-pictou-ns"
+   },
+   {
+    "label": "Pleasantville",
+    "href": "/party-rentals-pleasantville-ns"
+   },
+   {
+    "label": "Port Hawkesbury",
+    "href": "/party-rentals-port-hawkesbury-ns"
+   },
+   {
+    "label": "Port Hood",
+    "href": "/party-rentals-port-hood-ns"
+   },
+   {
+    "label": "Port Mouton",
+    "href": "/party-rentals-port-mouton-ns"
+   },
+   {
+    "label": "Port Williams",
+    "href": "/party-rentals-port-williams-ns"
+   },
+   {
+    "label": "Porters Lake",
+    "href": "/party-rentals-porters-lake-ns"
+   },
+   {
+    "label": "Prospect",
+    "href": "/party-rentals-prospect-ns"
+   },
+   {
+    "label": "Pugwash",
+    "href": "/party-rentals-pugwash-ns"
+   },
+   {
+    "label": "Riverport",
+    "href": "/party-rentals-riverport-ns"
+   },
+   {
+    "label": "Rockingham",
+    "href": "/party-rentals-rockingham-ns"
+   },
+   {
+    "label": "Sackville",
+    "href": "/party-rentals-sackville-ns"
+   },
+   {
+    "label": "Sambro",
+    "href": "/party-rentals-sambro-ns"
+   },
+   {
+    "label": "Sheet Harbour",
+    "href": "/party-rentals-sheet-harbour-ns"
+   },
+   {
+    "label": "Shelburne",
+    "href": "/party-rentals-shelburne-ns"
+   },
+   {
+    "label": "Springhill",
+    "href": "/party-rentals-springhill-ns"
+   },
+   {
+    "label": "Spryfield",
+    "href": "/party-rentals-spryfield-ns"
+   },
+   {
+    "label": "St. Peter's",
+    "href": "/party-rentals-st-peters-ns"
+   },
+   {
+    "label": "Stellarton",
+    "href": "/party-rentals-stellarton-ns"
+   },
+   {
+    "label": "Stewiacke",
+    "href": "/party-rentals-stewiacke-ns"
+   },
+   {
+    "label": "Sydney",
+    "href": "/party-rentals-sydney-ns"
+   },
+   {
+    "label": "Sydney Mines",
+    "href": "/party-rentals-sydney-mines-ns"
+   },
+   {
+    "label": "Sydney River",
+    "href": "/party-rentals-sydney-river-ns"
+   },
+   {
+    "label": "Tatamagouche",
+    "href": "/party-rentals-tatamagouche-ns"
+   },
+   {
+    "label": "Trenton",
+    "href": "/party-rentals-trenton-ns"
+   },
+   {
+    "label": "Truro",
+    "href": "/party-rentals-truro-ns"
+   },
+   {
+    "label": "Tusket",
+    "href": "/party-rentals-tusket-ns"
+   },
+   {
+    "label": "Waverley",
+    "href": "/party-rentals-waverley-ns"
+   },
+   {
+    "label": "Western Shore",
+    "href": "/party-rentals-western-shore-ns"
+   },
+   {
+    "label": "Westville",
+    "href": "/party-rentals-westville-ns"
+   },
+   {
+    "label": "Weymouth",
+    "href": "/party-rentals-weymouth-ns"
+   },
+   {
+    "label": "Whycocomagh",
+    "href": "/party-rentals-whycocomagh-ns"
+   },
+   {
+    "label": "Windsor",
+    "href": "/party-rentals-windsor-ns"
+   },
+   {
+    "label": "Wolfville",
+    "href": "/party-rentals-wolfville-ns"
+   },
+   {
+    "label": "Yarmouth",
+    "href": "/party-rentals-yarmouth-ns"
+   }
+  ],
+  "ctaHeading": "Request a quote for your Nova Scotia event",
+  "ctaText": "Send your event date, address, event type and number of guests. We'll confirm availability, delivery and setup details."
+ },
+ {
+  "slug": "party-rentals-new-brunswick",
+  "regionType": "province",
+  "title": "Party & Bouncy Castle Rentals in New Brunswick",
+  "metaTitle": "Party Rentals New Brunswick | Bouncy Castles & More",
+  "metaDescription": "Bouncy castles, obstacle courses, water slides, foam parties and photo booths for New Brunswick events. Real prices, setup included, delivery quoted by address.",
+  "h1": "Party & Bouncy Castle Rentals in New Brunswick",
+  "intro": "Nova Kingdom Rentals brings bouncy castles, obstacle courses, water slides, foam parties, photo booths and party packages to events across New Brunswick. Prices are the same as in Nova Scotia: most combos are $424 including setup and takedown, and packages start at $973. We travel from Bridgewater, Nova Scotia, so delivery is quoted separately and confirmed before you book.",
+  "heroText": "Nova Kingdom Rentals brings bouncy castles, obstacle courses, water slides, foam parties, photo booths and party packages to events across New Brunswick.",
+  "serviceAreaText": "Based in Bridgewater, Nova Scotia. New Brunswick bookings of all sizes are welcome. Travel cost is quoted by address and confirmed before anything is final.",
+  "bestFor": [
+   "School fun days",
+   "Community festivals",
+   "Municipal events",
+   "Corporate family days",
+   "Birthdays",
+   "Weddings"
+  ],
+  "featuredProductIds": [
+   "crown-island-combo",
+   "crown-rush-42",
+   "360-video-booth",
+   "kids-foam-party"
+  ],
+  "updated": "December 28, 2026",
+  "dateModified": "2026-12-28",
+  "sections": [
+   {
+    "heading": "What party rentals cost in New Brunswick",
+    "body": [
+     "These are our real prices in Canadian dollars. Inflatable and game prices include setup and takedown by our team. Delivery is quoted by address and HST is extra."
+    ],
+    "table": {
+     "head": [
+      "Rental",
+      "Price",
+      "What it is"
+     ],
+     "auto": "products",
+     "slugs": [
+      "crown-dino-combo",
+      "crown-island-combo",
+      "crown-island-combo-with-pool",
+      "crown-pirate-adventure",
+      "crown-safari",
+      "crown-rush-42",
+      "crown-play-palace",
+      "crown-axe-challenge",
+      "360-video-booth",
+      "kids-foam-party",
+      "10x20-pole-tent",
+      "led-dance-floor"
+     ],
+     "rows": [
+      [
+       "Crown Dino Combo",
+       "$424",
+       "Bounce + slide, younger kids"
+      ],
+      [
+       "Crown Island Combo",
+       "$424",
+       "Bounce + slide, dry use"
+      ],
+      [
+       "Crown Island Combo with Pool",
+       "$474",
+       "Bounce + slide + splash pool"
+      ],
+      [
+       "Crown Pirate Adventure",
+       "$598",
+       "Pirate ship bounce + slide"
+      ],
+      [
+       "Crown Safari",
+       "$549",
+       "33 ft safari-themed inflatable"
+      ],
+      [
+       "Crown Rush 42",
+       "$624",
+       "42 ft obstacle course + water slide"
+      ],
+      [
+       "Crown Play Palace",
+       "$774",
+       "24 ft play palace"
+      ],
+      [
+       "Crown Axe Challenge",
+       "$248",
+       "Inflatable axe game, ages 12+"
+      ],
+      [
+       "360 Video Booth",
+       "From $450",
+       "2 hours, operator included"
+      ],
+      [
+       "Kids Foam Party",
+       "From $299",
+       "Foam party, first hour"
+      ],
+      [
+       "10x20 Pole Tent",
+       "$275 rental (+$75 setup)",
+       "Seating or dining cover"
+      ],
+      [
+       "LED Dance Floor",
+       "From $1,099",
+       "12 × 12 ft, delivery and setup quoted"
+      ]
+     ]
+    },
+    "links": [
+     {
+      "label": "See all rentals and prices",
+      "href": "/all-rentals"
+     }
+    ]
+   },
+   {
+    "heading": "Packages that make the trip worthwhile",
+    "body": [
+     "On a New Brunswick booking, travel is often the biggest part of the quote after the rentals themselves. One trip carrying several items spreads that cost out, so packages, school fun days and community events usually get the best value. Neighbours, schools or clubs planning events on the same weekend can ask us about both dates."
+    ],
+    "table": {
+     "head": [
+      "Package",
+      "Price",
+      "What's included"
+     ],
+     "auto": "packages",
+     "names": [
+      "Family Kingdom",
+      "Adventure Kingdom",
+      "Rush Party",
+      "Royal Fun",
+      "Royal Kingdom",
+      "Full Kingdom Takeover"
+     ],
+     "rows": [
+      [
+       "Family Kingdom",
+       "$973",
+       "Crown Dino Combo, Crown Island Combo, Football Darts"
+      ],
+      [
+       "Adventure Kingdom",
+       "$1,124",
+       "Crown Dash, Crown Safari, Crown Axe Challenge"
+      ],
+      [
+       "Rush Party",
+       "$1,173",
+       "Crown Rush 42, Crown Island Combo, Football Darts"
+      ],
+      [
+       "Royal Fun",
+       "$2,026",
+       "Crown Pirate Adventure, Crown Safari, Crown Ice Palace Combo, Crown Axe Challenge, Football Darts, 5 Lawn Games"
+      ],
+      [
+       "Royal Kingdom",
+       "$2,666",
+       "Crown Rush 42, Crown Play Palace, Crown Pirate Adventure, Crown Dino Combo, Football Darts, Crown Axe Challenge"
+      ],
+      [
+       "Full Kingdom Takeover",
+       "$4,916",
+       "Crown Rush 42, Crown Play Palace, Crown Safari, Crown Pirate Adventure, Crown Ice Palace Combo, Crown Island Combo, Crown Dash, Crown Climber, Crown Dino Combo, Crown Axe Challenge, Football Darts, 5 Lawn Games"
+      ]
+     ]
+    },
+    "links": [
+     {
+      "label": "Compare packages",
+      "href": "/packages"
+     }
+    ]
+   },
+   {
+    "heading": "Where we deliver in New Brunswick",
+    "list": [
+     "Southeast: Moncton, Dieppe, Riverview, Shediac, Sackville and Memramcook. Closest to the Nova Scotia border.",
+     "Saint John and the Fundy coast: Saint John, Rothesay, Quispamsis, Hampton, Sussex, Saint Andrews and St. George.",
+     "Fredericton and the river valley: Fredericton, Oromocto, New Maryland, Woodstock, Hartland and Grand Falls.",
+     "Miramichi and the Acadian Peninsula: Miramichi, Neguac, Tracadie, Shippagan and Lameque.",
+     "Northern New Brunswick: Bathurst, Campbellton, Dalhousie and Edmundston."
+    ]
+   },
+   {
+    "heading": "How to book",
+    "list": [
+     "Send your event date, address, number of guests and the items you like.",
+     "We confirm availability, delivery cost and that the space works for the setup.",
+     "You get an itemized quote: rental, setup and takedown, delivery and HST.",
+     "A 50% non-refundable deposit and a signed rental agreement reserve your date.",
+     "The balance is due before delivery. Our team sets up, checks everything and returns to take it down."
+    ],
+    "links": [
+     {
+      "label": "Request a quote",
+      "href": "/contact"
+     },
+     {
+      "label": "How delivery is priced",
+      "href": "/how-delivery-charges-work-party-rentals-nova-scotia"
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "question": "Do you deliver bouncy castles to New Brunswick?",
+    "answer": "Yes. Nova Kingdom Rentals takes New Brunswick bookings of all sizes, including Moncton, Saint John, Fredericton, Miramichi, Bathurst and Edmundston. We travel from Bridgewater, Nova Scotia, and travel cost is quoted by address before you book."
+   },
+   {
+    "question": "How much does a bouncy castle rental cost in New Brunswick?",
+    "answer": "Most Nova Kingdom Rentals combos are $424 including setup and takedown, the same as in Nova Scotia. Delivery from Bridgewater and HST are extra and shown on your quote."
+   },
+   {
+    "question": "What is the best way to keep the travel cost down?",
+    "answer": "Book several items for one trip. A package or a mix of inflatables, games and a photo booth shares one delivery, and each extra inflatable or game takes $25 off setup."
+   },
+   {
+    "question": "Can schools and towns get proof of insurance?",
+    "answer": "Yes. Nova Kingdom Rentals is fully insured and can provide a certificate of insurance on request for schools, municipalities and event organizers."
+   },
+   {
+    "question": "How far ahead should New Brunswick events book?",
+    "answer": "As early as you can, especially for June to September weekends, because we plan the travel around your date. A 50% non-refundable deposit and a signed rental agreement reserve it."
+   }
+  ],
+  "links": [
+   {
+    "label": "Party packages",
+    "href": "/packages"
+   },
+   {
+    "label": "360 Video Booth in New Brunswick",
+    "href": "/360-video-booth-rental-new-brunswick"
+   },
+   {
+    "label": "School event rentals",
+    "href": "/school-event-rentals-atlantic-canada"
+   },
+   {
+    "label": "Festival rentals",
+    "href": "/festival-inflatable-rentals-atlantic-canada"
+   },
+   {
+    "label": "LED dance floor",
+    "href": "/rentals/led-dance-floor"
+   },
+   {
+    "label": "Party rentals in Nova Scotia",
+    "href": "/party-rentals-nova-scotia"
+   },
+   {
+    "label": "Party rentals in PEI",
+    "href": "/party-rentals-pei"
+   }
+  ],
+  "cityLinksTitle": "New Brunswick towns we deliver to",
+  "cityLinks": [
+   {
+    "label": "Alma",
+    "href": "/party-rentals-alma-nb"
+   },
+   {
+    "label": "Amherst / Sackville area",
+    "href": "/party-rentals-amherst-sackville-area-nb"
+   },
+   {
+    "label": "Bathurst",
+    "href": "/party-rentals-bathurst-nb"
+   },
+   {
+    "label": "Beresford",
+    "href": "/party-rentals-beresford-nb"
+   },
+   {
+    "label": "Blacks Harbour",
+    "href": "/party-rentals-blacks-harbour-nb"
+   },
+   {
+    "label": "Bouctouche",
+    "href": "/party-rentals-bouctouche-nb"
+   },
+   {
+    "label": "Campbellton",
+    "href": "/party-rentals-campbellton-nb"
+   },
+   {
+    "label": "Cap-Pelé",
+    "href": "/party-rentals-cap-pele-nb"
+   },
+   {
+    "label": "Chipman",
+    "href": "/party-rentals-chipman-nb"
+   },
+   {
+    "label": "Dalhousie",
+    "href": "/party-rentals-dalhousie-nb"
+   },
+   {
+    "label": "Dieppe",
+    "href": "/party-rentals-dieppe-nb"
+   },
+   {
+    "label": "Doaktown",
+    "href": "/party-rentals-doaktown-nb"
+   },
+   {
+    "label": "Edmundston",
+    "href": "/party-rentals-edmundston-nb"
+   },
+   {
+    "label": "Florenceville-Bristol",
+    "href": "/party-rentals-florenceville-bristol-nb"
+   },
+   {
+    "label": "Fredericton",
+    "href": "/party-rentals-fredericton-nb"
+   },
+   {
+    "label": "Fredericton Junction",
+    "href": "/party-rentals-fredericton-junction-nb"
+   },
+   {
+    "label": "Gagetown",
+    "href": "/party-rentals-gagetown-nb"
+   },
+   {
+    "label": "Grand Falls",
+    "href": "/party-rentals-grand-falls-nb"
+   },
+   {
+    "label": "Hampton",
+    "href": "/party-rentals-hampton-nb"
+   },
+   {
+    "label": "Hanwell",
+    "href": "/party-rentals-hanwell-nb"
+   },
+   {
+    "label": "Hartland",
+    "href": "/party-rentals-hartland-nb"
+   },
+   {
+    "label": "Hillsborough",
+    "href": "/party-rentals-hillsborough-nb"
+   },
+   {
+    "label": "Kedgwick",
+    "href": "/party-rentals-kedgwick-nb"
+   },
+   {
+    "label": "Lameque",
+    "href": "/party-rentals-lameque-nb"
+   },
+   {
+    "label": "McAdam",
+    "href": "/party-rentals-mcadam-nb"
+   },
+   {
+    "label": "Memramcook",
+    "href": "/party-rentals-memramcook-nb"
+   },
+   {
+    "label": "Minto",
+    "href": "/party-rentals-minto-nb"
+   },
+   {
+    "label": "Miramichi",
+    "href": "/party-rentals-miramichi-nb"
+   },
+   {
+    "label": "Moncton",
+    "href": "/party-rentals-moncton-nb"
+   },
+   {
+    "label": "Nackawic",
+    "href": "/party-rentals-nackawic-nb"
+   },
+   {
+    "label": "Neguac",
+    "href": "/party-rentals-neguac-nb"
+   },
+   {
+    "label": "New Maryland",
+    "href": "/party-rentals-new-maryland-nb"
+   },
+   {
+    "label": "Norton",
+    "href": "/party-rentals-norton-nb"
+   },
+   {
+    "label": "Oromocto",
+    "href": "/party-rentals-oromocto-nb"
+   },
+   {
+    "label": "Perth-Andover",
+    "href": "/party-rentals-perth-andover-nb"
+   },
+   {
+    "label": "Petit Rocher",
+    "href": "/party-rentals-petit-rocher-nb"
+   },
+   {
+    "label": "Petitcodiac",
+    "href": "/party-rentals-petitcodiac-nb"
+   },
+   {
+    "label": "Plaster Rock",
+    "href": "/party-rentals-plaster-rock-nb"
+   },
+   {
+    "label": "Quispamsis",
+    "href": "/party-rentals-quispamsis-nb"
+   },
+   {
+    "label": "Rexton",
+    "href": "/party-rentals-rexton-nb"
+   },
+   {
+    "label": "Richibucto",
+    "href": "/party-rentals-richibucto-nb"
+   },
+   {
+    "label": "Riverview",
+    "href": "/party-rentals-riverview-nb"
+   },
+   {
+    "label": "Rogersville",
+    "href": "/party-rentals-rogersville-nb"
+   },
+   {
+    "label": "Rothesay",
+    "href": "/party-rentals-rothesay-nb"
+   },
+   {
+    "label": "Sackville",
+    "href": "/party-rentals-sackville-nb"
+   },
+   {
+    "label": "Saint Andrews",
+    "href": "/party-rentals-saint-andrews-nb"
+   },
+   {
+    "label": "Saint Antoine",
+    "href": "/party-rentals-saint-antoine-nb"
+   },
+   {
+    "label": "Saint John",
+    "href": "/party-rentals-saint-john-nb"
+   },
+   {
+    "label": "Saint Leonard",
+    "href": "/party-rentals-saint-leonard-nb"
+   },
+   {
+    "label": "Saint Quentin",
+    "href": "/party-rentals-saint-quentin-nb"
+   },
+   {
+    "label": "Salisbury",
+    "href": "/party-rentals-salisbury-nb"
+   },
+   {
+    "label": "Shediac",
+    "href": "/party-rentals-shediac-nb"
+   },
+   {
+    "label": "Shippagan",
+    "href": "/party-rentals-shippagan-nb"
+   },
+   {
+    "label": "St. George",
+    "href": "/party-rentals-st-george-nb"
+   },
+   {
+    "label": "St. Martins",
+    "href": "/party-rentals-st-martins-nb"
+   },
+   {
+    "label": "Sussex",
+    "href": "/party-rentals-sussex-nb"
+   },
+   {
+    "label": "Tracadie",
+    "href": "/party-rentals-tracadie-nb"
+   },
+   {
+    "label": "Woodstock",
+    "href": "/party-rentals-woodstock-nb"
+   }
+  ],
+  "ctaHeading": "Request a quote for your New Brunswick event",
+  "ctaText": "Send your event date, address, event type and number of guests. We'll confirm availability, delivery and setup details."
+ },
+ {
+  "slug": "party-rentals-pei",
+  "regionType": "province",
+  "title": "Party & Bouncy Castle Rentals in PEI",
+  "metaTitle": "Party Rentals PEI | Bouncy Castles, Foam & Booths",
+  "metaDescription": "Bouncy castles, water slides, foam parties, photo booths and packages for PEI events, from Tignish to Souris. Real prices, setup included, travel quoted.",
+  "h1": "Party & Bouncy Castle Rentals in PEI",
+  "intro": "Nova Kingdom Rentals brings bouncy castles, water slides, obstacle courses, foam parties, photo booths and party packages to events across Prince Edward Island. Most combos are $424 including setup and takedown, and packages start at $973. We travel from Bridgewater, Nova Scotia, so your Island travel cost is quoted by address and confirmed before you book.",
+  "heroText": "Nova Kingdom Rentals brings bouncy castles, water slides, obstacle courses, foam parties, photo booths and party packages to events across Prince Edward Island.",
+  "serviceAreaText": "Based in Bridgewater, Nova Scotia. Island bookings of all sizes are welcome, from backyard birthdays to festivals. Travel cost is confirmed before anything is final.",
+  "bestFor": [
+   "Summer birthdays",
+   "Cottage and family reunions",
+   "School fun days",
+   "Community festivals",
+   "Weddings",
+   "Church events"
+  ],
+  "featuredProductIds": [
+   "crown-island-combo",
+   "crown-rush-42",
+   "360-video-booth",
+   "kids-foam-party"
+  ],
+  "updated": "December 28, 2026",
+  "dateModified": "2026-12-28",
+  "sections": [
+   {
+    "heading": "What party rentals cost in Prince Edward Island",
+    "body": [
+     "These are our real prices in Canadian dollars. Inflatable and game prices include setup and takedown by our team. Delivery is quoted by address and HST is extra."
+    ],
+    "table": {
+     "head": [
+      "Rental",
+      "Price",
+      "What it is"
+     ],
+     "auto": "products",
+     "slugs": [
+      "crown-dino-combo",
+      "crown-island-combo",
+      "crown-island-combo-with-pool",
+      "crown-pirate-adventure",
+      "crown-safari",
+      "crown-rush-42",
+      "crown-play-palace",
+      "crown-axe-challenge",
+      "360-video-booth",
+      "kids-foam-party",
+      "10x20-pole-tent",
+      "led-dance-floor"
+     ],
+     "rows": [
+      [
+       "Crown Dino Combo",
+       "$424",
+       "Bounce + slide, younger kids"
+      ],
+      [
+       "Crown Island Combo",
+       "$424",
+       "Bounce + slide, dry use"
+      ],
+      [
+       "Crown Island Combo with Pool",
+       "$474",
+       "Bounce + slide + splash pool"
+      ],
+      [
+       "Crown Pirate Adventure",
+       "$598",
+       "Pirate ship bounce + slide"
+      ],
+      [
+       "Crown Safari",
+       "$549",
+       "33 ft safari-themed inflatable"
+      ],
+      [
+       "Crown Rush 42",
+       "$624",
+       "42 ft obstacle course + water slide"
+      ],
+      [
+       "Crown Play Palace",
+       "$774",
+       "24 ft play palace"
+      ],
+      [
+       "Crown Axe Challenge",
+       "$248",
+       "Inflatable axe game, ages 12+"
+      ],
+      [
+       "360 Video Booth",
+       "From $450",
+       "2 hours, operator included"
+      ],
+      [
+       "Kids Foam Party",
+       "From $299",
+       "Foam party, first hour"
+      ],
+      [
+       "10x20 Pole Tent",
+       "$275 rental (+$75 setup)",
+       "Seating or dining cover"
+      ],
+      [
+       "LED Dance Floor",
+       "From $1,099",
+       "12 × 12 ft, delivery and setup quoted"
+      ]
+     ]
+    },
+    "links": [
+     {
+      "label": "See all rentals and prices",
+      "href": "/all-rentals"
+     }
+    ]
+   },
+   {
+    "heading": "Packages that make the trip worthwhile",
+    "body": [
+     "Everything for an Island event comes over in one trip, so it pays to plan the whole party at once: an inflatable, a game or two, and tables, chairs or a tent if you need them. A package covers most of that for one price."
+    ],
+    "table": {
+     "head": [
+      "Package",
+      "Price",
+      "What's included"
+     ],
+     "auto": "packages",
+     "names": [
+      "Family Kingdom",
+      "Adventure Kingdom",
+      "Rush Party",
+      "Royal Fun",
+      "Royal Kingdom",
+      "Full Kingdom Takeover"
+     ],
+     "rows": [
+      [
+       "Family Kingdom",
+       "$973",
+       "Crown Dino Combo, Crown Island Combo, Football Darts"
+      ],
+      [
+       "Adventure Kingdom",
+       "$1,124",
+       "Crown Dash, Crown Safari, Crown Axe Challenge"
+      ],
+      [
+       "Rush Party",
+       "$1,173",
+       "Crown Rush 42, Crown Island Combo, Football Darts"
+      ],
+      [
+       "Royal Fun",
+       "$2,026",
+       "Crown Pirate Adventure, Crown Safari, Crown Ice Palace Combo, Crown Axe Challenge, Football Darts, 5 Lawn Games"
+      ],
+      [
+       "Royal Kingdom",
+       "$2,666",
+       "Crown Rush 42, Crown Play Palace, Crown Pirate Adventure, Crown Dino Combo, Football Darts, Crown Axe Challenge"
+      ],
+      [
+       "Full Kingdom Takeover",
+       "$4,916",
+       "Crown Rush 42, Crown Play Palace, Crown Safari, Crown Pirate Adventure, Crown Ice Palace Combo, Crown Island Combo, Crown Dash, Crown Climber, Crown Dino Combo, Crown Axe Challenge, Football Darts, 5 Lawn Games"
+      ]
+     ]
+    },
+    "links": [
+     {
+      "label": "Compare packages",
+      "href": "/packages"
+     }
+    ]
+   },
+   {
+    "heading": "Where we deliver on PEI",
+    "list": [
+     "Charlottetown area: Charlottetown, Stratford and Cornwall.",
+     "Summerside and Prince County: Summerside, Borden-Carleton, Wellington, Tyne Valley, O'Leary, Alberton and Tignish.",
+     "North Shore: Cavendish, North Rustico, Brackley, Hunter River and St. Peters Bay.",
+     "Kings County: Montague, Georgetown, Souris, Murray River and Wood Islands."
+    ]
+   },
+   {
+    "heading": "How to book",
+    "list": [
+     "Send your event date, address, number of guests and the items you like.",
+     "We confirm availability, delivery cost and that the space works for the setup.",
+     "You get an itemized quote: rental, setup and takedown, delivery and HST.",
+     "A 50% non-refundable deposit and a signed rental agreement reserve your date.",
+     "The balance is due before delivery. Our team sets up, checks everything and returns to take it down."
+    ],
+    "links": [
+     {
+      "label": "Request a quote",
+      "href": "/contact"
+     },
+     {
+      "label": "How delivery is priced",
+      "href": "/how-delivery-charges-work-party-rentals-nova-scotia"
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "question": "Do you deliver bouncy castles to PEI?",
+    "answer": "Yes. Nova Kingdom Rentals takes bookings across Prince Edward Island, including Charlottetown, Summerside, Stratford, Montague, Souris and Tignish. We travel from Bridgewater, Nova Scotia, and the travel cost is quoted by address before you book."
+   },
+   {
+    "question": "How much does it cost to rent a bouncy castle on PEI?",
+    "answer": "Most Nova Kingdom Rentals combos are $424 including setup and takedown. Travel to the Island and HST are extra and shown on your quote before you pay a deposit."
+   },
+   {
+    "question": "Is it worth booking a package for a PEI event?",
+    "answer": "Usually, yes. Travel is charged once for the whole order, so adding a second inflatable, a game or a photo booth costs much less than booking them separately. Packages start at $973."
+   },
+   {
+    "question": "What if the weather turns on the day?",
+    "answer": "Inflatables can't be used in rain, lightning or winds above 38 km/h. Eligible weather interruptions can move to a future date or stay as a booking credit for up to 12 months."
+   },
+   {
+    "question": "How far ahead should Island events book?",
+    "answer": "As early as you can for July and August, because we plan the travel around your date. A 50% non-refundable deposit and a signed rental agreement reserve it."
+   }
+  ],
+  "links": [
+   {
+    "label": "Party packages",
+    "href": "/packages"
+   },
+   {
+    "label": "360 Video Booth on PEI",
+    "href": "/360-video-booth-rental-pei"
+   },
+   {
+    "label": "Foam parties",
+    "href": "/foam-party-rentals"
+   },
+   {
+    "label": "Water slides",
+    "href": "/water-slide-rentals"
+   },
+   {
+    "label": "LED dance floor",
+    "href": "/rentals/led-dance-floor"
+   },
+   {
+    "label": "Party rentals in Nova Scotia",
+    "href": "/party-rentals-nova-scotia"
+   },
+   {
+    "label": "Party rentals in New Brunswick",
+    "href": "/party-rentals-new-brunswick"
+   }
+  ],
+  "cityLinksTitle": "PEI towns we deliver to",
+  "cityLinks": [
+   {
+    "label": "Alberton",
+    "href": "/party-rentals-alberton-pei"
+   },
+   {
+    "label": "Belfast",
+    "href": "/party-rentals-belfast-pei"
+   },
+   {
+    "label": "Borden-Carleton",
+    "href": "/party-rentals-borden-carleton-pei"
+   },
+   {
+    "label": "Brackley",
+    "href": "/party-rentals-brackley-pei"
+   },
+   {
+    "label": "Cavendish",
+    "href": "/party-rentals-cavendish-pei"
+   },
+   {
+    "label": "Charlottetown",
+    "href": "/party-rentals-charlottetown-pei"
+   },
+   {
+    "label": "Cornwall",
+    "href": "/party-rentals-cornwall-pei"
+   },
+   {
+    "label": "Crapaud",
+    "href": "/party-rentals-crapaud-pei"
+   },
+   {
+    "label": "Georgetown",
+    "href": "/party-rentals-georgetown-pei"
+   },
+   {
+    "label": "Hunter River",
+    "href": "/party-rentals-hunter-river-pei"
+   },
+   {
+    "label": "Miscouche",
+    "href": "/party-rentals-miscouche-pei"
+   },
+   {
+    "label": "Montague",
+    "href": "/party-rentals-montague-pei"
+   },
+   {
+    "label": "Morell",
+    "href": "/party-rentals-morell-pei"
+   },
+   {
+    "label": "Murray River",
+    "href": "/party-rentals-murray-river-pei"
+   },
+   {
+    "label": "North Rustico",
+    "href": "/party-rentals-north-rustico-pei"
+   },
+   {
+    "label": "O'Leary",
+    "href": "/party-rentals-o-leary-pei"
+   },
+   {
+    "label": "Souris",
+    "href": "/party-rentals-souris-pei"
+   },
+   {
+    "label": "St. Peters Bay",
+    "href": "/party-rentals-st-peters-bay-pei"
+   },
+   {
+    "label": "Stratford",
+    "href": "/party-rentals-stratford-pei"
+   },
+   {
+    "label": "Summerside",
+    "href": "/party-rentals-summerside-pei"
+   },
+   {
+    "label": "Tignish",
+    "href": "/party-rentals-tignish-pei"
+   },
+   {
+    "label": "Tyne Valley",
+    "href": "/party-rentals-tyne-valley-pei"
+   },
+   {
+    "label": "Victoria",
+    "href": "/party-rentals-victoria-pei"
+   },
+   {
+    "label": "Wellington",
+    "href": "/party-rentals-wellington-pei"
+   },
+   {
+    "label": "Wood Islands",
+    "href": "/party-rentals-wood-islands-pei"
+   }
+  ],
+  "ctaHeading": "Request a quote for your Prince Edward Island event",
+  "ctaText": "Send your event date, address, event type and number of guests. We'll confirm availability, delivery and setup details."
+ },
+ {
+  "slug": "rent-or-buy-bouncy-castle",
+  "regionType": "guide",
+  "title": "Should You Rent or Buy a Bouncy Castle?",
+  "metaTitle": "Buy or Rent a Bouncy Castle? Real Costs in Canada",
+  "h1": "Should You Buy or Rent a Bouncy Castle?",
+  "metaDescription": "Thinking of buying a bouncy castle in Nova Scotia, NB or PEI? Compare real purchase and rental costs, how many parties it takes to break even, and what you take on.",
+  "intro": "Rent if you need a commercial-size bouncy castle for one or two events a year. Buy a small home bouncer if you have young children who will use it most weeks. A commercial-style inflatable costs thousands of dollars and takes about 7 to 13 rentals to pay for itself, before storage, insurance and repairs.",
+  "heroText": "A straight comparison of buying and renting, with real numbers and no sales pitch.",
+  "serviceAreaText": "Written by Nova Kingdom Rentals in Bridgewater, Nova Scotia. We are a rental company and don't list inflatables for sale on this website, so we'll tell you when buying makes more sense.",
+  "bestFor": [
+   "Parents comparing a home bouncer with a rental",
+   "Schools and churches that run yearly events",
+   "Community groups thinking about buying",
+   "Anyone searching for a bouncy castle for sale"
+  ],
+  "featuredProductIds": [
+   "crown-dino-combo",
+   "crown-island-combo",
+   "crown-pirate-adventure"
+  ],
+  "updated": "December 28, 2026",
+  "dateModified": "2026-12-28",
+  "datePublished": "2026-12-28",
+  "sections": [
+   {
+    "heading": "Buying or renting: the numbers",
+    "body": [
+     "The purchase prices below are Canadian online store listings we looked at in December 2026. Prices change often, so check the store before you decide. The last column divides the purchase price by $424, our price for most bouncy castle combos with setup and takedown included."
+    ],
+    "table": {
+     "head": [
+      "What you'd buy",
+      "Listed price",
+      "Same money in rentals"
+     ],
+     "rows": [
+      [
+       "Small home bouncer with blower",
+       "About $380 to $950",
+       "1 to 2 rentals"
+      ],
+      [
+       "Semi-commercial combo",
+       "About $2,950",
+       "About 7 rentals"
+      ],
+      [
+       "Commercial water slide with pool",
+       "About $5,400",
+       "About 13 rentals"
+      ]
+     ]
+    }
+   },
+   {
+    "heading": "When buying makes sense",
+    "list": [
+     "Your children are young and would use a small bouncer most weeks of the summer.",
+     "You have dry storage, and you don't mind setting it up, drying it and packing it away each time.",
+     "The weight limits suit your family. One small home bouncer we looked at allows 2 children at a time and 100 lb each.",
+     "You run a club or camp that would use a commercial unit many times a year and can insure it."
+    ]
+   },
+   {
+    "heading": "When renting makes sense",
+    "list": [
+     "You have one or two events a year, such as a birthday, school fun day or family reunion.",
+     "You want something big enough for a crowd. Our Crown Pirate Adventure is 30 ft long and our Crown Rush 42 is 42 ft long.",
+     "You want a different theme each year: dinosaurs, pirates, safari or an ice palace.",
+     "You'd rather have a trained crew anchor it, check it and take it away."
+    ]
+   },
+   {
+    "heading": "Costs people forget when they buy",
+    "body": [
+     "The price tag is only the start. Anyone who owns an inflatable also takes on these jobs:"
+    ],
+    "list": [
+     "Storage: it has to be stored clean and fully dry, or the vinyl can grow mould.",
+     "Moving it: each of our commercial bouncy castles weighs over 100 kg.",
+     "Anchoring: stakes on grass, or enough weight on pavement, every time.",
+     "Weather calls: we stop use above 38 km/h winds, and in any rain or lightning.",
+     "Repairs: seams, zippers and blowers wear out.",
+     "Insurance: ask your insurer before you let guests use it, and always before charging anyone."
+    ]
+   },
+   {
+    "heading": "Tents, tables, chairs and speakers: buy or rent?",
+    "body": [
+     "The same rule works for the rest of the party. If you'll use it most months, buy it. If it's for one big day, rent it."
+    ],
+    "table": {
+     "head": [
+      "Item",
+      "Our rental price",
+      "Rent when"
+     ],
+     "auto": "products",
+     "slugs": [
+      "10x10-pop-up-tent",
+      "10x20-pole-tent",
+      "party-speaker",
+      "led-dance-floor",
+      "360-video-booth"
+     ],
+     "rows": [
+      [
+       "10x10 Pop-Up Tent",
+       "$175 rental (+$50 setup)",
+       "You need shade for a day"
+      ],
+      [
+       "10x20 Pole Tent",
+       "$275 rental (+$75 setup)",
+       "You're covering a seating area once a year"
+      ],
+      [
+       "Party Speaker",
+       "$49",
+       "You need music and a microphone for one event"
+      ],
+      [
+       "LED Dance Floor",
+       "From $1,099",
+       "It's a wedding, prom or gala"
+      ],
+      [
+       "360 Video Booth",
+       "From $450",
+       "You want an operator to run it for you"
+      ]
+     ]
+    },
+    "links": [
+     {
+      "label": "Table and chair prices",
+      "href": "/table-and-chair-rentals"
+     },
+     {
+      "label": "All rentals and prices",
+      "href": "/all-rentals"
+     }
+    ]
+   },
+   {
+    "heading": "What renting from us includes",
+    "body": [
+     "A $424 combo includes setup and takedown by our team. Delivery is quoted by address across Nova Scotia, New Brunswick and PEI, and HST is extra. Private parties run up to 4 hours."
+    ],
+    "links": [
+     {
+      "label": "Bouncy castle rental prices",
+      "href": "/bouncy-castle-rental-cost-nova-scotia"
+     },
+     {
+      "label": "Browse bouncy castles",
+      "href": "/bouncy-castle-rentals"
+     },
+     {
+      "label": "Request a quote",
+      "href": "/contact"
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "question": "Is it cheaper to buy or rent a bouncy castle?",
+    "answer": "For one or two parties a year, renting is cheaper than buying a commercial-size unit. At $424 per rental with setup included, a $2,950 semi-commercial combo equals about 7 rentals. A small home bouncer can cost less than one rental, but it holds far fewer children."
+   },
+   {
+    "question": "How much does a bouncy castle cost to buy in Canada?",
+    "answer": "In December 2026 we saw small home bouncers listed online from about $380 to $950, semi-commercial combos at about $2,950, and commercial water slides at about $5,400. Prices change often, so check current listings."
+   },
+   {
+    "question": "Does Nova Kingdom Rentals sell bouncy castles?",
+    "answer": "We are a rental company and don't list inflatables for sale on our website. We rent bouncy castles, water slides, obstacle courses and games across Nova Scotia, New Brunswick and PEI."
+   },
+   {
+    "question": "Can I use a home bouncy castle for a school or community event?",
+    "answer": "Check the label first. Home bouncers usually have low limits on weight and number of children, and may be sold for home use only. Schools and venues often ask for proof of insurance, which a rental company can provide."
+   },
+   {
+    "question": "Do I need insurance if I buy a bouncy castle?",
+    "answer": "Ask your insurance provider before guests use it. Home policies differ, and renting it out or charging admission normally needs separate coverage. Nova Kingdom Rentals is fully insured for its rentals."
+   }
+  ],
+  "links": [
+   {
+    "label": "Bouncy castle rental prices",
+    "href": "/bouncy-castle-rental-cost-nova-scotia"
+   },
+   {
+    "label": "How much space you need",
+    "href": "/bouncy-castle-space-guide"
+   },
+   {
+    "label": "Party packages",
+    "href": "/packages"
+   }
+  ],
+  "ctaHeading": "Decided to rent?",
+  "ctaText": "Send your date, address and number of guests. We'll reply with availability and an itemized quote."
  }
 ]

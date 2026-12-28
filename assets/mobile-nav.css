@@ -322,3 +322,27 @@
 .seo-city-fold details > summary::after { content: "▾"; font-size: .85em; transition: transform .2s; }
 .seo-city-fold details[open] > summary::after { transform: rotate(180deg); }
 .seo-city-fold details[open] > ul { margin-top: 18px; text-align: left; }
+
+/* Planning guides and province pages: long-form sections */
+.seo-guide > * { max-width: 860px; margin-left: auto; margin-right: auto; }
+.seo-guide-updated { color: #6b7280; font-size: .9rem; margin-bottom: 8px; }
+.seo-guide-block { margin-bottom: 34px; }
+.seo-guide-block h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.2; margin: 0 0 12px; }
+.seo-guide-block p, .seo-guide-block li { font-size: 1.04rem; line-height: 1.65; color: #2b3242; }
+.seo-guide-block ul { padding-left: 1.2rem; margin: 10px 0 0; }
+.seo-guide-block li { margin-bottom: 7px; }
+.seo-guide-table { overflow-x: auto; margin: 14px 0; border: 1px solid #e6dcc3; border-radius: 16px; background: #fff; }
+.seo-guide-table table { width: 100%; border-collapse: collapse; font-size: .97rem; }
+.seo-guide-table th { text-align: left; background: #16203a; color: #f0d068; padding: 11px 14px; }
+.seo-guide-table td { padding: 11px 14px; border-top: 1px solid #efe7d3; vertical-align: top; }
+.seo-guide-table td:nth-child(2) { font-weight: 800; }
+.seo-guide-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+.seo-guide-links a { font-weight: 800; color: #8a6410; text-decoration: underline; }
+@media (max-width: 560px) { .seo-guide-table th, .seo-guide-table td { padding: 9px 10px; font-size: .9rem; } }
+
+/* Phones and tablets: keep the help button above the bottom bar so it never covers "Check Availability" */
+@media (max-width: 979px) {
+  .site-shell .assistant-widget:not(.open) { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  .site-shell .assistant-widget:not(.open) .assistant-toggle { min-height: 44px; padding: .65rem 1rem; }
+}
+@media (max-width: 374px) { .site-shell .assistant-widget:not(.open) { bottom: calc(98px + env(safe-area-inset-bottom, 0px)); } }
