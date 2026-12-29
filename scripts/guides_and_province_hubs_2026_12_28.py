@@ -251,7 +251,7 @@ SECT = {
      "Assign an adult, 19 or older, to every inflatable.", "Name one person who can stop the inflatables if wind goes above 38 km/h or rain starts.", "Community events run up to 3 hours. Ask us if you need longer."]}],
  "festival-inflatable-planning-guide": [
   {"heading": "Attractions that draw a crowd", "table": ptable(["Rental", "Price", "Why it works at a festival"], [("72-ft-obstacle-course", "72 ft long, visible across the grounds"), ("crown-rush-42", "42 ft course and water slide"),
-     ("crown-play-palace", "24 ft play palace"), ("meltdown-challenge", "Up to 6 players, fun to watch"), ("crown-axe-challenge", "Quick turns for ages 12 and up"), ("360-video-booth", "Guests share the clips")])},
+     ("crown-play-palace", "24 ft play palace"), ("crown-axe-challenge", "Quick turns for ages 12 and up"), ("360-video-booth", "Guests share the clips")])},
   {"heading": "Plan the site early", "list": ["Give each unit its own flat space, plus room for a line. Our space guide lists every size.", "Keep inflatables away from vehicle routes, power lines and stage cables.",
      "Decide on power. A generator is $150 and includes the first tank of gas.", "For water units, you need a water supply and somewhere for it to drain.", "Arrange truck access before the public arrives and after they leave."],
    "links": [L("Space guide", "/bouncy-castle-space-guide"), L("Generator rental", "/rentals/generator")]},

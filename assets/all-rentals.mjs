@@ -8,7 +8,7 @@ const GROUPS = [
   { id: "inflatables", title: "Bounce Houses & Combos", slugs: ["crown-island-combo", "crown-dino-combo", "crown-ice-palace-combo", "crown-island-combo-with-pool", "crown-pirate-adventure", "crown-play-palace"] },
   { id: "obstacle", title: "Obstacle Courses", slugs: ["crown-dash", "crown-quest", "crown-safari", "nova-reef-runner", "crown-rush-42", "72-ft-obstacle-course"] },
   { id: "water", title: "Water Slides", slugs: ["crown-cascade", "nova-surf-slide"] },
-  { id: "games", title: "Interactive Games", slugs: ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge", "crown-climber", "meltdown-challenge"] },
+  { id: "games", title: "Interactive Games", slugs: ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge", "crown-climber"] },
   { id: "foam", title: "Foam Parties", slugs: ["kids-foam-party", "inflatable-foam-pit"] },
   { id: "booths", title: "Photo & Video Booths", slugs: ["360-video-booth", "mirror-photo-booth", "gold-camera-photo-booth-enclosure"] },
   { id: "dance", title: "LED Dance Floor", slugs: ["led-dance-floor"] },
@@ -154,7 +154,7 @@ const HOME_ROWS = [
   { g: "obstacle", title: "Obstacle Courses", slugs: ["72-ft-obstacle-course", "crown-rush-42", "crown-safari", "crown-quest", "crown-dash", "nova-reef-runner"] },
   { g: "inflatables", title: "Bounce Houses & Combos", slugs: ["crown-play-palace", "crown-pirate-adventure", "crown-island-combo-with-pool", "crown-dino-combo", "crown-island-combo", "crown-ice-palace-combo"] },
   { g: "water", title: "Water Slides", slugs: ["crown-cascade", "nova-surf-slide"] },
-  { g: "games", title: "Interactive Games", slugs: ["meltdown-challenge", "crown-axe-challenge", "crown-kick-darts", "crown-climber", "nova-hoops-challenge"] },
+  { g: "games", title: "Interactive Games", slugs: ["crown-axe-challenge", "crown-kick-darts", "crown-climber", "nova-hoops-challenge"] },
   { g: "foam", title: "Foam Parties", slugs: ["kids-foam-party", "inflatable-foam-pit"] },
   { g: "booths", title: "Photo & Video Booths", slugs: ["360-video-booth", "mirror-photo-booth", "gold-camera-photo-booth-enclosure"] },
   // Event Essentials: chairs & tables first, then tents, then the LED dance floor (owner request Dec 28)
@@ -373,7 +373,7 @@ function wireFilter(sec) {
 function load() {
   if (data || loading) return; loading = true;
   const get = (u) => fetch(u).then((r) => r.json());
-  Promise.all([get("/data/products.json?v=20261228sl"), get("/data/packages.json?v=20261228sl"), get("/data/tablesAndChairs.json"), get("/data/lawnGames.json")])
+  Promise.all([get("/data/products.json?v=20261229m"), get("/data/packages.json?v=20261228sl"), get("/data/tablesAndChairs.json"), get("/data/lawnGames.json")])
     .then(([products, packages, tc, lawn]) => {
       data = { products: Array.isArray(products) ? products : products.products || [], packages, tc: tc.items || [], lawn: Array.isArray(lawn) ? lawn : lawn.games || [] };
       sync(); homeSync();

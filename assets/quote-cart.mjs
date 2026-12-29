@@ -629,7 +629,7 @@ function promoFor(dateStr, amount) {
 // Customers see the bigger SHOWN amounts (owner relabel Dec 28, 2026, "don't change any overall
 // price"), so do NOT copy the shown amounts in here: totals would change.
 const SETUP_FEES = {
-  "product-72-ft-obstacle-course": 149, "product-meltdown-challenge": 149,
+  "product-72-ft-obstacle-course": 149,
   "product-crown-play-palace": 125, "product-crown-rush-42": 125,
   "product-crown-safari": 100, "product-nova-surf-slide": 100, "product-nova-reef-runner": 100,
   "product-crown-pirate-adventure": 99, "product-crown-island-combo-with-pool": 99,

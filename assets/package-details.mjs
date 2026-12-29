@@ -1,6 +1,6 @@
 const DATA_PATHS = {
   packages: "/data/packages.json?v=20261228sl",
-  products: "/data/products.json?v=20261228sl",
+  products: "/data/products.json?v=20261229m",
   lawnGames: "/data/lawnGames.json"
 };
 

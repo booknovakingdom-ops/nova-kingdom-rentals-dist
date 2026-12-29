@@ -1015,12 +1015,12 @@ def route_metadata(
             ],
             "fallback": wrap_fallback(
                 FIXED_H1["/rentals"],
-                render_rentals_fallback(products, "Browse our full lineup of inflatable rentals available across the South Shore, Nova Scotia and Atlantic Canada. Our team handles setup and takedown. Setup and takedown fees: 72 ft Obstacle Course $150, Meltdown Challenge $150, Crown Play Palace $125, Crown Rush 42 $125, Crown Safari $100, Nova Surf Slide $100, Nova Reef Runner $100; Crown Pirate Adventure, Crown Island Combo, Crown Island Combo with Pool, Crown Cascade, Crown Quest, Crown Climber, Crown Dino Combo, Crown Ice Palace Combo, Crown Dash and the Inflatable Foam Pit $75 each; Crown Axe Challenge, Crown Kick Darts and Nova Hoops Challenge $35 each. Booking more than one item? The highest fee is charged in full and each extra item is $25 less. Travel quoted separately."),
+                render_rentals_fallback(products, "Browse our full lineup of inflatable rentals available across the South Shore, Nova Scotia and Atlantic Canada. Our team handles setup and takedown. Setup and takedown is included in our prices ($100 to $299 per item), and each extra item takes $25 off setup. Travel quoted separately."),
             ),
         },
         "/packages": {
-            "title": "Party Rental Packages from $824 | Nova Kingdom Rentals NS",
-            "description": "Inflatable rental packages for birthdays, schools, and community events in Nova Scotia. Water slides, interactive games, and lawn games bundled. Packages from $824.",
+            "title": "Party Rental Packages from $973 | Nova Kingdom Rentals NS",
+            "description": "Inflatable rental packages for birthdays, schools, and community events in Nova Scotia. Water slides, interactive games, and lawn games bundled. Packages from $973.",
             "image": GENERAL_IMAGE,
             "schema": [
                 item_list_schema("Nova Kingdom Rentals party rental packages", "/packages", package_items),
@@ -1028,7 +1028,7 @@ def route_metadata(
             ],
             "fallback": wrap_fallback(
                 FIXED_H1["/packages"],
-                render_packages_fallback(packages, "Bundle and save with a Nova Kingdom Rentals party package. Packages combine inflatables, lawn games, and extras for birthdays, schools, and community events. Packages from $824. Private parties up to 4 hours; events up to 3 hours. Setup and takedown priced per package. Delivery extra."),
+                render_packages_fallback(packages, "Bundle and save with a Nova Kingdom Rentals party package. Packages combine inflatables, lawn games, and extras for birthdays, schools, and community events. Packages from $973. Private parties up to 4 hours; events up to 3 hours. Setup and takedown priced per package. Delivery extra."),
             ),
         },
         "/lawn-games": {

@@ -33,8 +33,8 @@ CATEGORIES = [
      "slugs": ["crown-dash", "crown-quest", "crown-safari", "nova-reef-runner", "crown-rush-42", "72-ft-obstacle-course"],
      "what": "inflatable obstacle courses", "fee": "Setup and takedown is $150 to $299 per item, and each extra item is $25 less."},
     {"slug": "interactive-game-rentals", "h1": "Interactive Game Rentals",
-     "slugs": ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge", "crown-climber", "meltdown-challenge"],
-     "what": "interactive inflatable games", "fee": "Setup and takedown is $100 per game ($150 for Crown Climber, $299 for Meltdown Challenge), and each extra item is $25 less."},
+     "slugs": ["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge", "crown-climber"],
+     "what": "interactive inflatable games", "fee": "Setup and takedown is $100 per game ($150 for Crown Climber), and each extra item is $25 less."},
     {"slug": "water-slide-rentals", "h1": "Water Slide Rentals",
      "slugs": ["crown-cascade", "nova-surf-slide"],
      "what": "inflatable water slides", "fee": "Setup and takedown is $150 to $199 per slide, and each extra item is $25 less."},
@@ -121,7 +121,7 @@ def main():
          "answer": "Obstacle courses: " + line(["crown-dash", "crown-quest", "crown-safari", "nova-reef-runner", "crown-rush-42", "72-ft-obstacle-course"]) +
                    ". Water slides: " + line(["crown-cascade", "nova-surf-slide"]) + ". Setup and takedown is $150 to $299 per item."},
         {"question": "How much are games, foam parties and photo booths?",
-         "answer": "Interactive games: " + line(["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge", "crown-climber", "meltdown-challenge"]) +
+         "answer": "Interactive games: " + line(["crown-axe-challenge", "crown-kick-darts", "nova-hoops-challenge", "crown-climber"]) +
                    ". Foam parties: " + line(["kids-foam-party", "inflatable-foam-pit"]) +
                    ". Photo and video booths: " + line(["360-video-booth", "mirror-photo-booth"]) + "."},
         {"question": "How much are tables, chairs, tents and the LED dance floor?",

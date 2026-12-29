@@ -26,7 +26,7 @@ Cheque: Schools/orgs only
 HST: REGISTERED (confirmed by Harkirat, Dec 9, 2026) — HST added on top of prices
 Setup & takedown: INCLUDED in all website prices below (owner decision Dec 15, 2026). Quote the all-in price and say "includes $X setup & takedown".
   WEBSITE PRICES — setup & takedown included (owner price review Dec 18, 2026; supersedes the older "Unit Pricing" and "Event Packages" lists further down):
-  - 72 ft Obstacle Course $848 (699 + 149) · Meltdown Challenge $1,249 (1,100 + 149) · Crown Play Palace $774 (649 + 125) · Crown Rush 42 $624 (499 + 125)
+  - 72 ft Obstacle Course $848 (699 + 149) · Crown Play Palace $774 (649 + 125) · Crown Rush 42 $624 (499 + 125)
   - Crown Pirate Adventure $598 (499 + 99) · Crown Safari $549 (449 + 100) · Nova Reef Runner $549 · Nova Surf Slide dry $549 / wet $599
   - Crown Island Combo with Pool $474 (375 + 99) · Crown Cascade $454 (379 + 75) · Crown Quest $424 (349 + 75)
   - Crown Island Combo / Climber / Dino Combo / Ice Palace Combo / Dash $424 each (349 + 75)
@@ -35,7 +35,7 @@ Setup & takedown: INCLUDED in all website prices below (owner decision Dec 15, 2
   - Packages: Family Kingdom $973 · Adventure Kingdom $1,124 · Rush Party $1,173 · Royal Fun $2,026 · Royal Kingdom $2,666 · Full Kingdom Takeover $4,916
   - Multi-item: customer saves $25 on setup for each extra unit (highest fee counted in full) — the quote cart shows this as "Multi-item setup discount"
   Setup & takedown amounts included in those prices (per unit). Owner relabel Dec 28, 2026: bigger setup amounts shown, item and package PRICES UNCHANGED (rental part is simply smaller):
-  - $299: Nova Electric Tropic (72 ft), Meltdown Challenge, Crown Play Palace, Crown Rush 42 (was $149 / $125)
+  - $299: Nova Electric Tropic (72 ft), Crown Play Palace, Crown Rush 42 (was $149 / $125)
   - $199: Crown Safari, Nova Surf Slide, Nova Reef Runner (was $100)
   - $150: Pirate Adventure, Island Combo with Pool, Cascade, Quest, Island Combo, Climber, Dino Combo, Ice Palace Combo, Dash, Inflatable Foam Pit (was $75 / $99)
   - $100: Axe Challenge, Kick Darts, Hoops Challenge (was $49)

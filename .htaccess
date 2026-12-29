@@ -50,6 +50,7 @@ ErrorDocument 404 /404.html
 
   RewriteRule ^rentals/20x20-pole-tent/?$ /rentals/10x20-pole-tent [R=301,L]
   RewriteRule ^rentals/crown-carnival-challenge/?$ /rentals [R=301,L]
+  RewriteRule ^rentals/meltdown-challenge/?$ /future-add-ons [R=301,L]
 
   RewriteRule ^book-now/?$ /contact [R=301,L]
   RewriteRule ^booking/?$ /contact [R=301,L]

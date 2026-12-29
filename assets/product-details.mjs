@@ -41,7 +41,7 @@ const RULES = [
   "No sharp objects, jewelry or glasses",
 ];
 
-const ALSO_LIKE = ["crown-rush-42", "meltdown-challenge", "crown-dash"];
+const ALSO_LIKE = ["crown-rush-42", "crown-safari", "crown-dash"];
 
 let products = null, loading = false;
 
@@ -142,7 +142,7 @@ function sync() {
 
 function load() {
   if (products || loading) return; loading = true;
-  fetch("/data/products.json?v=20261228sl").then((r) => r.json()).then((j) => {
+  fetch("/data/products.json?v=20261229m").then((r) => r.json()).then((j) => {
     products = Array.isArray(j) ? j : (j.products || []); sync();
   }).catch(() => { loading = false; });
 }
