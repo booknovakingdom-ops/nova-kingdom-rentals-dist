@@ -847,3 +847,17 @@
 {"date": "2026-12-28", "event": "status", "id": "live-http-error|/rentals/360-video-booth", "new": "google-confirmed", "old": "technically-resolved"}
 {"date": "2026-12-28", "event": "status", "id": "live-http-error|/rentals/crown-rush-42", "new": "google-confirmed", "old": "technically-resolved"}
 {"date": "2026-12-28", "event": "status", "id": "live-http-error|/rentals/red-carpet-stanchion-set", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-29", "event": "new", "id": "gsc-not-indexed|/foam-machine-rental-timberlea-ns", "status": "needs-approval"}
+{"date": "2026-12-29", "event": "new", "id": "declining-page|/table-and-chair-rentals-halifax-ns", "status": "needs-approval"}
+{"date": "2026-12-29", "event": "new", "id": "declining-page|/lawn-game-rentals-halifax-ns", "status": "needs-approval"}
+{"date": "2026-12-29", "event": "new", "id": "declining-page|/party-rentals-windsor-ns", "status": "needs-approval"}
+{"date": "2026-12-29", "event": "new", "id": "declining-page|/bouncy-castle-rentals-stellarton-ns", "status": "needs-approval"}
+{"date": "2026-12-29", "event": "status", "id": "declining-page|/inflatable-rentals-new-minas-ns", "new": "technically-resolved", "old": "needs-approval"}
+{"date": "2026-12-29", "event": "status", "id": "declining-page|/party-rentals-truro-ns", "new": "technically-resolved", "old": "needs-approval"}
+{"date": "2026-12-29", "event": "status", "id": "declining-page|/photo-booth-rental-saint-john-nb", "new": "technically-resolved", "old": "needs-approval"}
+{"date": "2026-12-29", "event": "status", "id": "declining-page|/table-and-chair-rentals-sydney-mines-ns", "new": "technically-resolved", "old": "needs-approval"}
+{"date": "2026-12-29", "event": "status", "id": "gsc-not-indexed|/party-rentals-louisbourg-ns", "new": "technically-resolved", "old": "needs-approval"}
+{"date": "2026-12-29", "event": "status", "id": "gsc-noindex|/party-rentals-louisbourg-ns", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-29", "event": "status", "id": "live-http-error|/party-rentals-louisbourg-ns", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-29", "event": "status", "id": "live-http-error|/party-rentals-new-waterford-ns", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-29", "event": "status", "id": "live-http-error|/rentals/led-dance-floor", "new": "google-confirmed", "old": "technically-resolved"}
