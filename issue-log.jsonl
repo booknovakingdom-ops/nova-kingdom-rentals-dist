@@ -872,3 +872,18 @@
 {"date": "2026-12-30", "event": "status", "id": "gsc-not-indexed|/inflatable-rentals-moncton-nb", "new": "technically-resolved", "old": "needs-approval"}
 {"date": "2026-12-30", "event": "status", "id": "sitemap-out-of-date|sitemap.xml", "new": "technically-resolved", "old": "open"}
 {"date": "2026-12-30", "event": "status", "id": "live-http-error|/future-attractions-dartmouth-ns", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-31", "event": "deployed", "id": "declining-page|/party-rentals-pictou-ns"}
+{"date": "2026-12-31", "event": "deployed", "id": "sitemap-out-of-date|sitemap.xml"}
+{"date": "2026-12-31", "event": "new", "id": "gsc-not-indexed|/lawn-game-rentals-digby-ns", "status": "needs-approval"}
+{"date": "2026-12-31", "event": "new", "id": "declining-page|/chair-rentals-halifax-ns", "status": "needs-approval"}
+{"date": "2026-12-31", "event": "status", "id": "declining-page|/party-rentals-sackville-ns", "new": "technically-resolved", "old": "needs-approval"}
+{"date": "2026-12-31", "event": "status", "id": "gsc-noindex|/led-dance-floor-rental-amherst-ns", "new": "technically-resolved", "old": "open"}
+{"date": "2026-12-31", "event": "status", "id": "gsc-noindex|/led-dance-floor-rental-berwick-ns", "new": "technically-resolved", "old": "open"}
+{"date": "2026-12-31", "event": "status", "id": "gsc-not-indexed|/lawn-game-rentals-stratford-pei", "new": "technically-resolved", "old": "needs-approval"}
+{"date": "2026-12-31", "event": "status", "id": "declining-page|/inflatable-rentals-new-minas-ns", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-31", "event": "status", "id": "gsc-not-indexed|/bouncy-castle-rentals-windsor-ns", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-31", "event": "status", "id": "gsc-not-indexed|/inflatable-rentals-hubbards-ns", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-31", "event": "status", "id": "live-http-error|/faq", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-31", "event": "status", "id": "live-http-error|/rentals/10x20-pole-tent", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-31", "event": "status", "id": "live-http-error|/rentals/crown-dino-combo", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2026-12-31", "event": "status", "id": "live-http-error|/rentals/generator", "new": "google-confirmed", "old": "technically-resolved"}
