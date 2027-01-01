@@ -859,7 +859,16 @@ function buildPanel() {
   eid("nk-qp-close").addEventListener("click", closePanel);
 }
 
+// The floating cart button (all-rentals.mjs) sat on top of the prices while the panel was open
+function hideCartFabWhenOpen() {
+  if (document.getElementById("nk-fab-hide")) return;
+  const st = document.createElement("style");
+  st.id = "nk-fab-hide";
+  st.textContent = "body:has(#nk-quote-overlay:not([hidden])) #nk-cart-fab{display:none!important}";
+  document.head.appendChild(st);
+}
 function openPanel() {
+  hideCartFabWhenOpen();
   const overlay = eid("nk-quote-overlay");
   if (!overlay) return;
   overlay.hidden = false;
@@ -1185,7 +1194,7 @@ function makeEstimateSection(items, stats) {
   const tbl = document.createElement("table"); tbl.className = "nk-estimate-table";
   tbl.innerHTML =
     "<tr><td>Subtotal</td><td id='nk-subtotal-val'>" + escHtml(formatMoney(subtotal)) + "</td></tr>" +
-    "<tr id='nk-promo-row' hidden><td><span id='nk-promo-label' style='color:#1f7a3f;font-weight:700'></span><div id='nk-promo-sub' style='font-size:.8em;opacity:.8'></div></td><td id='nk-promo-val' style='color:#1f7a3f;font-weight:700'></td></tr>" +
+    "<tr id='nk-promo-row' hidden><td><span id='nk-promo-label' style='color:#6ee7a0;font-weight:700'></span><div id='nk-promo-sub' style='font-size:.8em;opacity:.8'></div></td><td id='nk-promo-val' style='color:#6ee7a0;font-weight:700'></td></tr>" +
     "<tr id='nk-setupfee-row' hidden><td><span id='nk-setupfee-label'>Multi-item setup discount</span><br><small class='nk-delivery-sub' id='nk-setupfee-sub'></small></td><td id='nk-setupfee-val'></td></tr>" +
     "<tr id='nk-booth360-row' hidden><td id='nk-booth360-label' style='font-size:0.82em;color:#888;padding-left:0.8em'></td><td id='nk-booth360-price' style='font-size:0.82em;color:#888'></td></tr>" +
     "<tr><td>Delivery estimate <span class='nk-tooltip-wrap'>" +
