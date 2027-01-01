@@ -192,6 +192,14 @@ const HOME_CSS = `
 #nk-topquote .q{background:#f0d16a;color:#1a1300}
 #nk-topquote .t{background:#16203a;color:#fff}
 #nk-home-rows{max-width:1180px;margin:0 auto;padding:18px 12px 6px;color:#16203a}
+#nk-home-offer{display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:linear-gradient(135deg,#0e3a66,#123f7a 55%,#1b5aa6);border:2px solid #f0d16a;border-radius:16px;padding:18px 16px;margin:0 0 18px;color:#fff;box-shadow:0 8px 22px rgba(10,16,32,.18)}
+#nk-home-offer .k{display:inline-block;background:#f0d16a;color:#1a1300;font-weight:900;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 11px;margin:0 0 10px}
+#nk-home-offer h2{margin:0 0 6px;color:#fff;font-size:clamp(1.45rem,6.4vw,2rem);line-height:1.15;font-weight:800}
+#nk-home-offer p{margin:0 0 6px;color:#eaf0fb;font-size:1rem;line-height:1.5}
+#nk-home-offer small{display:block;color:#c9d6ee;font-size:.85rem;line-height:1.4}
+#nk-home-offer a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;background:#f0d16a;color:#1a1300;font-weight:800;text-decoration:none;white-space:nowrap}
+@media(max-width:759px){#nk-home-offer>div{padding-right:34px}#nk-home-offer small{max-width:250px}}
+@media(min-width:760px){#nk-home-offer{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:22px 26px}}
 #nk-home-rows .nk-row{background:#fff;border:1px solid #e7dfc8;border-radius:16px;overflow:hidden;margin:0 0 18px;box-shadow:0 4px 14px rgba(10,16,32,.06)}
 #nk-home-rows .nk-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#16203a;padding:14px 16px}
 #nk-home-rows .nk-row-head h2{margin:0;color:#f0d16a;font-size:clamp(1.05rem,4.6vw,1.4rem);line-height:1.2;font-weight:700}
@@ -232,6 +240,13 @@ html.nk-is-home #nk-home-tiles{display:none!important}
 #nk-cart-fab b{position:absolute;top:-8px;left:-8px;min-width:24px;height:24px;border-radius:999px;background:#16203a;color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center;padding:0 6px;border:2px solid #fff}
 #nk-quote-bar{display:none!important}
 `;
+// 30% Winter Special card above the first row (owner request Jan 1, 2027). Ends after April 30, 2027,
+// same as WINTER_END in quote-cart.mjs.
+const WINTER_OVER = new Date(2027, 4, 1).getTime();
+const winterCard = () => Date.now() >= WINTER_OVER ? "" :
+  '<div id="nk-home-offer"><div><span class="k">❄️ Winter Special</span><h2>30% off indoor events</h2>' +
+  '<p>Book any rental or party package for an indoor event held by <b>April 30, 2027</b> and save 30% on the rental price.</p>' +
+  '<small>Setup, takedown and delivery are not discounted.</small></div><a href="/contact">Get a Free Quote</a></div>';
 const isHome = () => location.pathname === "/" || location.pathname === "";
 
 function homeStyle() {
@@ -275,7 +290,7 @@ function homeSync() {
   const sec = document.createElement("section");
   sec.id = "nk-home-rows";
   sec.setAttribute("aria-label", "Rentals by category");
-  let html = HOME_ROWS.map((r) => {
+  let html = winterCard() + HOME_ROWS.map((r) => {
     const cards = rowCards(r, bySlug);
     if (!cards.length) return "";
     return '<div class="nk-row"><div class="nk-row-head"><h2>' + esc(r.title) + '</h2><a href="' + esc(CAT_URL[r.g]) + '">See All</a></div>' +
