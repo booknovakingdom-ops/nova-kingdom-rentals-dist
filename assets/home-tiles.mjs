@@ -62,6 +62,8 @@ body:has(#nk-home-tiles) #nk-quote-strip{display:none!important}
 .nkht-offer a.q{display:inline-flex;align-items:center;min-height:46px;margin-top:10px;background:#f0d16a;color:#1a1300;font-weight:900;border-radius:999px;padding:.6rem 1.3rem;text-decoration:none}
 `;
 
+// The 30% Winter Special ends after April 30, 2027 (same end date as WINTER_END in quote-cart.mjs)
+const WINTER_OVER = new Date(2027, 4, 1).getTime();
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
 function isHome() { return window.location.pathname === "/" || window.location.pathname === ""; }
 
@@ -84,9 +86,9 @@ function sectionHtml() {
   const grid = i > -1 ? tiles.slice(0, i + 4) + cta + tiles.slice(i + 4) : cta + tiles;
   const more = MORE.map((m) => '<a href="' + m[1] + '">' + esc(m[0]) + "</a>").join("");
   const offer = '<div class="nkht-offer" id="nk-winter-offer">' +
-    '<div class="w"><span class="k">❄️ Winter Special</span><h3>10% off indoor events</h3>' +
-    '<p>Book any rental or party package for an indoor event held <b>Dec 1 – Mar 31</b> and save 10%.</p>' +
-    '<a class="q" href="/contact">Get a Free Quote</a></div>' +
+    (Date.now() >= WINTER_OVER ? "" : '<div class="w"><span class="k">❄️ Winter Special</span><h3>30% off indoor events</h3>' +
+    '<p>Book any rental or party package for an indoor event held by <b>April 30, 2027</b> and save 30% on the rental price. Setup, takedown and delivery are not discounted.</p>' +
+    '<a class="q" href="/contact">Get a Free Quote</a></div>') +
     '<div class="s"><h4>☀️ Book summer early — free lawn games</h4>' +
     '<p>Summer events (May – Sep) booked with a deposit by <b>Mar 31</b> get free lawn games:</p>' +
     '<ul><li>$400+ → 1 free game</li><li>$800+ → 2 free games</li><li>$1,200+ → 3 free games</li></ul></div></div>';

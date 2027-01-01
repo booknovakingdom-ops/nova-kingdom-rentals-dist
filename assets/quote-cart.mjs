@@ -604,14 +604,22 @@ const parsePrice = (t) => {
 const formatMoney = (n) => "$" + Number(n).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,",");
 
 // ── Seasonal offers ───────────────────────────────────────────────
-// Winter Special: 10% off rentals & packages for events held Dec 1 – Mar 31.
+// Winter Special (owner decision Jan 1, 2027): 30% off rentals & packages for INDOOR events held on or
+// before WINTER_END. `winterAmount` excludes the setup & takedown customers see (shownSetupFor);
+// delivery, sandbags and attendants are added after the discount, so they are never discounted.
 // Book summer early: events May – Sep booked (requested) on or before Mar 31 of
 // that year get free lawn games by order value ($400+ = 1, $800+ = 2, $1,200+ = 3).
-function promoFor(dateStr, amount) {
+const WINTER_PCT = 30;
+const WINTER_END = "2027-04-30";
+const INDOOR_SURFACE = "Indoor gym";
+function promoFor(dateStr, amount, winterAmount, surface) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ""));
   if (!m) return null;
   const y = +m[1], mo = +m[2];
-  if (mo === 12 || mo <= 3) return { type: "winter", pct: 10, discount: Math.round(amount * 0.10) };
+  if (m[0] <= WINTER_END) {
+    if (surface === INDOOR_SURFACE) return { type: "winter", pct: WINTER_PCT, discount: Math.round(Math.max(0, winterAmount) * WINTER_PCT / 100) };
+    return { type: "winter-ask", surface: surface || "" };
+  }
   if (mo >= 5 && mo <= 9) {
     const now = new Date(), deadline = new Date(y, 2, 31, 23, 59, 59);
     if (now <= deadline) {
@@ -625,7 +633,7 @@ function promoFor(dateStr, amount) {
 // ── Setup & takedown fees (per unit) ─────────────────────────────
 // Highest fee in the order is charged in full; every additional unit is $25 less (never below $0).
 // Packages count each attraction inside them. Rush 42 covers Cascade + Quest (one fee).
-// BILLING amounts: they drive the multi-item discount, package swaps and the winter offer.
+// BILLING amounts: they drive the multi-item discount and package swaps.
 // Customers see the bigger SHOWN amounts (owner relabel Dec 28, 2026, "don't change any overall
 // price"), so do NOT copy the shown amounts in here: totals would change.
 const SETUP_FEES = {
@@ -1177,7 +1185,7 @@ function makeEstimateSection(items, stats) {
   const tbl = document.createElement("table"); tbl.className = "nk-estimate-table";
   tbl.innerHTML =
     "<tr><td>Subtotal</td><td id='nk-subtotal-val'>" + escHtml(formatMoney(subtotal)) + "</td></tr>" +
-    "<tr id='nk-promo-row' hidden><td id='nk-promo-label' style='color:#1f7a3f;font-weight:700'></td><td id='nk-promo-val' style='color:#1f7a3f;font-weight:700'></td></tr>" +
+    "<tr id='nk-promo-row' hidden><td><span id='nk-promo-label' style='color:#1f7a3f;font-weight:700'></span><div id='nk-promo-sub' style='font-size:.8em;opacity:.8'></div></td><td id='nk-promo-val' style='color:#1f7a3f;font-weight:700'></td></tr>" +
     "<tr id='nk-setupfee-row' hidden><td><span id='nk-setupfee-label'>Multi-item setup discount</span><br><small class='nk-delivery-sub' id='nk-setupfee-sub'></small></td><td id='nk-setupfee-val'></td></tr>" +
     "<tr id='nk-booth360-row' hidden><td id='nk-booth360-label' style='font-size:0.82em;color:#888;padding-left:0.8em'></td><td id='nk-booth360-price' style='font-size:0.82em;color:#888'></td></tr>" +
     "<tr><td>Delivery estimate <span class='nk-tooltip-wrap'>" +
@@ -1242,7 +1250,7 @@ function makeFormSection(items, stats) {
       <select id="nkf-surface" name="setupSurface" required>
         <option value="">Select surface type</option>
         <option value="Grass">Grass</option>
-        <option value="Indoor gym">Indoor gym</option>
+        <option value="Indoor gym">Indoor (gym, hall)</option>
         <option value="Concrete or asphalt">Concrete or asphalt</option>
         <option value="Artificial turf">Artificial turf</option>
         <option value="Gravel">Gravel</option>
@@ -1297,6 +1305,7 @@ function makeFormSection(items, stats) {
 
   // ── Live estimate recalculation ───────────────────────────────
   const surfaceSelect = form.querySelector("#nkf-surface");
+  let booth360Extra = 0;
 
   function recalcEstimate() {
     const setupEl     = eid("nk-setup-val");
@@ -1420,15 +1429,22 @@ function makeFormSection(items, stats) {
     var effectiveSubtotal = subtotal + booth360Adj;
     var subtotalEl = eid("nk-subtotal-val");
     if (subtotalEl) { subtotalEl.textContent = formatMoney(effectiveSubtotal); }
-    var includedSetup = includedSetupFor(items);
-    var promo = promoFor(formState.eventDate, effectiveSubtotal - includedSetup);
-    var promoRow = eid("nk-promo-row"), promoLabel = eid("nk-promo-label"), promoVal = eid("nk-promo-val");
+    booth360Extra = booth360Adj;
+    var promo = promoFor(formState.eventDate, effectiveSubtotal - includedSetupFor(items), effectiveSubtotal - shownSetupFor(items), surfaceSelect?.value || "");
+    var promoRow = eid("nk-promo-row"), promoLabel = eid("nk-promo-label"), promoVal = eid("nk-promo-val"), promoSub = eid("nk-promo-sub");
     if (promoRow) {
+      promoSub.textContent = "";
       if (promo && promo.type === "winter" && promo.discount > 0) {
         promoRow.hidden = false;
-        promoLabel.textContent = "\u2744\ufe0f Winter Special \u2014 10% off";
+        promoLabel.textContent = "\u2744\ufe0f Winter Special \u2014 " + promo.pct + "% off";
+        promoSub.textContent = "Off the rental price. Setup, takedown and delivery are not discounted.";
         promoVal.textContent = "\u2212" + formatMoney(promo.discount);
         effectiveSubtotal = effectiveSubtotal - promo.discount;
+      } else if (promo && promo.type === "winter-ask" && !promo.surface) {
+        promoRow.hidden = false;
+        promoLabel.textContent = "\u2744\ufe0f " + WINTER_PCT + "% off indoor events";
+        promoSub.textContent = "Indoor event? Choose Indoor under Setup surface.";
+        promoVal.textContent = "";
       } else if (promo && promo.type === "summer" && promo.games > 0) {
         promoRow.hidden = false;
         promoLabel.textContent = "\u2600\ufe0f Book summer early \u2014 " + promo.games + " free lawn game" + (promo.games > 1 ? "s" : "") + " (we\u2019ll confirm which)";
@@ -1503,11 +1519,13 @@ function makeFormSection(items, stats) {
       ? Math.max(1, extraState.attendantCount || 1) * Math.max(1, extraState.attendantHours || 1) * ATTENDANT_RATE
       : 0;
     const includedSetupFinal = includedSetupFor(items);
-    const promoFinal = promoFor(formState.eventDate, subtotal - includedSetupFinal);
+    recalcEstimate(); // refresh the 360 booth extra hours so the email matches the screen
+    const subtotalFinal = subtotal + booth360Extra;
+    const promoFinal = promoFor(formState.eventDate, subtotalFinal - includedSetupFinal, subtotalFinal - shownSetupFor(items), surface);
     const winterDiscountFinal = promoFinal && promoFinal.type === "winter" ? promoFinal.discount : 0;
     const setupFinal = setupFeeFor(items);
     const setupAdjFinal = setupFinal.total - includedSetupFinal;
-    const totalFinal = subtotal - winterDiscountFinal + setupAdjFinal + combinedFeePayload + sandbags + attendantCostFinal;
+    const totalFinal = subtotalFinal - winterDiscountFinal + setupAdjFinal + combinedFeePayload + sandbags + attendantCostFinal;
 
     const payload = {
       access_key:            W3F_KEY,
@@ -1534,9 +1552,9 @@ function makeFormSection(items, stats) {
       guests:                formState.guests,
       notes:                 formState.notes,
       selectedItems:         selectedSummary,
-      subtotal:              formatMoney(subtotal),
+      subtotal:              formatMoney(subtotalFinal) + (booth360Extra ? " (includes " + formatMoney(booth360Extra) + " for extra 360 booth hours)" : ""),
       setupTakedownFee:      setupFinal.units ? "Included in item prices (" + formatMoney(shownSetupFor(items)) + ")" + (setupAdjFinal ? (setupAdjFinal < 0 ? "; multi-item setup discount -" : "; setup adjustment +") + formatMoney(Math.abs(setupAdjFinal)) : "") + "; net setup & takedown " + formatMoney(shownSetupFor(items) + setupAdjFinal) + " for " + setupFinal.units + " unit" + (setupFinal.units !== 1 ? "s" : "") : "None",
-      seasonalOffer:         promoFinal ? (promoFinal.type === "winter" ? "Winter Special 10% off: -" + formatMoney(winterDiscountFinal) : (promoFinal.games > 0 ? "Book summer early: " + promoFinal.games + " free lawn game(s) — confirm which" : "Summer early booking (order under $400 — no free games)")) : "None",
+      seasonalOffer:         promoFinal ? (promoFinal.type === "winter" ? "Winter Special " + promoFinal.pct + "% off rental price (not setup or delivery): -" + formatMoney(winterDiscountFinal) : promoFinal.type === "winter-ask" ? "None (30% off is for indoor events)" : (promoFinal.games > 0 ? "Book summer early: " + promoFinal.games + " free lawn game(s) — confirm which" : "Summer early booking (order under $400 — no free games)")) : "None",
       // Delivery
       deliveryLookupSource:    hasDeliveryData ? "api" : "manual — api unavailable or address not entered",
       deliveryDistanceKm:      hasDeliveryData ? deliveryState.distanceKm.toFixed(1) + " km" : "Not available",
@@ -1557,7 +1575,7 @@ function makeFormSection(items, stats) {
       attendantEstimate:  extraState.attendantsWanted ? formatMoney(attendantCostFinal) + " est." : "N/A",
       estimatedTotal:     hasDeliveryData
         ? formatMoney(totalFinal)
-        : formatMoney(subtotal - winterDiscountFinal + setupAdjFinal + sandbags + attendantCostFinal) + (deliveryState.isPending ? " + delivery (pending)" : " + delivery (manual)"),
+        : formatMoney(subtotalFinal - winterDiscountFinal + setupAdjFinal + sandbags + attendantCostFinal) + (deliveryState.isPending ? " + delivery (pending)" : " + delivery (manual)"),
       disclaimer: DISCLAIMER,
     };
 

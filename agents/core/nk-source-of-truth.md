@@ -34,6 +34,7 @@ Setup & takedown: INCLUDED in all website prices below (owner decision Dec 15, 2
   - Inflatable Foam Pit: $424 first hour (up to 30 kids), then $349/hr · 31–80 kids $674 first hour, then $599/hr · 80+ kids from $875 first hour, then $800/hr
   - Packages: Family Kingdom $973 · Adventure Kingdom $1,124 · Rush Party $1,173 · Royal Fun $2,026 · Royal Kingdom $2,666 · Full Kingdom Takeover $4,916
   - Multi-item: customer saves $25 on setup for each extra unit (highest fee counted in full) — the quote cart shows this as "Multi-item setup discount"
+  - WINTER SPECIAL (owner decision Jan 1, 2027; replaces the 10% offer): 30% off any rental or package for INDOOR events held on or before April 30, 2027. Ends after that date. No discount on setup, takedown, delivery, sandbags or attendants: take the "includes $X setup & takedown" amount off first, then 30% of the rest. Example: Island Combo $424 − $150 setup = $274 → save $82 → $342 + delivery. Does not combine with the free summer lawn games.
   Setup & takedown amounts included in those prices (per unit). Owner relabel Dec 28, 2026: bigger setup amounts shown, item and package PRICES UNCHANGED (rental part is simply smaller):
   - $299: Nova Electric Tropic (72 ft), Crown Play Palace, Crown Rush 42 (was $149 / $125)
   - $199: Crown Safari, Nova Surf Slide, Nova Reef Runner (was $100)

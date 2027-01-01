@@ -110,9 +110,11 @@ function reachHtml() {
     '</div></div>';
 }
 
+// The 30% Winter Special ends after April 30, 2027 (same end date as WINTER_END in quote-cart.mjs)
+const WINTER_OVER = new Date(2027, 4, 1).getTime();
 function offerHtml() {
-  return '<div class="cf-offer"><div class="w"><span class="k">❄️ Winter Special</span><h3>10% off indoor events</h3>' +
-    '<p>Book any rental or party package for an indoor event held <b>Dec 1 – Mar 31</b> and save 10%.</p></div>' +
+  return '<div class="cf-offer">' + (Date.now() >= WINTER_OVER ? "" : '<div class="w"><span class="k">❄️ Winter Special</span><h3>30% off indoor events</h3>' +
+    '<p>Book any rental or party package for an indoor event held by <b>April 30, 2027</b> and save 30% on the rental price. Setup, takedown and delivery are not discounted.</p></div>') +
     '<div class="s"><h4>☀️ Book summer early — free lawn games</h4>' +
     '<p>Summer events (May – Sep) booked with a deposit by <b>Mar 31</b> get free lawn games:</p>' +
     '<ul><li>$400+ → 1 free game</li><li>$800+ → 2 free games</li><li>$1,200+ → 3 free games</li></ul></div></div>';
