@@ -910,3 +910,18 @@
 {"date": "2027-01-01", "event": "status", "id": "live-http-error|/table-and-chair-rentals-inverness-ns", "new": "google-confirmed", "old": "technically-resolved"}
 {"date": "2027-01-01", "event": "status", "id": "live-http-error|/tent-rentals-kentville-ns", "new": "google-confirmed", "old": "technically-resolved"}
 {"date": "2027-01-01", "event": "status", "id": "live-http-error|/water-slide-rentals-antigonish-ns", "new": "google-confirmed", "old": "technically-resolved"}
+{"date": "2027-01-02", "event": "deployed", "id": "declining-page|/inflatable-rentals-truro-ns"}
+{"date": "2027-01-02", "event": "new", "id": "declining-page|/lawn-games", "status": "needs-approval"}
+{"date": "2027-01-02", "event": "status", "id": "declining-page|/party-rentals-glace-bay-ns", "new": "technically-resolved", "old": "needs-approval"}
+{"date": "2027-01-02", "event": "status", "id": "gsc-noindex|/party-rentals-lameque-nb", "new": "technically-resolved", "old": "open"}
+{"date": "2027-01-02", "event": "status", "id": "gsc-noindex|/party-rentals-lawrencetown-ns", "new": "technically-resolved", "old": "open"}
+{"date": "2027-01-02", "event": "status", "id": "gsc-noindex|/party-rentals-mcadam-nb", "new": "technically-resolved", "old": "open"}
+{"date": "2027-01-02", "event": "status", "id": "gsc-noindex|/party-rentals-new-germany-ns", "new": "technically-resolved", "old": "open"}
+{"date": "2027-01-02", "event": "status", "id": "gsc-noindex|/party-rentals-parrsboro-ns", "new": "technically-resolved", "old": "open"}
+{"date": "2027-01-02", "event": "status", "id": "gsc-noindex|/party-rentals-riverport-ns", "new": "technically-resolved", "old": "open"}
+{"date": "2027-01-02", "event": "status", "id": "gsc-noindex|/party-rentals-rogersville-nb", "new": "technically-resolved", "old": "open"}
+{"date": "2027-01-02", "event": "status", "id": "gsc-noindex|/party-rentals-saint-antoine-nb", "new": "technically-resolved", "old": "open"}
+{"date": "2027-01-02", "event": "status", "id": "gsc-noindex|/party-rentals-sambro-ns", "new": "technically-resolved", "old": "open"}
+{"date": "2027-01-02", "event": "status", "id": "gsc-noindex|/party-rentals-shippagan-nb", "new": "technically-resolved", "old": "open"}
+{"date": "2027-01-02", "event": "status", "id": "gsc-noindex|/party-rentals-trenton-ns", "new": "technically-resolved", "old": "open"}
+{"date": "2027-01-02", "event": "status", "id": "gsc-not-indexed|/party-rentals-new-glasgow-ns", "new": "technically-resolved", "old": "needs-approval"}
